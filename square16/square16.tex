@@ -1,0 +1,140 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,tikz}
+\usepackage[margin=23mm,top=24mm,bottom=23mm,headheight=22pt,headsep=14pt,footskip=30pt]{geometry}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true,urlcolor=deep,linkcolor=deep]{hyperref}
+\definecolor{deep}{HTML}{104D57}
+\definecolor{ink}{HTML}{142C40}
+\definecolor{muted}{HTML}{466275}
+\definecolor{gold}{HTML}{B65A1B}
+\definecolor{light}{HTML}{DBEFEE}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\bfseries\color{deep}BROADCAST DOMINATION\quad / \quad\topic}
+\fancyhead[R]{\footnotesize\sffamily\color{muted}21 DECEMBER 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Research note \quad / \quad Not peer reviewed}
+\fancyfoot[R]{\small\sffamily\color{deep}\bfseries\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{deep}\leaders\hrule height .6pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\newcommand{\sect}[1]{\par\addvspace{9pt}{\large\bfseries\color{deep}#1\par}\nopagebreak}
+\newcommand{\hd}[1]{{\bfseries\color{deep}#1}\enspace}
+\newcommand{\heading}[1]{{\LARGE\bfseries\color{ink}#1\par}\vspace{2pt}}
+\newcommand{\note}[1]{{\small\color{muted}#1\par}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\dd}{\delta}
+\newcommand{\ai}{\par\smallskip\hrule\smallskip
+\note{\textbf{Contributions.} The human project organizer set the research brief and limits. OpenAI Codex developed the mathematics and computational materials. AI assistance was also used to prepare and check this note. No independent human proof verification or claim of priority is implied.}}
+\raggedbottom
+\newcommand{\topic}{FINITE GRIDS}
+\hypersetup{pdftitle={The Exact (3,3) Broadcast Domination Number of the 16 x 16 Grid},pdfauthor={}}
+\begin{document}
+\heading{The Exact $(3,3)$ Broadcast Domination\\Number of the $16\times16$ Grid}
+\hd{Abstract.} The minimum number of strength-three towers needed to supply three units at every vertex of the $16\times16$ square grid is 53. A placement gives a direct counterexample to a published formula predicting 60. For minimality, we use a bound on wasted signal to restrict two intersecting halves of the board, then exhaust the remaining quarter by an integer search.
+
+\sect{1\quad The result and its witness}
+Let $G=P_{16}\mathbin{\square}P_{16}$ with vertices $(x,y)\in\{0,\ldots,15\}^2$. A placement is a subset $T$ of these vertices. Write $d$ for Manhattan distance. Each vertex $v$, including a tower site, must receive
+\[
+ S(v)=\sum_{u\in T}\max\{3-d(u,v),0\}\ \ge 3.
+\]
+No edges wrap around the board. No tower lies outside it.
+
+\hd{Theorem.} The minimum cardinality of such a placement is $\gamma_{3,3}(G)=53$.
+
+For $n\ge m\ge16$, Blessing et al.\ [1, Theorem 3.11] assert equality with $\lfloor(m+2)(n+2)/5\rfloor-4$. Substitution gives $\lfloor324/5\rfloor-4=60$. The witness below suffices to disprove the equality. The lower bound requires a separate calculation.
+
+\begin{center}
+\begin{minipage}[c]{.52\linewidth}
+\centering
+\begin{tikzpicture}[x=4.25mm,y=-4.25mm]
+\fill[light!50] (-.5,-.5) rectangle (15.5,15.5);
+\foreach \i in {0,...,16}{
+\draw[white,line width=.55pt] (\i-.5,-.5)--(\i-.5,15.5);
+\draw[white,line width=.55pt] (-.5,\i-.5)--(15.5,\i-.5);}
+\foreach \i in {0,3,7,11,15}{
+\node[font=\scriptsize\sffamily,text=muted] at (\i,-1.15) {\i};
+\node[font=\scriptsize\sffamily,text=muted] at (-1.2,\i) {\i};}
+\foreach \x/\y in {1/0,6/0,8/0,11/0,14/0,3/1,5/1,12/1,0/2,9/2,15/2,3/3,6/3,13/3,1/4,7/4,10/4,4/5,11/5,14/5,1/6,8/6,15/6,0/7,2/7,5/7,12/7,6/8,9/8,3/9,10/9,13/9,15/9,0/10,7/10,14/10,1/11,4/11,11/11,5/12,8/12,13/12,2/13,9/13,15/13,0/14,4/14,6/14,12/14,2/15,7/15,10/15,14/15}{\fill[deep] (\x,\y) circle (1.19mm);}
+\draw[gold,thin] (7.5,-.5)--(7.5,15.5) (-.5,7.5)--(15.5,7.5);
+\draw[deep,thin] (-.5,-.5) rectangle (15.5,15.5);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.46\linewidth}
+\hd{Figure 1.} Each dot is a tower. The cuts divide the board into four quarters. The origin is at top left.
+
+\smallskip
+\small
+For an exact transcription, read these hexadecimal row masks in order of increasing $y$. Bit $x$ selects column $x$, with bit zero least significant.
+\begin{center}
+\ttfamily
+4942\enspace 1028\enspace 8201\enspace 2048\\
+0482\enspace 4810\enspace 8102\enspace 1025\\
+0240\enspace A408\enspace 4081\enspace 0812\\
+2120\enspace 8204\enspace 1051\enspace 4484
+\end{center}
+\end{minipage}
+\end{center}
+\hd{Upper bound.} The masks contain 53 set bits. Adding 3 at each tower, 2 at each neighbor and 1 at every site at distance two gives the following counts.
+\begin{center}
+\begin{tabular}{lrrrrr}\toprule
+Signal & 3 & 4 & 5 & 6 & Total\\\midrule
+Vertices &141&95&16&4&256\\\bottomrule
+\end{tabular}
+\end{center}
+Thus the placement is feasible. The accompanying file \texttt{16.txt} encodes the same board with one character per site.
+\newpage
+\heading{A bound on wasted signal}
+\sect{2\quad Two halves with a shared quarter}
+A tower sends $3+4\cdot2+8=19$ units on the unrestricted grid. Charge each quarter for the signal sent off the board by its own towers and the excess $S(v)-3$ received at its vertices from all towers. In a feasible solution with $N\le52$, the total charge is
+\[
+  19N-3\cdot256\le220.
+\]
+One horizontal half and one vertical half therefore each cost at most 110. Reflect the board independently in its two axes so these halves are the bottom half and the left half. They share the bottom-left quarter. We impose no symmetry on the placement itself.
+
+\hd{Intrinsic cost.} For a region $Q$ consisting of a quarter or a half, let $n$ count its towers, let $s(v)$ be their signal at $v$, and let $o$ be their total signal sent to other parts of the board. Put
+\[
+ H(Q)=19n-o-\sum_{v\in Q}\min\{3,s(v)\},\qquad
+ d_v=\max\{0,3-s(v)\}.
+\]
+The first expression counts off-board loss and excess already caused inside $Q$. It cannot decrease when a tower is added to $Q$. If $e_v$ is the incoming signal from outside $Q$, feasibility implies $e_v\ge d_v$. The full charge of $Q$ is $H(Q)+\sum_{v\in Q}(e_v-d_v)$, so any subset of these nonnegative terms gives a lower bound.
+
+\sect{3\quad The minimum charge across a cut}
+On either inner side of an $8\times8$ quarter, use the first six positions $i=0,\ldots,5$ from the outer boundary. At each position use the receiver on the cut and the one immediately behind it. These twelve receivers can receive external signal only across this cut. The two sides use disjoint sets of receivers.
+
+Let $a_i,b_i$ be the tower bits in the nearest and next rows across the cut. Write $p_i$ for the deficit one step inside, $q_i$ for the deficit at the edge. Their respective incoming signals are $a_i$ and $c_i=a_{i-1}+2a_i+a_{i+1}+b_i$. The minimum extra charge is
+\[
+   L=\min\sum_i (a_i-p_i+c_i-q_i),
+   \qquad a_i\ge p_i,\quad c_i\ge q_i .
+\]
+Set $a_{-1}=0$ and leave $a_6$ free. For each choice of the nearest row, take the smallest feasible $b_i$ independently, rejecting the row if none exists. This is also a four-state dynamic program retaining $(a_{i-1},a_i)$ and trying each $a_{i+1}$. For a full half the cut has 16 positions and $a_{16}=0$.
+
+The quarter bound is $H(Q)$ plus the two minima. Only $H(Q)$ is used to prune supersets during enumeration. A large cut minimum may disappear as further towers are added.
+\newpage
+\heading{Exhausting the remaining placements}
+\sect{4\quad Enumeration and completion}
+\hd{Quarters.} At a partial placement compute the deficits and the maximum signal from a fully occupied exterior. If some deficit exceeds that maximum, a completion must add a tower contributing to this site. In a fixed order, branch on its first such available tower, excluding earlier alternatives only within that branch. This partitions the possible completions. Otherwise record the placement and continue with all supersets in increasing order. Prune when the intrinsic cost exceeds the bound. Apply the two cut minima to recorded placements only.
+
+\begin{center}
+\begin{tabular}{rrr}\toprule
+Bound & Recorded & Admitted after both cuts\\\midrule
+55 & 120,546 & 12,796\\
+70 & 27,114,843 & 6,366,660\\\bottomrule
+\end{tabular}
+\end{center}
+The first run gives minimum bound 40. Any quarter of actual cost below 40 would have appeared in that run. In a half of cost at most 110, one quarter costs at most 55 and the other at most $110-40=70$.
+
+\hd{Joining.} Pair the lists, placing the smaller bound first and requiring a sum at most 110. For the two facing strips require coverage and replace their minima by the actual incoming charges. Reject sums above 110. Recompute each half in board coordinates. Any remaining deficit must be in its two layers nearest the missing half. Require the half's intrinsic cost plus its cut minimum to be at most 110. Keeping both orders and removing duplicates gives 27,581 oriented halves.
+
+\hd{Completion.} Transpose the list for the vertical half and match the common quarter. Of 455,958 ordered triples, 399,668 respect the tower budget and cover all sites out of reach of the missing quarter. Its 64 positions can affect just $64+2\cdot16+1=97$ sites. At a deficient site use the first-contributor branching rule again. Reject a branch with no available contributor or with total deficit greater than 19 times the remaining budget. A zero deficit would certify a completion.
+
+The search visits 1,928,559,138 completion nodes without finding one. A second implementation, enumerating cut masks and ordering receivers by candidate count, visits 1,299,242,970 nodes with the same conclusion. Both use the same mathematical reduction. This excludes all placements of at most 52 towers and proves the theorem. \hfill$\square$
+
+\sect{Reproduction and reference}
+{\small Run \texttt{python3 -I -B finite.py 16.txt}. Compile \texttt{square16.cpp} and \texttt{square16-audit.cpp} separately with C++17 and unsigned 128-bit support. Each binary accepts \texttt{16.txt} for a positive control. The lower-bound search requires no input. See the accompanying README.\par}
+{\small [1] D. Blessing, K. Johnson, C. Mauretour and E. Insko. \emph{On $(t,r)$ broadcast domination numbers of grids}. Discrete Applied Mathematics 187 (2015), 19--40. \href{https://doi.org/10.1016/j.dam.2015.02.005}{doi:10.1016/j.dam.2015.02.005}. See also \href{https://arxiv.org/abs/1401.2499}{arXiv:1401.2499}, Theorem 3.9.\par}
+\ai
+\end{document}

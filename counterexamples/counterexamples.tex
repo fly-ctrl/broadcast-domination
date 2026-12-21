@@ -1,0 +1,145 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,tikz}
+\usepackage[margin=23mm,top=24mm,bottom=23mm,headheight=22pt,headsep=14pt,footskip=30pt]{geometry}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true,urlcolor=deep,linkcolor=deep]{hyperref}
+\definecolor{deep}{HTML}{104D57}
+\definecolor{ink}{HTML}{142C40}
+\definecolor{muted}{HTML}{466275}
+\definecolor{gold}{HTML}{B65A1B}
+\definecolor{light}{HTML}{DBEFEE}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\bfseries\color{deep}BROADCAST DOMINATION\quad / \quad\topic}
+\fancyhead[R]{\footnotesize\sffamily\color{muted}21 DECEMBER 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Research note \quad / \quad Not peer reviewed}
+\fancyfoot[R]{\small\sffamily\color{deep}\bfseries\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{deep}\leaders\hrule height .6pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\newcommand{\sect}[1]{\par\addvspace{9pt}{\large\bfseries\color{deep}#1\par}\nopagebreak}
+\newcommand{\hd}[1]{{\bfseries\color{deep}#1}\enspace}
+\newcommand{\heading}[1]{{\LARGE\bfseries\color{ink}#1\par}\vspace{2pt}}
+\newcommand{\note}[1]{{\small\color{muted}#1\par}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\dd}{\delta}
+\newcommand{\ai}{\par\smallskip\hrule\smallskip
+\note{\textbf{Contributions.} The human project organizer set the research brief and limits. OpenAI Codex developed the mathematics and computational materials. AI assistance was also used to prepare and check this note. No independent human proof verification or claim of priority is implied.}}
+\raggedbottom
+\newcommand{\topic}{DENSITY}
+\hypersetup{pdftitle={Three Counterexamples in Broadcast Domination on the Square Grid and the Plane},pdfauthor={}}
+\begin{document}
+\heading{Three Counterexamples in Broadcast\\Domination on the Square Grid and the Plane}
+\hd{Abstract.} A periodic placement of density $3/17$ separates two broadcast densities on the square grid. A single family of tilted lattices gives two further strict inequalities. On the grid, increasing strength by one and demand from two to four strictly decreases the optimal density at every integer strength $t\ge3$. In the plane, a proposed limiting equality fails at every demand in $(0,1]$. The proofs use residue counts, a tiling and a signal budget.
+
+\sect{1\quad Definitions and the first counterexample}
+Each tower $p$ contributes $\max\{t-\|v-p\|_1,0\}$ at $v$. A set of towers is a $(t,r)$ broadcast if every point receives at least $r$ in total. On $\Z^2$, both towers and receivers are grid points. On $\R^2$, the towers form a locally finite set and every real point is a receiver. Write $\delta(t,r)$ and $\delta'(t,r)$ respectively for the infimum over broadcasts of
+\[
+ \limsup_{n\to\infty} \frac{\#(T\cap[-n,n)^2)}{4n^2},
+\]
+where $T$ is the tower set and densities refer to the original coordinates.
+
+\hd{Proposition 1.} $\delta(3,3)\le 3/17 < 1/5\le\delta(2,1)$.
+
+At strength two a tower reaches only five grid points. Counting receivers in a large square and towers in its one-step enlargement proves the last inequality. At strength three put a tower at $(x,y)$ exactly when
+\[
+                    x-4y\bmod 17\in\{0,3,10\}.
+\]
+Each row contains three towers per 17 consecutive points. For a single class, the 13 offsets of Manhattan length at most two contribute three at residue zero, two at $\pm1,\pm4$, and one at $\pm2,\pm3,\pm5,\pm8$. Sum the translates by $0,3,10$ to obtain the receiver totals below.
+
+\begin{center}
+\begin{tikzpicture}[x=.88cm,y=.54cm]
+\foreach \a in {0,...,16}{
+\pgfmathtruncatemacro{\p}{(\a<5 || \a==16)?4:3}
+\ifnum\p=4\fill[light] (\a-.48,-.5) rectangle (\a+.48,.5);\else
+\fill[ink!5] (\a-.48,-.5) rectangle (\a+.48,.5);\fi
+\node[font=\small\sffamily, text=muted] at (\a,1) {\a};
+\node[font=\bfseries\sffamily,text=deep] at (\a,0) {\p};
+}
+\foreach \a in {0,3,10}{\fill[gold] (\a,1.66) circle (1.2mm);}
+\end{tikzpicture}
+
+\note{The top row indexes residues. Dots mark tower classes. The lower row gives total signal.}
+\end{center}
+Every residue receives at least three. This contradicts the first equality in [1, Conjecture 2] at strength three and demand three. No assertion of optimality for $3/17$ is needed.
+
+\hd{Example.} At a receiver of class zero the tower at the receiver contributes three. The tower of class three at relative position $(-1,-1)$ contributes one. The class ten gives zero there. The sum over all 17 receiver classes is $6\cdot4+11\cdot3=57$, the full signal of three towers.
+
+\hd{Scope.} Earlier counterexamples to a general density equality were already given in [1]. Proposition 1 addresses the revised equality for demand three. Its use of three classes allows different receivers to be served by different combinations of nearby towers. The next two comparisons use a single lattice instead. They concern arbitrarily large strengths on the grid and arbitrarily small positive demands in the plane.
+\newpage
+\heading{One lattice for both comparisons}
+\sect{2\quad A covering lemma}
+\hd{Lemma.} Let $R\ge h>0$. In coordinates $u=x+y$, $v=x-y$, take the lattice generated by
+\[
+                 A=(2R,h),\qquad B=(-h,2R).
+\]
+It supplies demand $2h$ at strength $R+h$ everywhere in the plane. Its density in the original coordinates is $2/(4R^2+h^2)$.
+
+\hd{Proof.} The change of variables doubles area and takes Manhattan distance to maximum distance. The new lattice has determinant $4R^2+h^2$, giving the stated density.
+
+\begin{minipage}[c]{.48\linewidth}
+\centering
+\begin{tikzpicture}[x=.73cm,y=.73cm]
+\foreach \x/\y/\l in {0/0/0,4/1/A,-1/4/B,3/5/{A+B}}{
+\filldraw[fill=light,draw=deep!65,line width=.6pt] (\x-2,\y-2) rectangle (\x+2,\y+2);
+\fill[deep] (\x,\y) circle (1.65mm);
+\node[above=4pt,font=\small,text=deep] at (\x,\y) {$\l$};
+}
+\filldraw[fill=gold!22,draw=gold,line width=1pt] (1,2) rectangle (2,3);
+\node[text=gold,font=\small] at (1.5,2.5) {$h$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.49\linewidth}
+\hd{Figure 1.} Four tower squares enclose the smaller square. Here $R=2$ and $h=1$.
+
+Place squares of side $2R$ at the towers and squares of side $h$ at the lattice translates of $(A+B)/2$. Two centers of the same kind differ by $iA+jB$ with integral coefficients, of maximum norm at least $2R$ if nonzero. For like signs use the second coordinate, for opposite signs the first. A zero coefficient is immediate.
+\end{minipage}
+
+For different kinds of centers, both coefficients are half-integers of magnitude at least $1/2$. The same sign test gives separation at least $R+h/2$. Thus interiors are disjoint. The two areas sum to the determinant. The union is closed and periodic, so an uncovered point would leave positive area uncovered in a period cell. This proves the tiling.
+
+In the small square write $(u,v)=(R-h+x,R+y)$ with $0\le x,y\le h$. The distances to $0,A,B,A+B$ are respectively
+\[
+             R+y,\quad R+h-x,\quad R+x,\quad R+h-y.
+\]
+They sum to $4R+2h$. The four signals therefore sum to at least $4(R+h)-(4R+2h)=2h$.
+
+In the large square at zero use quarter turns to arrange $|u|\le v\le R$. If $u+h\le 2R-v$, the distances to $0,B$ are $v,2R-v$, and these two towers suffice. Otherwise set $x=R-u$, $y=R-v$. Then $0\le y\le x$ and $x+y<h$. In the same order as above the distances are
+\[
+              R-y,\quad R+x,\quad R+h-x,\quad R+h+y.
+\]
+Again their sum is $4R+2h$. Replacing a negative contribution by zero can only increase the total. This proves the lemma. \hfill$\square$
+\newpage
+\heading{Two failures of equality}
+\sect{3\quad The square grid at arbitrarily large strength}
+Herrman and van Hintum [2, Conjecture 8] proposed that for each fixed integer $r\ge2$, equality $\delta(t+1,r+2)=\delta(t,r)$ holds for all sufficiently large integers $t$. The single fixed demand $r=2$ suffices to contradict this assertion.
+
+\hd{Proposition 2.} For every integer $t\ge3$,
+\[
+ \delta(t+1,4)\ \le\ \frac{2}{4(t-1)^2+4}
+ \ <\ \frac{2}{4(t-1)^2+2}\ \le\ \delta(t,2).
+\]
+\hd{Proof.} Set $R=t-1$ and $h=2$ in the lemma. Both generators have even coordinates, so the inverse transformation $(x,y)=((u+v)/2,(u-v)/2)$ gives integer towers. Coverage of the plane includes every grid point.
+
+For demand two, cap every contribution at two. This preserves feasibility. A tower now supplies at most the sum of the sizes of two integer diamonds, of radii $t-1$ and $t-2$. Since the radius-$k$ diamond has $2k(k+1)+1$ points, the sum is $4(t-1)^2+2$. Count the receivers in $[-n,n)^2$ and allow all towers in the square enlarged by $t$ on each side. The area ratio tends to one, proving the last inequality. \hfill$\square$
+
+\sect{4\quad The plane at arbitrarily small demand}
+Write $s=1-r/2$. The proposed continuous analogue [2, preprint, Conjecture 12] equates $\delta'(1,r)$ with $\lim_{\epsilon\downarrow0}\delta'(s,\epsilon)$ for all sufficiently small positive $r$.
+
+\hd{Proposition 3.} For every real $0<r\le1$,
+\[
+ \delta'(1,r)\ \le\ \frac{2}{4s^2+r^2/4}
+ \ <\ \frac{1}{2s^2}
+ \ =\ \lim_{\epsilon\downarrow0}\delta'(s,\epsilon).
+\]
+\hd{Proof.} The lemma applies with $R=s$ and $h=r/2$. For strength $s$ and any positive demand, diamonds of radius $s$ must cover the plane. Their area $2s^2$ gives the lower bound by counting on expanding squares. Conversely, for $0<\epsilon<s$, diamonds of radius $s-\epsilon$ tile the plane, as they become axis-parallel squares in $(u,v)$. Towers at their centers give density $1/(2(s-\epsilon)^2)$ and supply the demand. Taking the limit proves the claim. \hfill$\square$
+
+\note{The area factor above uses the original coordinates. The strict comparison survives any common change of area units, independently of the numerical normalization printed in [2].}
+\sect{References}
+{\small [1] B. F. Drews, P. E. Harris and T. W. Randolph. \emph{Optimal $(t,r)$ broadcasts on the infinite grid}. Discrete Applied Mathematics 255 (2019), 183--197. \href{https://doi.org/10.1016/j.dam.2018.08.009}{doi:10.1016/j.dam.2018.08.009}. See \href{https://arxiv.org/abs/1711.11116}{arXiv:1711.11116}, Conjecture 1.\par
+[2] R. Herrman and P. van Hintum. \emph{The $(t,r)$ broadcast domination number of some regular graphs}. Discrete Applied Mathematics 289 (2021), 270--280. \href{https://doi.org/10.1016/j.dam.2020.11.014}{doi:10.1016/j.dam.2020.11.014}. See \href{https://arxiv.org/abs/1912.11560}{arXiv:1912.11560}, Conjectures 8 and 12.\par}
+\ai
+\end{document}
