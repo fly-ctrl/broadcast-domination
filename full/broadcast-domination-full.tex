@@ -1,0 +1,1935 @@
+% Complete source. Build in the full directory with pdflatex, twice.
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,graphicx,xcolor,booktabs,tabularx,fancyhdr}
+\usepackage[inner=24mm,outer=24mm,top=24mm,bottom=24mm,headheight=22pt,headsep=13pt,footskip=29pt]{geometry}
+\definecolor{ink}{HTML}{17324A}
+\definecolor{sea}{HTML}{0A6364}
+\definecolor{muted}{HTML}{475F72}
+\definecolor{ochre}{HTML}{99401B}
+\definecolor{tint}{HTML}{EBF4F3}
+\definecolor{ruleink}{HTML}{AAC6CA}
+\usepackage[unicode,colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,bookmarksdepth=1,bookmarksopen=false,pdfstartview=FitH]{hyperref}
+\hypersetup{pdftitle={Broadcast Domination on the Square Grid and in the Plane},
+ pdfsubject={Exact densities, constant signal and optimal lattices},pdfauthor={},
+ pdfkeywords={broadcast domination, square grid, periodicity, lattice covering}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt plus 1pt minus .5pt}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.14}
+\setlength{\tabcolsep}{5pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\brokenpenalty=6000
+\setcounter{secnumdepth}{1}
+\raggedbottom
+\newcommand{\PartName}{Full study}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\bfseries\color{sea}BROADCAST DOMINATION}
+\fancyhead[R]{\footnotesize\sffamily\color{muted}\PartName}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}\hyperlink{guide}{Reading guide}\quad/\quad\hyperref[sec:32]{Verification and references}}
+\fancyfoot[R]{\footnotesize\sffamily\color{muted}Full study\quad\textcolor{ink}{\bfseries\thepage}\,/\,\pageref*{last}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ruleink}\leaders\hrule height .55pt\hfill}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-16pt plus -3pt minus -3pt}
+{6pt plus 1pt}{\normalfont\Large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-11pt plus -2pt minus -2pt}
+{3pt}{\normalfont\large\bfseries\color{sea}}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{0pt}{-8pt plus -2pt minus -1pt}
+{2pt}{\normalfont\normalsize\bfseries\color{ink}}}
+\renewcommand{\@seccntformat}[1]{\textcolor{sea}{\csname the#1\endcsname}\enspace}
+\makeatother
+\newcommand{\result}[1]{\par\addvspace{7pt}\phantomsection\label{th:#1}%
+\textbf{\color{sea}Theorem #1.}\enspace}
+\newcommand{\named}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\file}[1]{{\small\ttfamily #1}}
+\newcommand{\plate}[2]{\par\smallskip\begin{minipage}{\linewidth}
+\centering\includegraphics[page=#1,width=.963\linewidth]{art/plates.pdf}\par
+\vspace{1pt}\begin{minipage}{.96\linewidth}
+\small\color{muted}\textbf{\color{sea}Figure #1.}\enspace #2
+\end{minipage}\end{minipage}\par\smallskip}
+\newcommand{\rulesea}{\par\noindent{\color{ruleink}\rule{\linewidth}{.6pt}}\par}
+\newcommand{\topic}[1]{\par\medskip{\sffamily\bfseries\color{sea}#1\par}\nopagebreak}
+\newcommand{\labelref}[2]{\hyperref[sec:#1]{#2}}
+\newcommand{\vlink}[2]{\href{https://raw.githubusercontent.com/fly-ctrl/broadcast-domination/fce99cc41e7549bc2b557dd61881d858eeafbab3/#1/#1.pdf}{#2}}
+\newcommand{\vref}[2]{\hyperref[bib:#1]{[#2]}}
+\newcommand{\oldref}[2]{\par\phantomsection\label{bib:#1}\begingroup\small
+\hangindent=2em\hangafter=1\makebox[2em][l]{\textcolor{sea}{[#1]}}#2\par\endgroup}
+\newcommand{\itemline}[3]{\hyperref[th:#1]{\textbf{#1}}&
+\hyperref[th:#1]{#2}& #3 &\pageref{th:#1}\\}
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[1]{Title and scope}{cover}
+{\sffamily\bfseries\small\color{sea}DISCRETE MATHEMATICS \hfill FULL RESEARCH PAPER}
+\rulesea
+\vspace{12pt}
+{\fontsize{26}{30}\selectfont\bfseries\color{ink}Broadcast Domination on the\\Square Grid and in the Plane\par}
+\vspace{5pt}
+{\Large\color{sea}Exact densities, constant signal and optimal lattices\par}
+\vspace{8pt}
+{\sffamily\small\color{muted}21 December 2026 \quad / \quad Preprint \quad / \quad Not peer reviewed}
+\vspace{9pt}
+
+\topic{Abstract}
+A tower at distance $d$ transmits $(t-d)_+$ units of signal in the Manhattan metric. We minimize the upper density of a set of towers supplying at least $r$ units at every point. On the square grid we determine the densities for demands three and four at every feasible integer strength, including $3/17$ at $(3,3)$ and $2/9$ at $(3,4)$. We classify the doubly periodic minimizers in these two demand families and prove a local stability estimate at $(3,3)$.
+
+At long range we measure the uncovered regions between square cores in rotated coordinates. Put $D=2t-r$. When $D\ge80r$ the optimal densities on the grid and in the plane are respectively
+\[
+    \delta(t,r)=\frac{2}{D^2+F(r)},\qquad
+    \delta'(t,r)=\frac{2}{D^2+r^2/4}.
+\]
+The grid formula is for integers $r\ge2$. With $m=\lfloor r/2\rfloor$, the correction $F(r)$ is $m^2$ when $m\equiv r\pmod2$ and $m^2-1$ otherwise. The plane formula holds for every real $r>0$ in this range.
+
+A separate Fourier argument characterizes constant raw signal by four families of line counts on the torus of side $2t$ for $t\ge3$.
+
+We also solve the single-lattice problem for real $0<r\le t$ in the plane and for integers $t\ge3$, $2\le r\le t$ on the grid. We determine the optimum within the standard congruence patterns in the latter range. Two translates of a common lattice sometimes improve on every single lattice. The unrestricted problem near equal strength and demand remains open in general. Several results use exact finite certificates.
+
+\topic{Earlier versions and materials}
+This study incorporates two short notes in
+\href{https://github.com/fly-ctrl/broadcast-domination/tree/fce99cc41e7549bc2b557dd61881d858eeafbab3}{version 1.0.0 of the project}.
+The \vlink{counterexamples}{counterexamples note} includes the $3/17$ upper bound and the symmetric gap construction. The \vlink{square16}{finite note} establishes the exact $16\times16$ answer of 53. Those results are credited where they enter. The \hyperlink{guide}{reading guide} distinguishes extensions and proof dependencies.
+
+\vfill
+\rulesea
+{\small\color{muted}
+\textbf{\color{ink}Contributions.}
+\textbf{fly-ctrl} is the Project Organizer and Repository Maintainer. The organizer set the research brief and resource limits. The project records identify \textbf{GPT-6.3 Astra Persistent}, used through OpenAI Codex, as the system that developed the mathematical results, proof arguments and verification software. AI assistance also supported the revision, checks and preparation of this text. Separate programs do not constitute independent human verification. No claim of global priority is made.\par}
+\newpage
+\renewcommand{\PartName}{Guide and scope}
+\hypertarget{guide}{}\pdfbookmark[1]{Reading guide}{roadmap}
+{\LARGE\bfseries\color{ink}Reading guide\par}
+\smallskip
+The strength and demand are positive integers on the grid. The plane allows real parameters. In all density formulas the area is measured before the change of coordinates. A periodic set has two independent translations.
+
+\topic{Three optimization problems}
+An unrestricted broadcast can use any admissible tower set. A single lattice is a translate of a full-rank lattice. A standard pattern on the grid is one congruence class $x-hy\equiv 0\bmod l$. These restrictions yield
+\[
+    \delta(t,r)\le \delta_{\rm lat}(t,r)\le \delta_{\rm std}(t,r).
+\]
+A construction beating the right-hand quantity need not determine the left-hand one. For example at $(9,9)$ the last two values equal $1/49$, whereas two cosets give an upper bound of $1/50$ for the first.
+
+\topic{Statements and proof routes}
+{\small
+\begin{tabularx}{\linewidth}{@{}lXll@{}}
+\toprule
+& Result & Proof sections & Statement\\
+\midrule
+\itemline{A}{Long-range optimal densities}{\labelref{2}{2--7}}
+\itemline{B}{Exact answers at demands three and four}{\labelref{8}{8--14}, \labelref{19}{19}}
+\itemline{C}{Finite rectangular bounds and the $16\times16$ square}{\labelref{15}{15}}
+\itemline{D}{Constant signal, sharpness and inverse strength}{\labelref{16}{16--19}}
+\itemline{E}{All ratios for a single plane lattice}{\labelref{20}{20--23}}
+\itemline{F}{Two cosets at equal strength and demand}{\labelref{24}{24}}
+\itemline{G}{Integer lattices and equality cases}{\labelref{25}{25--28}}
+\itemline{H}{When every single lattice is suboptimal}{\labelref{29}{29}}
+\itemline{I}{Exact arithmetic formula for standard patterns}{\labelref{30}{30--31}}
+\bottomrule
+\end{tabularx}\par}
+
+\topic{Proofs and computation}
+\textbf{Direct arguments.} Sections 2--7 prove A. For B, strengths at least five use a shell argument with a small hand-checkable table. Theorem D uses a known periodicity theorem. Theorem E needs two short endpoint tables and an analytic determinant bound.
+
+\textbf{Finite certificates.} The small exceptional densities in B use signed transfers and exhaustive local inequalities. C uses a separate boundary calculation and a square search. F--I use finite checks together with reductions for unbounded parameters. \hyperref[sec:32]{Section 32} gives the file index and the independent verification routes.
+
+\topic{What extends the earlier notes}
+The matching lower bound, periodic classification and stability at $(3,3)$ go beyond the first note. The general rectangle bounds extend the comparison in the second note. Theorems D--I treat separate questions. In E the first lattice construction already appears in the first note, while its optimality requires the determinant argument here.
+
+\vfill
+{\small\color{muted}\textbf{Keywords.} Broadcast domination, square grid, covering density, integer lattice, periodic configuration, discharging.\quad\textbf{MSC 2020.} 05C69, 52C15.}
+\newpage
+
+\renewcommand{\PartName}{Main results}
+\section{Main results}\label{sec:1}
+
+On the grid both $t$ and $r$ are positive integers. Let $\delta(t,r)$ be the infimum of upper tower densities in the square grid for strength $t$ and demand $r$. A tower at distance $d$ supplies $(t-d)_+=\max(t-d,0)$. Write $D=2t-r$. The analogous density in the plane is $\delta'(t,r)$.
+
+\result{A} For integer $t\ge r\ge2$ put $m=\lfloor r/2\rfloor$ and let $F(r)$ be $m^2$ if $m$ and $r$ have the same parity, and $m^2-1$ otherwise. Then
+
+\[
+\delta(t,r)\le \frac{2}{D^2+F(r)},\qquad \delta'(t,r)\le \frac{2}{D^2+r^2/4}.
+\]
+
+The plane bound holds for all real $t\ge r>0$. Both bounds are equalities if $D\ge80r$. In this range every doubly periodic optimum in the plane is a translate of a lattice. The same conclusion holds on the grid if $r\ge4$. Section~\ref{sec:7} identifies the lattices in both cases.
+
+\result{B} In the grid the exact answers for demands three and four are
+
+\[
+\begin{gathered}
+\delta(2,3)=1/2,\qquad \delta(3,3)=\frac{3}{17},\qquad \delta(t,3)=\frac{1}{2t^2-6t+5}\quad(t\ge4), \\[3pt]
+\delta(2,4)=2/3,\qquad\delta(3,4)=\frac{2}{9},\qquad\delta(t,4)=\frac{1}{2(t-2)^2+2}\quad(t\ge4).
+\end{gathered}
+\]
+
+At $t=1$ neither demand is feasible. We determine every doubly periodic minimizer for $t\ge2$. At $(3,4)$ and $(4,4)$ there are families with freely chosen binary sequences. At $(3,3)$ we give a quantitative stability statement.
+
+\result{C} The finite rectangular grid with $m,n\ge16$ satisfies
+
+\[
+\left\lceil\frac{30mn+27m+27n+24}{170}\right\rceil\le\gamma_{3,3}(G_{m,n})\le\left\lfloor\frac{3mn+6m+6n}{17}\right\rfloor-2.
+\]
+
+At $m=n=16$ the exact value is 53. The expression in \vref{1}{1, Theorem 3.11} gives 60. The lower bound alone holds for $m,n\ge8$. The exact square value was proved in \vref{10}{10}.
+
+\result{D} For any tower set in $\mathbb Z^2$ at strength $t\ge3$, constant raw signal is equivalent to two conditions. The set has period $2t$ on each axis, and on that torus every family of parallel lines $x$, $y$, $x+y$ or $x-y$ modulo $2t$ has a common tower count. The stated periods need not be least periods.
+
+The lower bounds and classifications at strengths 3 and 4 in \hyperref[th:B]{Theorem~B} use finite integer certificates. \hyperref[th:C]{Theorem~C} uses side and corner tables and a separate search on one square. \hyperref[th:A]{Theorem~A}, the large-strength part of \hyperref[th:B]{Theorem~B} and \hyperref[th:D]{Theorem~D} have direct proofs.
+
+\newpage\begingroup\setlength{\parskip}{3pt}
+\subsection{Two lattice constructions near equal strength and demand}
+
+In the plane write $\delta'_{\rm lat}$ for the infimum over translates of full-rank lattices. A second shape improves on the rectangular-gap lattice near $r=t$.
+
+\result{E} For all real $0<r\le t$,
+
+\[
+\delta'_{\rm lat}(t,r)=\frac{2}{\max\{(2t-r)^2+r^2/4,\ 9(4t-r)^2/64\}}.
+\]
+
+Each term achieving the maximum gives one lattice up to translation and square symmetry. At a tie both occur. The switch occurs at $r/t=(92-16\sqrt{2})/71$. The value $128/81$ at $t=r=1$ is for one lattice. \hyperref[th:A]{Theorem~A} gives unrestricted optimality at large $D/r$.
+
+\result{F} For every integer $t\ge4$ put $t=2k+e$, $e\in\{0,1\}$, and take $d=\lfloor(k+4-4e)/8\rfloor$, except that $d=1$ at $t=6$. Then
+
+\[
+\delta(t,t)\le \frac{2}{(5k-4d)(k+d+e)}.
+\]
+
+Two translates of the same lattice realize this bound, even when receivers fill the plane. The bound improves the grid construction of \hyperref[th:A]{Theorem~A} at all odd $t\ge5$ and all even $t\ge10$. At multiples of 16 the union is not a lattice and attains the plane lattice benchmark. Optimality among all broadcasts at those parameters is open in this work.
+
+\subsection{Integer lattices and two translates}
+
+For integer $t\ge3$ and $2\le r\le t$, write $\delta_{\rm lat}(t,r)$ for the infimum on the grid restricted to translates of single full-rank integer lattices. In particular this class includes all the standard patterns of \vref{2}{2}. Define
+
+\[
+\begin{gathered}
+C=4t-r=2M+e,\qquad e\in\{0,1\},\qquad N=M+2e, \\[3pt]
+d=\lfloor(3N+8)/16\rfloor,\qquad J=\lfloor(3M+e+4)/8\rfloor.
+\end{gathered}
+\]
+
+The three candidate denominators below correspond to twice the area per tower when realized. The first comes from \hyperref[th:A]{Theorem~A}.
+
+\[
+\begin{gathered}
+H_1=D^2+F(r),\qquad H_2=6Nd-16d^2-2e(M+1), \\[3pt]
+H_3=J(3M+e-4J).
+\end{gathered}
+\]
+
+\result{G} The optimum among all single grid lattices is
+
+\[
+\delta_{\rm lat}(t,r)=\frac{2}{\max(H_1,H_2)}.
+\]
+
+\result{H} Whenever $H_3>\max(H_1,H_2)$, except at $(6,6)$, two translates of a common lattice give a broadcast with density $2/H_3$. Thus no single lattice can be optimal for those pairs.
+
+For any fixed nonnegative integer $f$, consider $r=t-f$. For all sufficiently large $t$, a strict improvement over every single lattice holds in 23 of the 32 residue classes of $t$, namely when $C$ is odd or
+
+\[
+3C\bmod32\in\{10,12,14,16,18,20,22\}.
+\]
+
+For $t=r$ these classes work from $t=7$ onward. We claim no converse.
+
+\par\endgroup\newpage
+\subsection{Optimum within the standard class}
+
+A standard pattern \vref{2}{2} consists of all solutions of $x-hy\equiv0\bmod l$ for fixed integers $l>0$ and $h$. This is a single lattice with at least one tower in every row. Finite enumeration already computes the maximum possible index $l$ \vref{2}{2} and \vref{8}{8}. We give an arithmetic formula.
+
+\result{I} Use the parameters of \hyperref[th:G]{Theorem~G} and $m=\lfloor r/2\rfloor$. Choose an integer $x$ nearest to $(D-m)/2$ among integers coprime to $m$. Put
+
+\[
+S_1=D^2+m^2-(D-m-2x)^2.
+\]
+
+If $r=12$ and $t$ is divisible by six, replace $S_1$ by $D^2+24$. For odd $C$ set $S_2=H_2$ and $S_3=0$. For even $C$ choose $j$ nearest to $3M/16$ among integers coprime to $M$. Choose $i$ nearest to $(3M+5)/16$ with no restriction. Put
+
+\[
+\begin{gathered}
+S_2=6Mj-16j^2, \\[3pt]
+S_3=(M+1-2i)(4i-2)+(M+1-4i)2i.
+\end{gathered}
+\]
+
+Then for $t\ge3$ and $2\le r\le t$ the minimum standard density is
+
+\[
+\frac{2}{\max(S_1,S_2,S_3)},
+\]
+
+with the sole further exception $(t,r)=(8,8)$ where it is $1/39$. Either choice at a rounding tie gives the same numerical formula. The program \file{standard.py} returns actual parameters $l,h$.
+
+\subsubsection{The differences between the classes}
+
+The formula determines the optimal index and the program returns one maximizing slope. It does not purport to list all slopes. At $(8,8)$ the best single lattice has density $1/40$, so every standard pattern is suboptimal among all broadcasts. At $(9,9)$ the best standard pattern reaches the best single lattice, with density $1/49$. Two cosets give $1/50$.
+
+For fixed $t-r=f\ge0$ and sufficiently large $t$ we rule out optimality of all standard patterns in 56 classes of $t$ modulo 64 when three divides $f$, and 52 classes otherwise. On the diagonal this holds from $t=17$. The remaining classes do attain the single-lattice optimum. We leave open whether any of them attain the unrestricted optimum.
+
+The integer lattice results also give a separation estimate. At $t\ge64$, among broadcasting lattices of determinant greater than $D^2$ in the transformed coordinates, every lattice within $t/16$ of the maximum determinant has one of just two forms. Sections 26 to 28 give the precise statement and classify all maximizing lattices.
+
+\subsubsection{Dependencies}
+
+Section~\ref{sec:3} supplies the first construction for A, B, E, G and I. The proof of the sharp long-range bound ends in Section~\ref{sec:7}. The shell proof uses no short-range transfer tables. Sections 12 to 14 handle the four small exceptions, while strength two is treated after \hyperref[th:D]{Theorem~D}. The finite boundary lower bound uses only the load inequality for $(3,3)$. The square search is independent. The single-lattice comparison in \hyperref[th:H]{Theorem~H} uses \hyperref[th:G]{Theorem~G}. The proof of \hyperref[th:I]{Theorem~I} uses the projection criterion from Section~\ref{sec:29} and the estimates behind G, with a weaker determinant hypothesis.
+
+\clearpage
+\renewcommand{\PartName}{Densities and long-range geometry}
+\section{Conventions and previous results}\label{sec:2}
+
+A broadcast is a set of towers. Every site, including each tower, must receive total signal at least $r$. We use Manhattan distance in the original coordinates $(x,y)$ unless specified. On a finite rectangle the distance is the same as in the full grid and all towers lie inside the rectangle. Write $B_j$ for the integer diamond $|x|+|y|\le j$ at the origin.
+
+For the two infinite models use the limsup of tower counts in $[-n,n)^2$ divided by $4n^2$ for upper density. In the plane we consider locally finite sets. Any set with finite upper density is locally finite. Periodic means invariant under two independent translations. On the grid we may always choose large integer axis periods. In the plane, arguments for an arbitrary periodic set use a large multiple of its own period cell.
+
+\subsubsection{Reduction to periodic sets}
+
+Fix $t$ and take $n>t$, integral on the grid. Keep all towers in $[-n-t,n+t)^2$ and translate this finite set by $2n\mathbb Z^2$, taking a union. Every original supplier of a point of $[-n,n)^2$ is still present. Even if two retained towers have the same residue, the periodic set in physical space contains both translates. Hence this is a broadcast.
+
+For any periodic lower bound $c$ the number of towers in the enlarged square is at least $4n^2c$. Put $N=n+t$, divide by $4N^2$ and take the lower limit. This gives the same bound for lower and upper densities, without assuming that the density exists. It also shows that periodic broadcasts approximate the infimum. In any particular periodic proof we may enlarge the period cell until each finite neighborhood under discussion embeds in the quotient.
+
+\subsubsection{Capped signal counting}
+
+For $t\ge r$ on the grid, replace each signal by its minimum with $r$. The demand condition is unchanged. A tower has capped mass
+
+\[
+M_{t,r}=\sum_{j=1}^{r}|B_{t-j}|=r(D^2/2+(r^2+2)/6),
+\]
+
+since $|B_i|=2i(i+1)+1$. This gives $\delta(t,r)\ge r/M_{t,r}$ by summation. See Shlomi \vref{4}{4} for this counting method. The local excess is the received capped signal minus $r$. If the average excess is at least $w$ per tower, the lower bound improves to $r/(M_{t,r}-w)$.
+
+\subsubsection{Scope of the comparisons}
+
+Drews, Harris and Randolph \vref{2}{2} determined the demand-one values and the demand-two values, and gave counterexamples to the original general equality proposed in \vref{1}{1}. Their revised Conjecture 2 has one equality and seven upper bounds. Herrman and van Hintum \vref{3}{3} proved the demand-three equality for $t\ge17$ and proposed eventual equality for each fixed demand at least two. We use the numbering in the journal articles. The preprint of \vref{3}{3} states $t>17$. We credit the journal range $t\ge17$. The statements compared below concern specific formulas. We make no claim of priority.
+
+The first of our two earlier notes \vref{9}{9} contains the three-class example in Section~\ref{sec:12}, the symmetric gap tiling in Section~\ref{sec:3} and the demand-two and plane counterexamples in Section~\ref{sec:4}. In particular, the matching lower bound for $3/17$ is the additional step here. The finite note \vref{10}{10} contains the 53-tower square and its separate minimality proof. We include those arguments to make the longer results readable on their own. The estimates for all large rectangles in Section~\ref{sec:15} go beyond that square.
+
+\section{A lattice with rectangular gaps}\label{sec:3}
+
+Put $u=x+y$, $v=x-y$, so that Manhattan distance becomes maximum distance and area doubles. The grid becomes $\mathcal P=\{(u,v)\in\mathbb Z^2:u-v\text{ is even}\}$. Set $R=D/2$ and $h=r/2$, so $t=R+h$. In these coordinates take the lattice generated by
+
+\[
+A=(D,b),\qquad B=(-a,D),\qquad a,b\ge0,\quad a+b\le r\le D.
+\]
+
+Its determinant is $D^2+ab$. On the grid take integers $a,b$ of the parity of $D$. Both generators belong to $\mathcal P$. In either model the original density is $2/(D^2+ab)$.
+
+\plate{1}{The gap tiling for $D=8$, $a=4$, $b=2$. In the enlarged gap the origin of the local coordinates is the lower left corner. The labels give distances to the four towers after subtracting $R=4$.}
+
+Center a closed square of side $D$ at each tower. Add every lattice translate of the rectangle $[R-a,R]\times[R,R+b]$. The resulting sets cover the plane with disjoint interiors. Indeed a nonzero vector $iA+jB$ has maximum norm at least $D$. For nonzero coefficients of like sign use its second coordinate, for opposite signs use the first. This separates the big squares and likewise the small rectangles. For a mixed pair the center displacement has two half odd integer coefficients in this basis. Both have magnitude at least $1/2$. With like signs the second coordinate has magnitude at least $R+b/2$, and with opposite signs the first has magnitude at least $R+a/2$. These are exactly the respective sums of half widths. The areas sum to the determinant and the union is closed and periodic, proving coverage. Degenerate rectangles can be omitted.
+
+On the small rectangle write $(u,v)=(R-a+x,R+y)$. The distances to $0,A,A+B,B$ minus $R$ are respectively $y,a-x,b-y,x$. The four unclipped signals sum to $4h-a-b\ge r$.
+
+Inside the square at zero take $|u|\le v\le R$. The tower $B$ is at distance $D-v$ unless $u+a>D-v$. Ordinarily it and the origin suffice. In the exception put $u=R-x$, $v=R-y$. Then $x+y<a$ and the same four distances minus $R$ are $-y,x,b+y,a-x$. Their sum is again $a+b$. Clipping can only help. Quarter turns interchange $a,b$ and cover the remaining sectors. The symmetric case $a=b=h$ is the tiling of \vref{9}{9}. Here the two widths may be unequal or one may vanish.
+
+\section{Consequences of the construction}\label{sec:4}
+
+The product $ab$ is maximized in the plane at $a=b=h$. On the grid $a+b$ is even. The largest allowed sum is $2m$, where $m=\lfloor r/2\rfloor$. The best pair at this sum is $m,m$ when the parity permits, and $m-1,m+1$ otherwise. Any smaller sum has product at most $(m-1)^2$. This proves the upper bounds in \hyperref[th:A]{Theorem~A}, including $r=2$ where $F=0$.
+
+\subsubsection{Eventual equality fails for every fixed demand}
+
+The two parameter pairs $(t,r)$ and $(t+1,r+2)$ have the same $D$. Replacing $r$ by $r+2$ raises $m$ by one and switches the parity alternative. Thus $F(r+2)-F(r)$ is either $2m$ or $2m+2$, both positive. By the lower bound proved in Sections 5 to 7, for every fixed $r\ge2$ we have
+
+\[
+\delta(t+1,r+2)<\delta(t,r)\quad\text{whenever }2t-r\ge80r.
+\]
+
+Only the old parameter pair needs the sharp lower bound. This contradicts the eventual equality in Conjecture 8 of \vref{3}{3}. There is also a short independent disproof. For $r=2,6,8,10$ one has $F(r+2)>(r^2+2)/3$, so capped counting alone at $(t,r)$ and the construction at $(t+1,r+2)$ suffice whenever $t\ge r+1$. Sections 8 to 14 extend the same strict comparison to $r=3,4$ for these strengths. The strict capped bound in Section~\ref{sec:19} does so for $r=5$.
+
+For each $t\ge r$ write the upper bounds in \vref{2}{2, Conjecture 2} as $2/(D^2+c)$. Compare the constants in increasing order of $r$.
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering \small
+\begin{tabular}{@{}llllllll@{}}\toprule
+{\color{sea}\bfseries Demand} & {\color{sea}\bfseries 4} & {\color{sea}\bfseries 5} & {\color{sea}\bfseries 6} & {\color{sea}\bfseries 7} & {\color{sea}\bfseries 8} & {\color{sea}\bfseries 9} & {\color{sea}\bfseries 10}\\
+\midrule
+Proposed $c$ & 0 & 3 & 8 & 5 & 12 & 15 & 24\\
+Section~\ref{sec:3}, $F(r)$ & 4 & 3 & 8 & 9 & 16 & 15 & 24\\
+\bottomrule\end{tabular}\end{minipage}\par\smallskip
+
+Thus the construction proves all seven bounds, with strict improvements at $4,7,8$. For $4$ and $8$ the symmetric construction of \vref{9}{9} already suffices. In the equality of that conjecture the demand-three strength is one higher than the demand-one strength. By \hyperref[th:B]{Theorem~B} the equality fails at demand-three strength three and holds at every larger strength.
+
+\subsubsection{The plane comparison}
+
+For any $s>0$ the limit of $\delta'(s,\epsilon)$ as $\epsilon$ decreases to zero is $1/(2s^2)$. Diamonds of radius $s$ must cover the plane, giving the area bound, and diamonds of radius $s-\epsilon$ tile it. Scaling all positions and both parameters by $\alpha>0$ multiplies density by $\alpha^{-2}$. At strength one put $s=1-r/2$. The construction gives
+
+\[
+\delta'(1,r)\le 2/(4s^2+r^2/4)<1/(2s^2)\qquad(0<r\le1).
+\]
+
+This disproves the proposed equality with the limit in \vref{3}{3, Conjecture 11}. In the original coordinates the displayed limit in \vref{3}{3} differs from the area calculation by a factor of two. The strict comparison survives a common rescaling of both densities.
+
+\section{Paying for irregular gaps}\label{sec:5}
+
+We prove the lower bounds of \hyperref[th:A]{Theorem~A}. Assume $D\ge80r$ throughout Sections 5 to 7. Work in $(u,v)$ on a large period cell with $N$ towers. Measure sets by area in the plane and twice the number of their $\mathcal P$ points on the grid. In either model a period cell has measure equal to its area. For the grid one can take even axis periods. Put $e=0$ in the plane and $e=D\bmod 2$ on the grid.
+
+A tower's core is its translate of $[-R,R)^2$, of measure $D^2+e$. For odd $D$ the integer square about its center contains one extra point of its color. Let $O$ be the integral of the positive part of core multiplicity minus one, and $Z$ the measure of holes, the points outside all cores. Cell measure is
+
+\[
+N(D^2+e)-O+Z.
+\]
+
+For a tower $i$ let $c_i$ be the measure of its core covered by other cores. Then $\sum_i c_i\le2O$. Our goal is $Z-O\le N(F-e)$, with $F=h^2$ in the plane and $F=F(r)$ on the grid.
+
+Call a tower bad if its core has ordinary intersection area greater than $5Dr$ with any other core. Its $c_i$ exceeds $5Dr$ in the plane and $5Dr-1$ on the grid, since the side lengths of the intersection are integral on the grid. All other towers are good. Put $W=R+14r$. If at least one of two towers is good and their horizontal separation is at most $W$, their vertical separation is at least $D-16r$, since $(D-W)16r>5Dr$. Interchange coordinates freely.
+
+A hole is irregular if within maximum distance $W$ of a bad tower. Its unit of measure is at most its total received signal divided by $r$. Bound the contributions of bad suppliers over their entire signal squares outside their cores. Bound contributions of good suppliers within each bad tower's window of radius $W$.
+
+\subsubsection{Side strips}
+
+For one tower use four strips. On the east side, at outward coordinate $k$ between $R$ and $R+h$, allow transverse distance at most $R+h$ and weight $(R+h-k)/r$. Use the same on the north, but exclude $k=R$ on the west and south. This overcounts the normalized signal outside the core. The four one-dimensional weights integrate to $h$ in the plane. For even $D$ on the grid, east and north each cost $(h+1)/4$, west and south each $(h-1)/4$. For odd $D$ and $r=2l+1$ each sum is $l(l+1)/(2r)\le h/4$. Thus the combined weight is at most $h$.
+
+\section{Four axial witnesses}\label{sec:6}
+
+A bad supplier costs at most $h(D+2r)$, allowing two extra units for scaled grid count on a transverse interval. Fix one bad window, one side and one $k$ for the good suppliers. For east strips the admissible center abscissae lie in an interval of length $2W$. Split it into two bands of length $W$. In each, center ordinates are separated by at least $D-16r$. Those meeting the window range over length $2W+D+r=2D+29r<3(D-16r)$. Hence there are at most three transverse intervals in each band.
+
+Their clipped lengths sum to at most $2W+2(17r)=D+62r$ since only adjacent intervals overlap. On the grid add at most two per interval, giving at most $D+65r$ since $r\ge2$. Thus good contributions per bad window cost at most $2h(D+65r)$. Combining both estimates, irregular holes cost at most
+
+\[
+h(D+2r)+2h(D+65r)=1.5Dr+66r^2
+\]
+
+per bad tower. This is strictly less than half its $c_i$ in both models.
+
+\subsubsection{Regular holes}
+
+Let $p$ be any remaining hole. All towers within $W$ of $p$ are good. There is at most one per quadrant about $p$, assigning ties consistently, since $D-16r>W$. A north witness has a horizontal core projection containing $p_u$ and a vertical projection missing $p_v$ to the north. Define the three other witnesses in the same way.
+
+Test points directly north of $p$ at distances $k$ in $[h,13.5r]$, using even integers on the grid. All contributors are within the window. In the absence of a north witness every contributor must miss horizontally, since a southern miss gives no signal at this distance. On the west there are at most two such candidates. If two can occur anywhere on this ray segment their abscissae differ by at most $h$. Their vertical separation is at least $D-5.1r$ by $(D-h)5.1r>5Dr$. So simultaneous positive contributions require $k$ in an open interval of length at most $6.1r$. The same holds on the east.
+
+These two intervals cannot cover the segment of length $13r$. On the grid the endpoints before clipping are integers. An open interval of integral length $d$ with integer endpoints contains at most $\lfloor d/2\rfloor$ even integers, so the two contain at most $6.1r$ altogether. The test range contains at least $(13r-1)/2>6.1r$. At a remaining test point the west supplies at most $h$ and the east strictly less than $h$ by the half-open convention. This contradiction gives the witness. The same argument works in all four directions. For a horizontal ray the strict transverse inequality moves to the north. Reflecting a half-open core pointwise is unnecessary.
+
+\section{Rectangles, parity and equality}\label{sec:7}
+
+The four witnesses are distinct, since each misses in exactly its axial direction. Thus there is one per quadrant, with two possible cyclic assignments. Write $L,U$ for the right core endpoint of the west witness and the left endpoint of the east witness. Define $B,T$ by south and north. Then $p$ belongs to $[L,U)\times[B,T)$. Put $w=U-L>0$, $z=T-B>0$.
+
+\subsubsection{Testing the widths}
+
+At a nearby abscissa $x$ the horizontal witnesses give at most
+
+\[
+(h+L-x)_+ + (h+x-U)_+.
+\]
+
+This has minimum $(r-w)_+$ throughout the closed interval between $L+h$ and $U-h$, in either order. A minimizer lies within $h$ of $p_u$. Likewise vertically. The endpoints on the grid are integers, so we can choose integer minimizers within $h+2$ of the respective coordinates with matching parity, unless both intervals are singletons of opposite parity. Indeed one can first round inside each interval and, in a nonsingleton interval, move one more unit if necessary. In the exceptional case $w=z=r$, and altering one coordinate by one gives total at most $1<r$. Only the four witnesses can supply these tests, since $R+h+h+2\le W$ on the grid and $R+2h\le W$ in the plane. Consequently
+
+\[
+(r-w)_+ + (r-z)_+\ge r,\qquad w+z\le r.
+\]
+
+\subsubsection{Counting groups}
+
+Each witness has axial distance from $p$ in $[R,R+r]$, and transverse distance at most $R$. Its neighbor in the adjacent quadrant across the transverse coordinate has the same axial sign. Their separation on that common-sign coordinate is at most $R+r$. Hence on the other coordinate it is at least $D-11r$, since $(D-R-r)11r>5Dr$. The transverse distance is therefore at least $R-12r$.
+
+All four centers have signed coordinate magnitudes between $R-12r$ and $R+r$. If two regular holes use a common tower in the same quadrant, they differ by at most $13r$ per coordinate. Corresponding towers differ by at most $26r$ and so coincide by separation. For a fixed quartet the assignment cannot reverse. For example, if the southwest tower witnesses west, its upper edge is strictly above that of the southeast tower witnessing south. With the reverse assignment it is strictly below.
+
+Group the regular holes by these quartets. A tower corner is used in at most one group, and each group uses four corners. There are at most $N$ groups. Each lies in its one rectangle. The area $wz\le r^2/4$ finishes the plane bound together with Section~\ref{sec:6}.
+
+\subsection{Matching seams}
+
+Consider the inward edges along a seam between adjacent witnesses, for instance the right edge of the southwest core and the left edge of the southeast core. A positive horizontal gap is impossible. Test a point between those edges inclusively in the first coordinate and between $12.5r$ and $13.5r$ below $p$ in the second. On the grid the gap has integral length at least one, and one can match parity since $r\ge2$. The first coordinate differs from $p_u$ by at most $12r$. The whole signal neighborhood stays in the window. Northern towers are out of positive range, and the gap bounds the southern pair's total strictly below $r$. The other seams work the same way.
+
+If every seam matches, the inward corners are exactly the four corners of the rectangle. Their order follows from which coordinate each witness misses. For example, in one orientation the southwest, southeast, northeast and northwest centers are respectively
+
+\[
+(L-R,T-R),\quad (L+R,B-R),\quad(U+R,B+R),\quad(U-R,T+R).
+\]
+
+On the grid the difference of inward corner coordinates is even for southwest and northeast, and has parity $D$ for the other two. Thus $w,z$ both have parity $D$. When $D$ is even the scaled count of the half-open rectangle is $wz$. When $D$ is odd the lower left corner comes from the northwest or southeast core in the two assignments. Adding $(1/2,1/2)$ to that corner gives an integer pair outside $\mathcal P$. Alternation gives scaled count $wz-1$. In either case the count is at most $F-e$.
+
+If some seam overlaps on the grid it overlaps by at least one, with common transverse length at least $D-13r$. Each incident good tower then has $c_i\ge D-13r-1$. The rectangle has scaled count at most $wz+1\le F-e+2r$ by the formula for $F$. Assign the extra $2r$ to one such tower. At most four groups use that tower, and $8r<(D-13r-1)/2$. These payments and the bad-tower payments use disjoint sets of towers. Hence $Z-O\le N(F-e)$. Since density is twice the tower count divided by transformed area, \hyperref[th:A]{Theorem~A} follows.
+
+\subsubsection{Periodic equality}
+
+Every positive overlap gives strict slack. Indeed, if there are charges against any $c_i$, each such charge total is strictly below $c_i/2$. With no such charges and $O>0$, the subtracted $O$ itself gives strict slack. Thus equality forces zero overlap. If $F>e$, equality requires a group at every tower corner and $wz=F$ in every group. Every seam matches, since any overlap has transverse length at least $D-13r>0$. The two eastern corners of one tower must give the same eastern neighbor, since both offsets are $(D,\pm z)$ with $z\le r$ and distinct neighbors would overlap. Thus they agree on orientation and $z$, hence on $w$ by the product. The same argument around each core and across its neighbors propagates one lattice. It covers within distance $t<D$, excluding extra towers by overlap. This gives precisely Section~\ref{sec:3} up to translation and square symmetry. On the grid the condition $F>e$ excludes demands two and three. We infer no uniqueness from the group count in these two cases.
+
+\clearpage
+\renewcommand{\PartName}{Demands three and four}
+\section{Two small demands, one counting argument}\label{sec:8}
+
+We now prove \hyperref[th:B]{Theorem~B} when $r\in\{3,4\}$ and $t\ge5$. Work on the original square grid. Put
+
+\[
+k=t-r+1,\qquad D=2k+r-2.
+\]
+
+Thus $k\ge3$ for demand three and $k\ge2$ for demand four. The capped mass is exactly $r(D^2+F(r))/2+4$. It suffices to show an average excess of at least four per tower. Section~\ref{sec:3} gives matching constructions with $a=b=1$ for demand three and $a=b=2$ for demand four.
+
+\subsubsection{Payments from a receiver}
+
+Let $S$ denote total capped signal. A receiver pays only towers contributing a capped signal $a\ge r-1$. Such a tower is at distance at most $k$. Its contribution is $r$ up to distance $k-1$ and $r-1$ at distance $k$.
+
+\textbf{Demand four.} Pay $\min(a-2,S-4)$ to each eligible tower. With two or more such towers, subtracting two from each leaves at most $S-4$ in total. With one the bound is explicit.
+
+\textbf{Demand three.} If exactly two towers contribute and both are eligible, pay $a-3/2$ to each. In all other cases pay $\min(a-1,S-3)$ to each eligible tower. With at least three contributors the subtractions of one and the omitted unit contributions save at least three. With one eligible tower the cap suffices. These payments are nondecreasing under addition of towers. In particular, passing from two eligible contributors to three or more contributors can only increase their payments.
+
+Call the sum at a tower its credit. A lower estimate based on two towers alone may therefore ignore additional towers. At sites where the two alone supply less than the demand, count zero. With just one other tower of positive capped signal $b$, the following pair payments are useful. Each row lists values for increasing $b$ starting at one.
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering \small
+\begin{tabular}{@{}lll@{}}\toprule
+{\color{sea}\bfseries Demand} & {\color{sea}\bfseries Own signal} & {\color{sea}\bfseries Pair payments}\\
+\midrule
+3 & 3 & $1,\ 3/2,\ 3/2$\\
+3 & 2 & $0,\ 1/2,\ 1/2$\\
+4 & 4 & $1,\ 2,\ 2,\ 2$\\
+4 & 3 & $0,\ 1,\ 1,\ 1$\\
+\bottomrule\end{tabular}\end{minipage}\par\smallskip
+
+Call towers with credit less than four weak. We will charge each missing unit to two nearby towers with enough spare credit. All computations in Sections 8 to 11 use only the table, the payment rules and grid distances.
+
+\section{Nearby towers}\label{sec:9}
+
+Fix a tower at zero. Call offsets of length less than $D$ close. Write $e,g$ for perpendicular signed coordinate unit vectors. In this discussion the two signs along the same coordinate are different directions. The only close offsets that by themselves can leave the credit at most four are among
+
+\[
+A=(D-1)e,\qquad B=(D-2)e+g,\qquad C=(D-2)e.
+\]
+
+\subsubsection{Eliminating the other offsets}
+
+For a displacement $(u,v)$ in the first quadrant, the shell of radius $j\le u+v$ contains $\min(u,j)-\max(0,j-v)+1$ vertices of shortest paths. Their distance to the second tower is $u+v-j$. If a path ends early we may continue it outwards, choosing coordinates monotonically so that the distance at radius $j$ is $|u+v-j|$.
+
+For demand three, a tower at distance at most $2k-2$ gives at least $1+3/2+3/2+1/2$ at radii $k-3$ through $k$ along a shortest path, extended if necessary. At distance $2k-1$ a nonaxial tower has at least two shortest-path vertices at each of radii $k-1,k$, paying at least $3/2$ and $1/2$ apiece respectively, plus at least one unit at radius $k-2$. For distance $2k$ and both coordinate magnitudes at least two, each of radii $k-1,k$ has at least three shortest-path vertices. These give at least $3+3/2$.
+
+For demand four, distance at most $2k-1$ gives $2+2+1$ on the extended path at radii $k-2,k-1,k$. At distance $2k$ a nonaxial tower gives at least $2+2$ at two points of radius $k-1$ and one more at radius $k$. At distance $2k+1$ with both coordinate magnitudes at least two, we obtain at least two points at radius $k-1$ and three at radius $k$, each paying one.
+
+\subsubsection{What remains}
+
+For either demand $A$ gives a unit at $(k-1)e$ and another payment at $ke$, a half for demand three and one for demand four. Type $B$ gives the same two payments and also their counterparts at $(k-2)e+g,(k-1)e+g$. Type $C$ gives payments at $(k-2)e,(k-1)e,ke$, respectively $1,3/2,1/2$ or $1,2,1$.
+
+A $B$ or $C$ together with any close neighbor in a different principal direction gives more than four. For demand three the latter pays at both outer radii on its own axis, disjoint from the listed sites of the former since $k\ge3$. For demand four the payment at the outermost site alone is new and suffices. For demand four the only weak possibilities are no close neighbor or a single $A$. For demand three, two close offsets with the same $e$ and at least one $C$ give at least $1+2+1$ on that axis. With $B$ and no $C$ they give $2+1$ on the axis and at least $1+1/2$ off it. Thus a weak tower for demand three has only $A$ neighbors among close towers, or a single $B$ or $C$.
+
+\section{Missing neighbors on the next shell}\label{sec:10}
+
+For a weak tower at zero with only $A$ offsets close, test each axis $f$ without a close offset. For a single close $B$ or $C$ test only $f=-e$. Let $g$ now be perpendicular to $f$. For the two sites
+
+\[
+q=kf+g,\quad kf-g
+\]
+
+and their respective predecessors $kf,(k-1)f\pm g$ on shell $k$, the close neighbors give no signal. This follows by distance, since the projection of each tested site or predecessor onto any occupied $A$ direction is at most one. The single $B$ or $C$ is on the opposite side. The test costs no previously listed credit.
+
+Say a tower extends a vertex if a shortest path from zero to that tower passes through the vertex. Each predecessor receives $r-1$ from zero, so it needs an extending tower at distance $D$. At $q$ the contribution from zero is $r-2$. Call the test at $q$ broken if no tower at distance $D$ extends $q$. Otherwise such a tower extends both predecessors. If neither test on $f$ is broken, the extending towers are distinct because the two sites are in different strict quadrants. Both send one to $kf$, giving the central tower a credit of one there.
+
+With $m$ close offsets all of type $A$, those offsets already give at least $3m/2$ units at distinct sites, and we test $4-m$ directions. A lone $B$ or $C$ at demand three gives three units and we test one direction. Losing a tested direction requires at least one break. Thus the credit is at least four minus the number of broken tests. Each quadrant contains at most one break. In the only case needing proof, the quadrant is between two tested axes and there are only close offsets of type $A$. A shell-$k$ vertex with coordinates $(1,k-1)$ in the quadrant has an extending tower at distance $D$. Both coordinates of that tower are positive and one is at least $k+1$. It extends one of $(1,k),(k,1)$.
+
+\subsubsection{Cost of a break}
+
+Write a broken site as $q=(x,y)$ in positive quadrant coordinates, swapping axes so $x\ge2$. The extending tower of $(x-1,y)$ is forced to be $C'=(x-1,D+1-x)$, since it fails to extend $q$. Only towers at distance $D+1$ extending $q$ can supply the missing two units, each giving one. Indeed distance to $q$ has fixed parity on shell $D$, so a nonextending tower there is out of range. Choose two suppliers
+
+\[
+U_j=q+(j,l-j),\qquad l=t-1,\qquad 0\le j_1<j_2\le l.
+\]
+
+Their mutual distance is $2(j_2-j_1)$ and their distances to $C'$ are $2j+1$. Some pair in this triple is at distance at most $l$. Otherwise $j_1\ge\lceil l/2\rceil$ and $j_2-j_1>l/2$, impossible.
+
+\section{Balancing the accounts}\label{sec:11}
+
+Each break is charged half a unit to each endpoint of a close pair from Section~\ref{sec:10}. We check their available credits and the number of possible charges.
+
+\subsubsection{A small pair calculation}
+
+Here are the minimum pair credits at distances $d=1,2,\ldots,t-1$. The row marked balanced uses only offsets whose absolute coordinates differ by at most one.
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering \small
+\begin{tabular}{@{}ccll@{}}\toprule
+{\color{sea}\bfseries $r$} & {\color{sea}\bfseries $k$} & {\color{sea}\bfseries Allowed offsets} & {\color{sea}\bfseries Minimum credits in order of $d$}\\
+\midrule
+3 & 3 & balanced & $22,\ 22,\ 16,\ 13.5$\\
+3 & 4 & all & $41,\ 37.5,\ 27,\ 19.5,\ 12$\\
+4 & 2 & all & $18,\ 13,\ 10,\ 4$\\
+4 & 3 & all & $38,\ 31,\ 26,\ 16,\ 10$\\
+\bottomrule\end{tabular}\end{minipage}\par\smallskip
+
+To reproduce each entry, take $v=(d-i,i)$ for $0\le i\le\lfloor d/2\rfloor$ or just the largest $i$ in the balanced row. For each $p\in B_k$ use the pair table of Section~\ref{sec:8} with $a=\min(r,t-|p|_1)$ and $b=\min(r,(t-|p-v|_1)_+)$. Add over $p$, taking zero when $b=0$, and minimize over $i$. At $(r,k)=(4,2)$ the single offset $(2,2)$ gives eight.
+
+For larger $k$ the last row for each demand is a lower bound. Stop a shortest path to the other tower after at most the smaller row's $t-1$ steps, using the full path if shorter. Restoring the extra steps increases the distance from any old site by at most the increase in strength. Neither contribution decreases there. The pair table is nondecreasing in each entry.
+
+For demand three all pair offsets from the triple are balanced up to signs and order. The charged endpoints therefore have credit at least 12. For demand four and $k\ge3$ they have at least 10. For $k=2$ take a pair at distance at most three if possible. Otherwise $j_1=2,j_2=4$, with mutual offset $(2,-2)$, giving eight to each.
+
+\subsubsection{How many charges can meet?}
+
+Both endpoints are in the same strict quadrant of the weak tower. A charged endpoint thus pays at most once per weak tower. All weak origins lie within distance $D+1$ of the charged endpoint. They are at distance at least $D-2$ from any other tower for demand three, and at least $D-1$ for demand four.
+
+\subsection{The charge budget and periodic equality}
+
+Pass to maximum distance coordinates. For demand three divide the square of radius $D+1=2k+2$ into four by four equal boxes of side $k+1<2k-1$. No box contains two weak origins and the central four contain none. The twelve possible half-charges cost at most six, strictly less than the surplus $12-4$.
+
+For demand four use three by three boxes. The side $(4k+6)/3$ is less than $2k+1$. The central box is excluded. Eight half-charges suffice. When the available credit is only eight, the chosen close partner at offset $(\pm2,\pm2)$ lies in a noncentral box and excludes another weak origin there. Thus every charged tower keeps strictly more than four. For the last exclusion the partner is at maximum distance four while the central box has half width $7/3$ and each box has diameter $14/3<5$ in that norm. Edges of boxes may be assigned consistently to either side. This proves the required lower bound.
+
+\subsubsection{Eliminating all close neighbors}
+
+In a periodic optimum no tower can have initial credit above four, and every receiver spends its full excess. In particular a break as in Section~\ref{sec:10} is impossible whenever the tested sites and their predecessors see no close neighbor. Two close offsets with the same principal axis are also impossible, since their mutual distance is at most two and the short-distance argument of Section~\ref{sec:9} gives strict surplus, including for unbalanced offsets.
+
+If only type $A$ occurs close, testing all other axes gives a strict surplus as soon as one $A$ occurs. With a single $B$ or $C$ along $e$, testing $-e$ gives another unit beyond the pair payments. That suffices for demand four. For demand three also test $-g$, where $g$ is the transverse direction of $B$ or either transverse direction for $C$. The neighbor cannot reach the tested sites or predecessors, and $-kg$ is another unused site. The credit is at least five. Thus all pairs are separated by $D$ or more.
+
+\subsubsection{Propagation}
+
+Join consecutive vertices on shell $k$ around a tower. Each edge has a common extending tower at distance $D$, by applying Section~\ref{sec:10} to the outer corner of the edge. For an interior corner both predecessors are free from close suppliers and the same broken-test argument applies. In detail, both coordinates of the corner are positive and their sum is $k+1$. One of them is at least two. Calling this the first coordinate reproduces the forced predecessor and two suppliers of Section~\ref{sec:10}. The resulting high-credit pair is impossible regardless of the initial credit of the tower at zero. Select one such extension for every edge. Each change at a shared vertex gives a unit, including a necessary change at every axis. Thus no extra change is allowed. Since each quadrant contains $k\ge2$ edges, this forces a unique common extension per quadrant. Indeed, altering the extension of only one edge would introduce a change at an interior vertex of the quadrant. Both coordinate magnitudes are at least $k$.
+
+For demand three they are $k,k+1$. Two large components toward one axis would place two towers only $2k$ apart. For demand four each extension reaches at least one axial site at radius $k+1$. No two reach the same one, since then three signals of two create excess with no eligible recipient. Any further supplier is at least $D-(k+1)=k+1$ from that site and thus also ineligible. Thus the magnitudes are $k,k+2$. In both cases the four choices cycle. Exactly one of the two adjoining extensions has a large component on each axis. Choosing the first extension therefore determines all four. Each neighbor shares the reverse displacement and therefore the orientation, forcing the lattice of Section~\ref{sec:3}. Its range $t-1<D$ excludes additional towers.
+
+\clearpage
+\renewcommand{\PartName}{Short-range certificates}
+\section{The exceptional density 3/17}\label{sec:12}
+
+At strength and demand three, put towers where
+
+\[
+x-4y\bmod17\in\{0,3,10\}.
+\]
+
+For one residue class the positive weights, indexed by the displacement residue, are three at zero, two at $\pm1,\pm4$, and one at $\pm2,\pm8,\pm3,\pm5$. Summing translates by $0,3,10$ gives four at $16,0,1,2,3,4$ and three at all other residues. This proves the upper bound from \vref{9}{9}, already strictly below the proposed $1/5$ in \vref{2}{2}. An even smaller modulus gives a second counterexample. At $x-3y\bmod11\in\{0,4\}$ the signals are four on residues zero through four and three elsewhere, with density $2/11$.
+
+\plate{2}{The three tower classes occupy 51 sites of the $17$ by $17$ cell. Shading marks the six residues with an extra unit of signal. The right panel sums over 17 receiver classes, one of each kind.}
+
+\subsubsection{The lower certificate}
+
+Use integer units of $1/29952$. At a receiver let $P\subseteq B_2$ be the exact set of contributing tower offsets. For each tower $u\in P$ start with a charge of 29952. In \file{shares.json} a row $[u,A,w]$ of the share table caps that charge at $w$ whenever $A\subseteq P$. Include all eight symmetries of the square. Take the smallest applicable charge. Checking the $2^{13}$ subsets establishes that every mask supplying at least three pays at least 29952 in total. There are 8151 such masks. The charge to a fixed tower cannot increase as towers are added.
+
+Adjust each tower's collected charge with signed transfers. For towers at $x,x+u$ a transfer row $[u,A,w]$ adds $w$ to the first if the exact tower set in $B_4\cap(u+B_4)$ relative to $x$ is $A$. Include the reverse row $[-u,A-u,-w]$ and all square symmetries. Count a key only once, requiring duplicates to agree. All unlisted transfers vanish. These rules cancel in the sum over towers.
+
+The local integer inequality checked in Section~\ref{sec:13} is that each adjusted load is at most $169728$. In a period with $N$ towers and $V$ vertices, summing gives $29952V\le169728N$. Hence the exact density is $3/17$. The passage from this periodic inequality to arbitrary sets is the fixed-strength argument of Section~\ref{sec:2}.
+
+\section{Finite proof of the 3/17 lower bound}\label{sec:13}
+
+A star at a tower records the occupied and vacant positions of $B_4$ relative to that tower. There are 40 free bits. These determine all charges and transfers to the center. We need the inequality only for stars satisfying all 13 receivers in $B_2$. The files use signed integers throughout.
+
+\subsubsection{First check by monotonicity}
+
+The program \file{verify17.py} expands 454 share rows and 19 transfer rows, the latter into 304 directed keys. Every possible star contains an inclusion-minimal set of towers that includes the center and supplies those receivers. To list them, select a deficient receiver. Branch on the first still available contributor in the target set, excluding earlier alternatives. Once no receiver is deficient, a minimal target must already have been reached. Test removal of single noncentral towers for minimality. This yields 57402 supports in 7389 square symmetry classes.
+
+At a support or a larger set, compute the actual adjusted load. Also bound every extension by the current unadjusted load plus all positive transfers still possible. If the bound passes, stop this branch. Otherwise an extension violating the inequality from a passing set must activate a positive transfer or deactivate a negative one, by monotonicity of the ordinary charges.
+
+For a positive activation add all missing required positions, provided no forbidden position is occupied. For a negative deactivation add one of the forbidden positions to the active rule. Branch over these possibilities. Every violating extension must contain at least one resulting larger set. Each recursive step adds a tower, and repeated sets need be checked only once. This examines 65785 distinct masks including the initial representatives. The largest adjusted load found is $169728$.
+
+\subsubsection{Second check by direct partition}
+
+The separate \file{partition17.cpp} starts with all 40 bits open. For each receiver, a ternary table gives the maximum charge to the center consistent with the decided bits and demand at this receiver alone. Compute leaves by exact masks and take the maximum of the two choices for each undecided bit. If one receiver is infeasible discard the branch. Otherwise add the individual maxima, every possible positive transfer and only the forced negative transfers.
+
+When this upper bound is at most $169728$, the whole subcube passes. Otherwise split a bit both ways. The final bound with all bits fixed is exact. The check partitions $2^{40}$ assignments into 211277324 discarded for local infeasibility and 1099300350452 proved safe. Some assignments in the second group may themselves be infeasible. No minimal-support list is needed.
+
+\subsection{Rigidity and stability}
+
+A model is an image of the three-class pattern under translation and square symmetries. At each site record the excess of the receiver charge over 29952, adding at a tower the difference between 169728 and its adjusted load. This nonnegative integer slack sums to $169728N-29952V$ per period. On a square of side $n$ the same identity holds up to $O(n)$. Only charges and transfers with one endpoint in a boundary strip of fixed width can enter or leave the sum, and each has bounded size.
+
+\subsubsection{Equality stars}
+
+The script \file{rigidity.py} repeats the partial-assignment bound using only exact-total receiver masks, discarding when the bound is strictly below 169728. At leaves keep equality. There are 849 stars with the central equality and all 13 receiver equalities.
+
+For each other tower of a star require some neighboring star from the list matching every occupied and vacant bit on their intersection. Three simultaneous rounds leave 104, 34 and 24 stars. Next require the neighboring choices to match each other on all pairwise overlaps as well. This leaves 12 stars. Among these, every star permits exactly one joint tuple of neighbors. On the $17\times17$ torus we count 68 distinct models. Exactly 12 contain the origin, with distinct stars giving precisely this list.
+
+Zero slack everywhere thus forces the model of one tower to propagate through steps of length at most four between model towers. This graph is connected. From a residue-zero tower take two-step walks using differences of displacements to the same residue, first to class three and then, in a separate walk, to class ten. These include
+
+\[
+(3,0)-(-1,-1)=(4,1),\qquad(1,2)-(2,-2)=(-1,4).
+\]
+
+Their determinant is 17, so they generate the kernel of $x-4y$ modulo 17. Each other class neighbors class zero. No additional tower fits, since every point is within two of a model tower. This proves periodic rigidity.
+
+\subsubsection{Beyond periodicity}
+
+For upper density $d$ and fixed integer $s\ge0$, the upper density of centers whose $B_s$ pattern disagrees with every model is at most
+
+\[
+|B_{s+28}|\,29952(17d/3-1).
+\]
+
+Zero slack to distance two gives the initial condition. Three simultaneous pair tests and one simultaneous tuple test each cost four more units of radius. Hence radius $2+4(3+1)=18$ suffices for the final list. To use uniqueness within this final list we must also know that the neighbors belong to it. Two successive steps thus cost another eight units, reaching 26. The checker tests that each site within three of a model tower lies within two of a model tower reachable in at most two edges. If slack vanishes to radius $s+28$ about a site, choose a tower within two. Walk any shortest grid path out to radius $s$. At each step the current tower lies within $s+2$ of the start, so propagation supplies a matching tower within two of the next site. This fixes its occupancy in the same model. Every center failing the model test has a positive slack site within $s+28$. Each such site accounts for at most $|B_{s+28}|$ centers. Sum over the enlarged window, divide by the original window size and take the upper limit. The boundary correction vanishes, giving the stated estimate. A sparse change, such as adding one tower, can preserve optimal density.
+
+\section{Three short-range excess certificates}\label{sec:14}
+
+Start with strength four and use raw signal of mass 44. The final case in this section has strength three and mass 19. A receiver of total $S\ge r$ pays from its excess $S-r$. The targets in the last column give the desired bounds by summing over towers.
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering \footnotesize
+\begin{tabular}{@{}llllll@{}}\toprule
+{\color{sea}\bfseries Demand} & {\color{sea}\bfseries Certificate} & {\color{sea}\bfseries Unit $U$} & {\color{sea}\bfseries Scale $c$} & {\color{sea}\bfseries Radius $j$} & {\color{sea}\bfseries Target per tower}\\
+\midrule
+3 & \file{waste43.json} & 60 & 4 & 6 & $5=44-3(13)$\\
+4 & \file{waste.json} & 30 & 8 & 5 & $4=44-4(10)$\\
+\bottomrule\end{tabular}\end{minipage}\par\smallskip
+
+Compute in multiples of $1/240$, where $cU=240$. For a tower contributing $a$ at this receiver use the integer payment
+
+\[
+c\,\lfloor Ua(S-r)/S\rfloor.
+\]
+
+For $r<S\le5$ a payments row $[u,A,w]$ overrides this value by $w$ at offset $u$ for the exact set $A\subseteq B_3$ of all contributing tower offsets, with square symmetries. The checks enumerate all 4296 such masks for demand three and 3196 for demand four. They verify that the total is at most $240(S-r)$ and each payment is nonnegative and nondecreasing as towers are added. To pass from total four to five test every new unit contributor. Compare each special value also to the regular payment at six. From six onwards both properties follow from the formula.
+
+The signed flow rows have exactly the transfer convention in Section~\ref{sec:12} with $B_j$ in place of $B_4$. They adjust total payments to a tower and cancel globally. The center's receipts depend only on $B_6$, which has 84 free bits. We require the 25 sites in $B_3$ to receive at least $r$. The sum of the receipts before transfer is bounded by the total excess, and the adjustments cancel. Thus the two targets imply $44N-rV\ge5N$ or $44N-rV\ge4N$, respectively.
+
+\subsubsection{Two complete partitions of the proof obligation}
+
+The Python check \file{verify4.py} first ignores negative transfers. This suffices on all stars with no active negative transfer. Next, for each possible negative transfer up to symmetry, fix its exact intersection and check all compatible stars using both signs. This covers the remaining stars, possibly more than once.
+
+During either search, ordinary receipts cannot decrease under extension. For each other tower position take the worst still possible negative adjustment, or zero if none. The sum with the current ordinary receipts gives a lower bound. Stop if it reaches the target. At a deficient receiver branch on its first further contributor as in Section~\ref{sec:13}.
+
+\subsection{Classifying equality at strength four}
+
+Once the receivers pass, verify the current tower set directly. A violating extension must add a missing bit of a possible negative transfer or a forbidden bit of an active positive transfer. Branch by the first such new bit, excluding earlier alternatives. This exhausts the possibilities by induction on the number of unassigned bits.
+
+The C++ checker \file{partition4.cpp} separately splits the 84 bits into disjoint subcubes. If even all remaining towers cannot meet a receiver's demand, discard that branch. Add to current ordinary receipts the worst possible deduction per other position and the forced positive transfers. If this exceeds the target, the subcube passes strictly. Otherwise branch both ways on an undecided bit. With no free bit the bound is exact. This checks $2^{84}$ assignments for each demand and outputs all equality stars. Here equality refers to the central tower only, a necessary condition in any periodic optimum.
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering \footnotesize
+\begin{tabular}{@{}llllll@{}}\toprule
+{\color{sea}\bfseries Demand} & {\color{sea}\bfseries Transfer rows} & {\color{sea}\bfseries Directed keys} & {\color{sea}\bfseries Equality stars} & {\color{sea}\bfseries After one round} & {\color{sea}\bfseries After two}\\
+\midrule
+3 & 165 & 2632 & 17800 & 32 & 2\\
+4 & 45 & 704 & 1932 & 34 & 10\\
+\bottomrule\end{tabular}\end{minipage}\par\smallskip
+
+Each round of \file{rigidity4.py} checks pairwise agreement with a possible star at each other tower in the radius-six ball, as in Section~\ref{sec:13}. The checker compares the survivors with the following explicit patterns and checks that neighboring choices preserve the family and direction.
+
+\subsubsection{The surviving patterns}
+
+At demand three the two stars are from the lattice generated by $(3,2),(-2,3)$ and its reflection. At demand four two stars come from $(3,1),(-1,3)$ and its reflection. Each generator lies in the star, so these propagate to entire lattices.
+
+The remaining eight stars are obtained from chains. Up to translation and reflection, use all points satisfying
+
+\[
+x-y=5i,\qquad x\equiv b_i\pmod 2,\qquad i\in\mathbb Z,
+\]
+
+where the bits $b_i$ are arbitrary. A centered star sees the chain through zero in steps of $(2,2)$, plus a choice of bit on each neighboring line. Both diagonal directions occur. The same-direction condition propagates along a chain, and each neighboring line gets a seed, forcing all chains. In each family no extra tower fits because there is a forced tower within three of every point.
+
+A chain gives four units at transverse distance zero or one. At distance two it gives two or four, and the next line at distance three gives two. This proves sufficiency for every sequence. The density is $1/10$ by counting every other site of every fifth line. Periodic broadcasts in this family correspond exactly to periodic bit sequences, as doubling a transverse period preserves parity.
+
+\subsection{Demand four at strength three}
+
+Take $x-2y\bmod9\in\{0,4\}$. The signal is six at residue two and four elsewhere. To prove optimality we show that there is at least one unit of excess per tower on average. Since a tower sends 19 in total, we get $19N-4V\ge N$, or $N/V\ge2/9$.
+
+\subsubsection{A short certificate}
+
+At a receiver of total $S\ge4$, allocate to each tower contributing $a$ the amount
+
+\[
+\lfloor 2520a(S-4)/S\rfloor.
+\]
+
+The sum is at most $2520(S-4)$. For each matching signed row of \file{waste34.json} \textbf{subtract} its amount from the tower's receipts. Use precisely the intersection, symmetry, reversal and deduplication conventions of Section~\ref{sec:12}. There are 65 rows and 1040 directed keys. As before these adjustments sum to zero.
+
+We check that each tower gets at least 2520 after adjustment. A star records the 40 free bits in $B_4$. All receivers in $B_2$ must be satisfied. In \file{verify34.py} discard a branch if even the maximum possible signal at a receiver falls below four. Otherwise evaluate its payment with the larger of four and its signal from the occupied bits already fixed. This is a lower bound by monotonicity. Add every forced signed adjustment and every still possible negative adjustment. If the result exceeds 2520, stop. Otherwise split the next bit both ways. The final bound with no bits left is exact.
+
+The program \file{partition34.cpp} uses another order, favoring a receiver still short of demand, and charges only the worst possible loss per other tower position. Both checks cover $2^{40}$ assignments and agree on the exact list of 738 tight stars.
+
+\subsubsection{The first split}
+
+In a periodic optimum every tower must be tight. Two rounds of pair tests as in Section~\ref{sec:13} leave 44 and then 20 stars. Use all compatible neighbor tuples from these 20, checking every pairwise intersection. Each star has a unique other tower at distance two and none closer. Its towers supply positive signal to every point of $B_3$. Consequently all towers are connected by steps of length at most four. Follow a unit grid path between any two towers, maintaining a tower within two of the current position. Each extension of the path stays within three of that tower, so one can move to a tower in its star and continue. Finish with a step to the target tower.
+
+\subsection{The two kinds of minimizer}
+
+Eight stars have a diagonal partner. They are the centered stars of the following pattern, listed modulo six in both coordinates.
+
+\[
+(0,0),(0,3),(1,4),(2,1),(3,2),(3,5),(4,4),(5,1).
+\]
+
+Each has a unique neighbor tuple, the one from this pattern. Thus one such star forces the entire pattern. Direct summation verifies it on the torus.
+
+\subsubsection{Axial pairs}
+
+For $s=\pm1$ let $A_s$ consist of the remaining stars on which $x+sy$ omits one residue modulo three. The two families have eight members each, four in common, covering all twelve axial stars. The following finite facts are checked by \file{verify34.py}.
+
+\textbf{Propagation.} For each star belonging only to $A_s$, the tuple rule in two steps forces copies at displacements $\pm(3,-3s)$. Thus the star repeats on a whole line.
+
+\textbf{Crossings.} Exclusive stars of opposite signs cannot coexist. The two lines of copies conflict on overlapping bits or require distinct stars at one center. For each of the 16 ordered choices of a positive and a negative star, reduce their displacement modulo $(3,3),(3,-3)$ to $0\le x<3,\ 0\le y<6$. In all 288 tests one finds a conflict using at most three steps on each line.
+
+\textbf{Spacing.} Among tuples contained in $A_s$, the omitted global residue agrees at every neighbor. Within the radius-four star of a member of $A_s$, the origin is the only tower on the line $x+sy=0$. This is a local separation condition.
+
+If an exclusive star occurs, opposite exclusive stars are ruled out by the crossing test. If none occurs, either sign works. Hence all stars belong to one $A_s$. Connectivity and the tuple condition give one common omitted residue. After reflection and translation all levels $x+y=3j$ are vacant. On every other level consecutive towers differ by at least three in $x$, since a smaller gap would be seen in the star. Periodicity and density $2/9$ force equality on every occupied level and forbid any further empty levels. Indeed one can use periods along and across the lines that are multiples of three and count in that cell.
+
+\subsubsection{Free choices}
+
+On levels $x+y=3j\pm1$ use exactly the towers with $x\equiv p_j\pm h_j\bmod3$. Here $h_j=0$ or $1$ since a tower on the lower level has its axial partner on the upper one, with change in $x$ of zero or two. Across the next unit gap, changes zero and one modulo three would give adjacency. Hence
+
+\[
+p_{j+1}\equiv p_j+h_j+h_{j+1}-1\bmod3.
+\]
+
+All bit sequences work. Normalize $p_0=0$ and test $x+y=0,1,2$ with $x=0,1,2$ for each triple of consecutive bits. All 72 tests pass. A ball of radius two at any of these levels meets only the pairs of layers indexed by $-1,0,1$, so the test is exhaustive even for an arbitrary sequence. The occupied levels have one tower per three horizontal coordinates, so the density is $2/9$ by counting in large squares. Periodic sequences give doubly periodic patterns since three repetitions restore the phase. A transverse period conversely forces periodic bits. In fact a transverse period must preserve the vacant residue, and the two layer phases in each pair recover the bit from their difference.
+
+\plate{3}{Two periodic minimizers at $(3,4)$, shown on $12$ by $12$ windows with the second coordinate increasing upwards. The left panel repeats the six-period pattern. The right panel takes $h_j=0$, $p_j=-j$ and highlights the vacant levels.}
+
+\clearpage
+\renewcommand{\PartName}{Finite rectangles}
+\section{Rectangles and the finite-grid formula}\label{sec:15}
+
+Theorem 3.11 of Blessing, Johnson, Mauretour and Insko \vref{1}{1} asserts that for $n\ge m\ge16$ the $(3,3)$ number equals the ordinary domination number $\lfloor(m+2)(n+2)/5\rfloor-4$. The witness in \vref{10}{10} contradicts this at the first square. We obtain smaller broadcasts throughout that range. The ordinary domination theorem concerns a different constraint.
+
+\plate{4}{The witness in \file{16.txt} from \vref{10}{10}. Each cell on the right shows the sum received from all towers. Parentheses in the key give the number of cells at each signal level.}
+
+In the smallest square in that range, \file{16.txt} gives 53 towers. For the 256 receivers the multiplicities of signal levels $3,4,5,6$ are $141,95,16,4$. Direct summation in \file{finite.py} checks this example against the proposed value 60. The last two parts of this section give the minimality argument from \vref{10}{10}. The two bounds for general rectangles below use different certificates.
+
+\subsubsection{A short counterexample without tables}
+
+In an $n$ by $n$ square keep the three-class pattern of Section~\ref{sec:12} and add the entire perimeter. A boundary site sees its own tower. One step in, a site sees a boundary tower at distance one and another at distance two. Farther in, no positive contributions were lost. For $17$ dividing $n$ the count is at most $3n^2/17+4n-4$, strictly below the proposed value for all sufficiently large such $n$.
+
+\subsubsection{A bound throughout the range}
+
+Repeating a finite rectangle preserves its internal contributions. The resulting periodic set gives the area lower bound $3mn/17$ by Sections 12 and 13. We sharpen it below. For the upper bound, take coordinates $0\le x<m$, $0\le y<n$ and choose a phase $s$ modulo 17. Write $h=x-4y+s$ modulo 17. Start with all towers at $h\in\{0,3,10\}$. The certificate \file{corners.json} specifies two choices of four edge masks. For each side add the towers on that side whose residue bit is set. Masks are in bottom, top, left, right order with inward coefficients $-4,4,1,-1$ respectively. Each edge adds three residue classes disjoint from the bulk ones.
+
+\subsection{From 289 tests to all rectangles}
+
+At a corner, use coordinates $i,j$ increasing inward along the horizontal and vertical axes. Let $h_0$ be the residue at the corner, so $h=h_0+ai+bj$ with $a=\pm1$ and $b=\pm4$. A corner table is keyed by $(a,b,L,R)$, where $L$ is the horizontal side's mask and $R$ the vertical side's mask. Replace the entire $6\times6$ block by the bit pattern indexed by $h_0$, taking bit $6i+j$ with bit zero least significant.
+
+\subsubsection{Local validity}
+
+There are three checks, implemented in \file{rectangles.py} by direct Manhattan distance.
+
+\textbf{Interior.} All 17 residues receive at least three from the full infinite pattern.
+
+\textbf{One side.} For each of the four oriented half-planes and each mask set test 17 tangential positions in the first two layers, with the indicated boundary additions. A tangential step changes the residue by $\pm1$ or $\pm4$. All four increments are invertible modulo 17. This tests every phase. Beyond the two layers no signal is lost.
+
+\textbf{Corners.} For every corner orientation and phase test an $8\times8$ block of receivers in the inward quadrant after replacement. Outside this block the replacement cannot change the signal. A tested receiver only uses tower coordinates at most 9 in either inward direction. The opposite replacement starts at coordinate 10 or higher since both dimensions are at least 16. In particular these tests do not rely on any choice at another corner.
+
+\subsubsection{Counting}
+
+Count the bulk, then the four sides separately, including any duplication at a corner. For each corner subtract the number originally counted in its block with multiplicities and add the number of set bits. For each $(m,n)\in\{16,\ldots,32\}^2$ minimize this count over the two choices and 17 phases. Writing $w$ for this minimum, the largest value of $17w-3mn-6m-6n$ is $-34$. The checker also constructs and verifies the selected rectangle in each case.
+
+For every fixed choice, increasing $m$ by 17 adds $3n$ bulk towers and six horizontal edge additions. All corner phases and corrections are unchanged. Likewise increasing $n$ by 17 adds $3m+6$. The difference tested above is invariant, proving the upper bound of \hyperref[th:C]{Theorem~C}. This bound is strictly less than the expression in \vref{1}{1} throughout the range. Before flooring, the difference is already greater than one at $(16,16)$ and increases in each variable.
+
+The particular 53-tower square uses a separate choice of edges. The two uniform choices alone give 54 there.
+
+\subsection{A boundary lower bound}
+
+We strengthen the area term for every $m,n\ge8$. Keep the transfers of Section~\ref{sec:12} and the original receiver charges at all interior vertices. All positions outside the rectangle are vacant. Rescale the original units by 330, so one charge unit is now $J=9884160$ integer steps and the tower cap is $17J/3$.
+
+\subsubsection{Charging the boundary}
+
+Use \file{edge.json}. Index each diamond by increasing distance from zero and then lexicographically by coordinates. Bit zero is the center. A prices row gives the corner flag, a mask on $B_2$, a contributing offset and the payment in steps. Apply it only to the exact mask of contributing towers. Unlisted payments are zero. Use local coordinates at each receiver. For a noncorner boundary point the inward direction is positive $y$, and reflect the table in $x=0$. At a corner use the positive quadrant and include the coordinate swap. Duplicate keys must agree.
+
+A flow row gives the depth of the first tower from a side, the displacement to a second tower, a mask on $B_4$ and the signed amount added to the first. Use the exact tower set on the intersection of the two radius-four diamonds, as in Section~\ref{sec:12}. For each side use positive $y$ inward, both choices of tangential orientation, and both directions of each rule. For the reverse direction change the depth to that of the second tower, translate the mask, negate the displacement and reverse the sign. A key contributes once per side. Both depths are between zero and three. Hence these additional transfers cancel in the global sum, even near corners.
+
+\subsubsection{Exhaustion and summation}
+
+The program \file{check\_edges.py} checks 493 valid side masks and 55 corner masks. Their charges total at least $14335752$ and $20756736$ respectively, at least $29J/20$ and $21J/10$. For each tower within three of one side or two adjacent sides, apply the direct partition of Section~\ref{sec:13} to the in-board positions and receivers. There are four one-side depths and ten unordered pairs of depths. No opposite sides are both this near. A farther side can only force some remaining bits vacant. The second program \file{partition\_edge.cpp} uses adaptive bit choices and ternary tables, bounding each possible signed transfer once per key. Both cover 935399276544 assignments and give the original cap. All other towers use Section~\ref{sec:13}. In the one-side case the unused boundary can be placed at depth four. At that depth it cannot change a boundary fee or activate a new transfer. A receiver paying the central tower is at distance at most two, and only interactions within distance four matter.
+
+Thus, with $N$ towers,
+
+\[
+\begin{gathered}
+17N/3\ge(m-2)(n-2)+(29/20)(2m+2n-8)+4(21/10) \\[3pt]
+=mn+9(m+n)/10+4/5.
+\end{gathered}
+\]
+
+This proves the lower bound in \hyperref[th:C]{Theorem~C} and gives $51\le\gamma_{3,3}(G_{16,16})\le53$.
+
+\subsection{Exactly 53 on the smallest square}
+
+We now prove that 52 towers cannot suffice on the $16\times16$ grid. This proof is independent of the numerical boundary charges. The exact enumeration is in \file{square16.cpp}. The whole square contains four $8\times8$ quarters, each with local coordinates starting at the outer corner of the board.
+
+\subsubsection{Where signal is spent}
+
+Assign to every quarter the following cost. Count all the signal that its towers send off the board, and all the excess above three received at its vertices from all towers together. For $N$ towers the sum of the four costs is $19N-768$. Thus a solution with at most 52 towers has total cost at most 220. At least one horizontal half and one vertical half have cost at most 110 each.
+
+For a quarter with $n$ towers let $s$ be its signal at its own vertices and let $o$ be the total signal it sends to other quarters. Its intrinsic cost is
+
+\[
+h=19n-o-\sum\min(3,s).
+\]
+
+This is off-board loss plus the excess already created at its own sites. It cannot decrease on adding towers. At each receiver the remaining cost is the incoming signal from other quarters minus the deficit $(3-s)_+$, a nonnegative amount.
+
+\plate{5}{Left, the two layers along each inner side of the lower left quarter. The outer corner is at bottom left. Right, all 97 sites that a tower in the undecided top right quarter can reach.}
+
+\subsubsection{A minimum for one cut}
+
+For each of the quarter's two inner sides, use the six positions $i=0,\ldots,5$ measured from the outside of the board and the last two layers at that side. An outside tower can reach these 12 receivers only across that cut. The two sets of receivers are disjoint. Write $a_i,b_i$ for tower bits on the nearest and next rows across the cut. The extra signals one step in and right on the edge are
+
+\[
+a_i,\qquad a_{i-1}+2a_i+a_{i+1}+b_i,
+\]
+
+with $a_{-1}=0$. Minimize their total minus the deficits, subject to both deficits being met at each position. The program holds the state $(a_{i-1},a_i)$, tries both next bits, and takes $b_i=1$ only when required. Keep the minimum for each new state. Initially $a_0$ is free and $a_6$ is free at the end. This gives a necessary surcharge. The two surcharges plus $h$ give a lower bound on the quarter cost.
+
+\newpage
+\subsection{Excluding a 52-tower board}
+
+A partial placement stores the sites still needing one, two and three units as three bit sets. A quarter must cover every site up to what even a full exterior could supply. If some site still lacks this minimum, branch on its first further tower, excluding all earlier possible contributors in that branch. If every minimum is met, record the placement and allow arbitrary further towers, in increasing order. Prune only if intrinsic cost already exceeds the budget. The cut tests apply when recording a placement and do not suppress extensions.
+
+At budget 55 there are 120546 recorded placements, of which 12796 pass both surcharges within budget. Their minimum lower bound is 40, so every quarter costs at least 40. A half of cost at most 110 must have one quarter costing at most 55 and the other at most 70. At budget 70 the counts are 27114843 and 6366660 respectively.
+
+\subsubsection{Joining and checking the whole half}
+
+Join a quarter from each list. Require the sum of lower bounds to be at most 110. For each of the two facing sets of 12 sites, use the actual incoming signals to test coverage and replace the corresponding surcharge by the actual extra cost. Again require at most 110. Recompute the entire half in board coordinates, enforcing that only its two boundary layers can still have deficits. Recompute the intrinsic cost for this half and add the cut minimum for all 16 positions, now with $a_{-1}=a_{16}=0$. Keep both left-right orders of each passing pair and remove duplicates. There are 27581 oriented halves.
+
+\subsubsection{Crossing two halves}
+
+By reflection the two selected halves can be bottom and left. Thus one quarter is shared by a pair from the list and a pair from the transposed list. This leaves 455958 ordered triples of quarters. Require every site beyond the reach of the missing quarter to be satisfied. Also reject a triple already using more than 52 towers. There are 399668 triples left after these two tests.
+
+The 64 undecided bits can affect 97 sites, including their own quarter. At each node pick a deficient site and branch on its first remaining contributing tower as before. Reject if no choice remains or if the outstanding deficit exceeds 19 times the remaining tower budget. Satisfying every site would complete the board. The 1928559138 nodes contain no completion within the budget of 52. The same routine at budget 53 completes three quarters of the example in \file{16.txt}. This proves the stated minimum. In the quarter join it suffices to put the smaller lower bound in the budget-55 list. The horizontal reflection is restored before crossing the halves. The other exhaustive implementation in \vref{10}{10} is available as a separate check of this already reported result.
+
+\clearpage
+\renewcommand{\PartName}{Inverse strength and constant signal}
+\section{Standard patterns and inverse strength}\label{sec:16}
+
+A standard pattern in \vref{2}{2} has the form $T(d,e)=\{(dx+ey,y):x,y\in\mathbb Z\}$ with $d>0$ and density $1/d$. We give partial exclusions and exact answers in specified regimes for Question 3 in \vref{2}{2, Section 6}. For Question 4 we give an exact inverse-strength algorithm.
+
+\subsubsection{When is a standard pattern optimal?}
+
+At $(3,3)$, $(2,4)$ and $(3,4)$ the exact values in \hyperref[th:B]{Theorem~B} are not reciprocal integers. Thus no standard pattern attains them. At $(2,3)$ the same conclusion is known \vref{2}{2}. Section~\ref{sec:19} gives the short classification. For $t\ge5$ and demand four, the unique optimal lattice up to symmetries has generators $(t-1,t-3)$ and a quarter turn of this vector. Its projection onto either axis has step $\gcd(t-1,t-3)$. Hence it is standard precisely for even $t$. Indeed a rank-two integer lattice projecting onto every row contains some $(e,1)$ and has a horizontal generator $(d,0)$ for that projection's kernel. At $(4,4)$ a standard optimum also exists.
+
+More generally let $r\ge4$ and $D\ge80r$. With the maximizing $a,b$ from Section~\ref{sec:4}, a standard optimum exists exactly when at least one of
+
+\[
+\gcd((D-b)/2,(a+b)/2),\qquad \gcd((D+b)/2,(a+b)/2)
+\]
+
+is one. These are the two projection steps obtained by inverting the coordinates in Section~\ref{sec:3}. Interchanging $a,b$ just rotates the lattice up to signs, and every standard optimum is periodic, so Section~\ref{sec:7} proves necessity.
+
+\subsubsection{Strength for a fixed pattern}
+
+For integer target demand $r>0$, given a nonempty pattern with a common positive axis period $L$, compute the received signal $S_p(t)$ at every receiver class $p$ for $0\le t<2L$. Set $M(t)=(2t^3+t)/3$ and let $\rho$ be tower density. Then
+
+\[
+E_p(t)=S_p(t)-\rho M(t),\qquad E_p(h+kL)=E_p(h)+k(E_p(h+L)-E_p(h))
+\]
+
+for $0\le h<L$ and integers $k\ge0$. We prove this identity next. Thus two blocks determine every strength exactly. For a nonempty pattern the minimum signal grows without bound and is nondecreasing. Find the least $t$ with $\min_p S_p(t)\ge r$ by doubling and integer bisection.
+
+For $T(d,e)$ take $L=d$. The receiver classes are simply $x-ey\bmod d$. The program \file{periodic.py} builds the two blocks by adding successive distance shells, using $O(d^2)$ integer operations and storage, then $O(d\log(r+d+1))$ operations for the search. A tower on the same row is within $d$ steps, so $r+d$ is an upper bound.
+
+\section{Fourier coefficients of the signal}\label{sec:17}
+
+Use the raw signal kernel $K_t(x,y)=(t-|x|-|y|)_+$, allowing arbitrary positive integer demand. For complex roots of unity $a,b$ put
+
+\[
+C_t(a,b)=\sum_{x,y}K_t(x,y)a^xb^y.
+\]
+
+For $|z|<1$ first sum over strengths and then along each coordinate. A fixed displacement of norm $j$ contributes $z^{j+1}/(1-z)^2$ before applying the character. A one-dimensional factor is
+
+\[
+\sum_x z^{|x|}a^x=(1-z^2)/((1-az)(1-a^{-1}z)).
+\]
+
+Consequently the generating function of $C_t$ is
+
+\[
+\frac{z(1+z)^2}{(1-az)(1-a^{-1}z)(1-bz)(1-b^{-1}z)}.
+\]
+
+At $(1,1)$ this gives the mass $M(t)$ in Section~\ref{sec:16}. For all other pairs the poles have order at most two, including at $-1$ where the numerator cancels two factors. The rational function is proper. With $a^L=b^L=1$ its coefficients are therefore affine on each residue class of $t$ modulo $L$ by partial fractions. Fourier inversion on the $L$ by $L$ torus gives Section~\ref{sec:16}.
+
+\subsubsection{The axial and diagonal frequencies}
+
+For $t\ge3$ none of the frequencies with $a=1$, $b=1$, $a=b$ or $a=b^{-1}$ gives zero. For an axial frequency, sum the kernel row by row along the varying character. A triangular row $(s-|x|)_+$ has transform $|1+a+\cdots+a^{s-1}|^2$, and an outer row has $s=1$.
+
+For $b=a$ or $a^{-1}$ the case $a=-1$ gives $(-1)^{t-1}t$. Otherwise write $a=\exp(i\theta)$ with $\sin\theta\ne0$. Differentiating $(1+z)^2/(1-2z\cos\theta+z^2)$ with respect to $\cos\theta$ and dividing by two gives the diagonal generating function. Thus
+
+\[
+C_t(a,a)=\frac{\sin(t\theta)/\sin\theta-t\cos(t\theta)}{2\sin^2(\theta/2)}.
+\]
+
+A zero implies $2(a^t-a^{-t})=t(a-a^{-1})(a^t+a^{-t})$, with neither side zero. In the field $\mathbb Q(a)$ of degree $n$ the right side has absolute norm at least $t^n$ by integrality. The left has absolute norm strictly less than $4^n$, since $a^{2t}\ne-1$ also holds under conjugation. Thus $t<4$. At $t=3$ the coefficient is $3x^2+4x-1$ with $x=a+a^{-1}$. The discriminant is 28 and the trace of either root is $-4/3$. The polynomial is irreducible over the rationals and its roots have nonintegral trace, excluding this algebraic integer.
+
+\section{All remaining zeros}\label{sec:18}
+
+Assume $a=\exp(i\theta)$ and $b=\exp(i\phi)$ are nontrivial and distinct up to inversion. Partial fractions give
+
+\[
+\begin{gathered}
+C_t(a,b)=\frac{P_t(\theta)-P_t(\phi)}{\cos\theta-\cos\phi}, \\[3pt]
+P_t(\theta)=\sin(t\theta)\cot(\theta/2).
+\end{gathered}
+\]
+
+Here $P_t(\pi)=0$. To see the identity, subtract the two fractions $(1+z)^2/(1-2z\cos\theta+z^2)$ and its $\phi$ counterpart, then divide by $2(\cos\theta-\cos\phi)$. The coefficient of the first fraction at $t\ge1$ is $2P_t(\theta)$. Also $P_t$ is a rational expression in the root of unity, namely $(a^t-a^{-t})(a+1)/(2(a-1))$. Hence conjugation sends its value to the corresponding value at the conjugate root.
+
+\subsubsection{Largest primitive conjugate}
+
+We claim equality of the two $P_t$ values requires both to vanish. Suppose they are equal and nonzero. For order $m$ let $q$ be the distance of $2t$ to the nearest multiple of $m$. Then $1\le q\le m/2$. At a primitive angle $2\pi j/m$, choosing the sign so $x=\pi j/m\in[\pi/m,\pi/2]$, the absolute value is
+
+\[
+|\sin(qx)|\cos(x)/\sin(x).
+\]
+
+It is uniquely largest, up to sign of the angle, when $j=1$. For $q=1$ this is immediate. For $q\ge2$ the quotient $\sin(qx)/\sin(x)$ decreases on $(0,\pi/q)$ because $x\cot x$ decreases on $(0,\pi)$. On $[\pi/q,\pi/2]$ its magnitude is at most $1/\sin(\pi/q)\le q/2$. At $\pi/m$ it is at least $2q/\pi$, and cosine also favors that point.
+
+\subsubsection{Comparing orders}
+
+Let $m,n$ be the orders of $a,b$. The conjugations on their common cyclotomic field raise both to the same power coprime to the least common multiple. These powers map onto the units for each order. Choose a conjugation making $a$ a maximizing root. The image of $b$ must also maximize, because the two lists of values agree term by term. We may thus assume both angles are first primitive angles up to sign. The sets of powers reducing to $\pm1$ modulo $m$ and modulo $n$ must agree.
+
+\subsection{The forced period}
+
+Put $g=\gcd(m,n)$. Every unit modulo $m$ reducing to one modulo $g$ lifts to a power congruent to one modulo $n$ by the Chinese remainder theorem. It must therefore equal $\pm1$ modulo $m$. If $g>2$ only the positive sign is possible. Thus $\varphi(m)=\varphi(g)=\varphi(n)$, where $\varphi$ is Euler's totient. By the product formula, a multiple of $g$ with this totient is either $g$ itself or twice $g$ when $g$ is odd.
+
+If $g\le2$, both totients are at most two. The possible orders $3,4,6$ give distinct nonzero maximum magnitudes $1/2,1,3/2$ whenever the respective value is nonzero. Equal orders would give equal roots up to inversion, excluded here. In the remaining doubling case write $m=2n$, $x=\pi/(2n)$. Equality requires
+
+\[
+\cot x=2\cos(t\pi/n)\cot(2x),
+\]
+
+impossible since $2\cot(2x)=\cot x-\tan x$ and $n\ge3$. Hence both $P_t$ values vanish. Equivalently both orders divide $2t$.
+
+\subsubsection{From a frequency statement to an arbitrary set}
+
+We invoke the following existing result \vref{5}{5, Theorem 2}, based on \vref{11}{11}. If a two-dimensional finite-valued integer configuration has doubly periodic convolution with a nonzero Laurent polynomial having no line polynomial factor, then the configuration is doubly periodic. Here a line factor is a nonmonomial factor supported on a line. A constant signal meets the hypothesis. Our configuration is the binary indicator of the tower set and our polynomial is the finite raw kernel. In particular the hypothesis is available before a period of the indicator has been found. For the kernel polynomial, a line factor would divide each parallel slice after translation onto the line, by grouping terms according to the transverse coordinate. Except in a diagonal direction an extreme slice is a single monomial, impossible. In a diagonal direction the extreme and next slices, up to monomials, are
+
+\[
+1+z+\cdots+z^{t-1},\qquad 2(1+z+\cdots+z^{t-2}).
+\]
+
+These are coprime. Subtracting half the second from the first gives the unit $z^{t-1}$ in the Laurent ring. Thus the tower indicator has some common axis period $L$. Fourier transform the constant-signal equation on that torus. Every nonconstant frequency of the indicator must be a zero of $C_t$. The preceding argument forces both coordinates of every such frequency to have order dividing $2t$. Fourier inversion now gives axis periods $2t$, which need not be least periods.
+
+On the $2t$ torus all nontrivial frequencies except those on the axes and diagonals have zero kernel coefficient. By one-dimensional Fourier inversion, absence of nonconstant indicator coefficients on those four directions is exactly constancy of the line counts for $x,y,x+y,x-y$ modulo $2t$. This proves both directions of \hyperref[th:D]{Theorem~D}.
+
+\section{When the counting bounds are sharp}\label{sec:19}
+
+\subsubsection{Exact raw signal}
+
+For $t\ge3$ and integer $1\le r\le M(t)$, even when $r>t$, we have
+
+\[
+\delta(t,r)=r/M(t)\quad\Longleftrightarrow\quad (2t^2+1)/\gcd(3,2t^2+1)\ \text{ divides }\ r.
+\]
+
+Indeed, if the infimum equals this lower bound, take periodic broadcasts with densities tending to it, by Section~\ref{sec:2}. The mean excess per site tends to zero. Since excess is a nonnegative integer, for each fixed finite window the expected total excess under a uniform random translate will eventually be less than one. Some translate then has zero excess throughout the window. This uses the first-moment bound for each fixed window separately. The period can depend on the window. Taking windows increasing to the grid, translate the tower sets accordingly and pass to a subsequence converging at each site by a diagonal extraction. Signal is determined locally, so the limit has constant signal $r$. Conversely a constant-signal set is periodic by \hyperref[th:D]{Theorem~D} and summation gives equality.
+
+On the torus of side $2t$ let $h$ be the number of towers per line in \hyperref[th:D]{Theorem~D}. The density is $h/(2t)$, so $r=h(2t^2+1)/6$. Integrality requires that $h$ be a multiple of $\gcd(6,2t)$. Indeed $2t^2+1$ is odd and is divisible by three precisely when $t$ is not. The corresponding divisibility criterion for toroidal line counts was already discussed in the modular queens problem \vref{7}{7}. We use only the following direct construction. Every such $h$ from zero to $2t$ occurs. Use the towers
+
+\[
+x-2y\bmod 2t\in\{0,\ldots,h-1\}.
+\]
+
+Along the four families of lines the steps in the residue have absolute values $2,1,3,1$ respectively, up to the choice of direction. For a step with gcd $g$ with $2t$, one visits one residue class modulo $g$, each residue in that class $g$ times. Since $g$ divides $h$, exactly $h$ points qualify. This proves the equivalence. In particular the raw bound is strict for $1\le r\le t$. The least positive admissible demand is at least $(2t^2+1)/3>t$.
+
+\subsubsection{A fixed periodic set}
+
+For a tower set with axis period $L$, constant signal at any one strength $t\ge3$ implies equal line counts in each of the four directions modulo $L$. Indeed the indicator on the $L$ torus can have no nonconstant axial or diagonal coefficients by Section~\ref{sec:17}. Conversely, balanced line counts imply constant signal at every positive multiple of $L$ by the formula for $P_t$ in Section~\ref{sec:18}. For $T(d,e)$ the condition becomes $\gcd(d,e(e-1)(e+1))=1$, by counting the residues of $ey,y,(e+1)y,(e-1)y$ as $y$ varies. The restriction $t\ge3$ in the necessity statement matters. For instance $T(3,1)$ has uniform signal two at strength two.
+
+\newpage
+\subsection{Strict capped counting}
+
+For $t\ge r\ge3$ the bound $\delta(t,r)\ge r/M_{t,r}$ of Section~\ref{sec:2} is always strict. The case $t=r$ follows from the raw result. For $t>r$, equality would give an infinite configuration with exact capped signal everywhere by the same integer excess and compactness argument. We rule this out locally.
+
+Put $k=t-r+1\ge2$. A tower alone saturates its diamond of radius $k-1$, so any two towers are separated by at least $D=t+k-1$. Otherwise some point of this diamond on a shortest path also receives positive signal from the other tower. Fix a tower at zero. Every point of its shell of radius $k$ needs exactly one more unit. Its unique other contributor is at distance $D$ from zero and the point lies on a shortest path to it. Call this extending the point.
+
+\subsubsection{Consecutive points have a common partner}
+
+Take $q=(x,y)$ with $x,y>0$ and $x+y=k+1$. It needs two more units. If no tower at distance $D$ extends $q$, the two units must come from distinct towers at distance $D+1$ extending $q$. Indeed distances to $q$ are at least $t-2$, and for a tower on the $D$ shell a detour adds at least two. Thus the two new towers have the form
+
+\[
+q+(j,t-1-j),\qquad 0\le j\le t-1.
+\]
+
+By symmetry take $x\ge2$. The unique partner of $q-(1,0)$ extends that point but does not extend $q$, so it must be $(x-1,D+1-x)$. Its distance to each new tower is $2j+1$, forcing both parameters to be at least $(D-1)/2$. They differ by at least $D/2$ by mutual separation. This makes the larger at least $D-1/2>t-1$, impossible.
+
+Consequently a tower at distance $D$ extends $q$ and both its predecessors on shell $k$. Every consecutive pair around that shell is such a pair of predecessors after reflections. Uniqueness forces the same tower to extend the entire shell, impossible on opposite axes. This proves strictness.
+
+The argument explains the obstruction to lossless counting. It does not use a uniform positive estimate on the excess. At demands three and four, the payments in Sections 8 to 11 give the required sharp estimate even in the presence of close pairs.
+
+\newpage
+\subsection{Strength two and radius-one multiple covers}
+
+The demand-three optimum at strength two appears in \vref{2}{2, Proposition 3}. Both short cases of \hyperref[th:B]{Theorem~B} are covered by an earlier classification in a different language \vref{6}{6}. If $X$ is the tower indicator, the raw signal at $p$ is $X(p)$ plus the number of towers in the closed radius-one ball about $p$. Exact signal $r$ is therefore a $(1,r-1,r)$-cover in the notation of \vref{6}{6}. The relevant patterns below have constant signal and attain the raw lower bound. We include a separate derivation for completeness.
+
+\subsubsection{Frequencies}
+
+The line-factor argument in Section~\ref{sec:18} works at strength two. The two diagonal slices are $1+z$ and the constant two. Thus a constant-signal configuration is periodic. The Fourier equation for a nonconstant frequency is
+
+\[
+1+\cos\theta+\cos\phi=0.
+\]
+
+Both cosines must be nonpositive. This remains true after every common cyclotomic conjugation. Conjugate either frequency of order $m$ to the first primitive angle $2\pi/m$. Thus each order is two, three or four. The possible pairs of orders are $(3,3),(2,4),(4,2)$.
+
+The indicator is a sum of the mean and two real mean-zero functions with axis periods three and four respectively. Only one can be nonconstant. Otherwise by the Chinese remainder theorem their values can be chosen independently, giving at least three distinct sums.
+
+\subsubsection{Binary patterns}
+
+With period three, each row and column has equal count since the two axial frequencies are absent in each direction. A nonconstant binary pattern is a permutation matrix or its complement. Every permutation on three points is affine modulo three. Up to symmetry and translation the possibilities are $x-y\equiv0\bmod3$ and its complement, giving signals two and four.
+
+With period four, the nonconstant part must be
+
+\[
+(-1)^x p(y)+(-1)^y q(x),\qquad p(y+2)=-p(y),\quad q(x+2)=-q(x).
+\]
+
+If both functions are nonzero, take a position where both terms are nonzero. The shifts by two in either coordinate reverse the signs independently, again giving at least three values. With one term only, the binary condition requires mean $1/2$ and function values $\pm1/2$ everywhere. The two signs at the first two residues are free. Up to translation and symmetry this is $x-2y\bmod4\in\{0,1\}$ with signal three.
+
+In a periodic broadcast attaining the raw lower bound the signal must be constant. This finishes the classifications of \hyperref[th:B]{Theorem~B}. Strength one is infeasible for both demands. The program \file{check\_short.py} directly confirms the three lists on the small tori.
+
+\clearpage
+\renewcommand{\PartName}{Plane lattices and equal demand}
+\section{The second plane lattice}\label{sec:20}
+
+We prove \hyperref[th:E]{Theorem~E}. In Sections 20 to 23 normalize strength to one and use maximum-distance coordinates $(u,v)$. Demand is $0<r\le1$. Write
+
+\[
+\begin{gathered}
+a=2-r,\qquad b=r/2,\qquad C=2+a=2(a+b), \\[3pt]
+L=\max\{a^2+b^2,\ 9C^2/64\}.
+\end{gathered}
+\]
+
+We will show that the largest possible lattice determinant is $L$. The first term is realized by $(a,b),(-b,a)$ by Section~\ref{sec:3}. For the second take
+
+\[
+A=(5,2)C/16,\qquad B=(-3,6)C/16.
+\]
+
+We only need this construction when $9C^2/64\ge a^2+b^2$. Then $3\le C\le16/5$, since the first term is larger at $a=6/5$ and grows faster for $6/5\le a<2$. Rescale by $32/C$. The basis becomes $(10,4),(-6,12)$, strength $T=32/C$ lies in $[10,11]$, and demand is $4T-32$.
+
+\subsubsection{Two endpoint tables}
+
+At $T=10,11$ the edges of the signal squares lie on lines with each coordinate congruent to $T$ modulo two. On the closed cells between consecutive lines each contribution is zero or $T$ minus maximum distance, hence concave. It suffices to test the vertices.
+
+Put $\epsilon=T-10$. At $(2x+\epsilon,2y+\epsilon)$ take $j=5y-2x\bmod36$. This indexes the 36 classes because $(5,2),(-3,6)$ lie in the kernel and have determinant 36. For each $j$ sum
+
+\[
+T-\max(|2i+\epsilon|,|2l+\epsilon|)
+\]
+
+over integers $i,l$ with $5l-2i\equiv j\bmod36$ and both absolute values below $T$. The two short tables can be given by their exceptional entries.
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering \footnotesize
+\begin{tabular}{@{}cccl@{}}\toprule
+{\color{sea}\bfseries $T$} & {\color{sea}\bfseries Usual signal} & {\color{sea}\bfseries Other signal} & {\color{sea}\bfseries Residues giving the other signal}\\
+\midrule
+10 & 8 & 10 & Zero and both signs of $1,2,3,4,6,7,8,9,12,14$\\
+11 & 12 & 14 & $3,9,24,30$\\
+\bottomrule\end{tabular}\end{minipage}\par\smallskip
+
+Both minima equal $4T-32$ as required.
+
+\subsection{Moving support lines}
+
+For all intermediate $T$, the support lines in each coordinate belong to
+
+\[
+2j-(T-10),\qquad 2j+(T-10),\qquad j\in\mathbb Z.
+\]
+
+Their order is fixed for $10<T<11$, with coincidences allowed at the endpoints. In the interior of any moving rectangle each tower's active status is fixed. The signal from an active tower is jointly concave in position and strength, and the other towers contribute zero. The same descriptions hold on the closure by continuity. A point of an intermediate rectangle is a convex combination of points of the corresponding two endpoint rectangles, using the same relative position between each pair of moving lines. The endpoint lower bounds therefore give $4T-32$ at this point, even if an endpoint rectangle has collapsed.
+
+This proves attainment. The same argument applies to finitely many moving lines when the centers themselves move affinely. We will use that version in Section~\ref{sec:24}.
+
+\plate{6}{Support lines $2j\pm(T-10)$ for $10\le T\le11$. One interval of a fixed order shrinks to a point. The corresponding endpoint still supplies the concavity bound.}
+
+\subsubsection{Why the normalization matters}
+
+The determinant in these coordinates is twice the area per tower in the original plane. On returning to strength $t$, areas scale by $t^2$ and the normalized ratio $r/t$ replaces $r$. Thus the two determinants at the original scale are $(2t-r)^2+r^2/4$ and $9(4t-r)^2/64$. At equal strength and demand the latter is larger. For $u=r/t$, the first determinant minus the second is $t^2(112-184u+71u^2)/64$, giving the switch in Section~\ref{sec:1}. In particular, increasing the scale until both generators have integer inverse images gives a grid broadcast as well.
+
+\section{A shortest vector and its overlap cost}\label{sec:21}
+
+Suppose now that a broadcasting lattice has determinant $H\ge L$. Choose a shortest nonzero vector $A$ in the maximum norm. This vector is primitive, since otherwise division by an integer would give a shorter lattice vector. Its coefficients in any lattice basis are therefore coprime. By Bézout's identity it extends to a basis. Reflect and interchange axes, choose positive orientation and adjust the second vector by multiples of $A$ to get
+
+\[
+A=(p,q),\quad B=(-z,w),\quad 0\le q\le p,\quad 0\le z<p,\quad H=pw+qz.
+\]
+
+The determinant is positive and $qz<p^2$, so $w>-p$. Since $z<p$, minimality of $p$ implies $w\ge p$. Also $p\le a$. Indeed, if $p>a$, choose $0<\eta<p-a$ and test $(1-r+\eta,0)$. The origin is insufficient and all other towers are at distance at least $p-(1-r+\eta)>1$.
+
+\subsubsection{Consecutive pairs}
+
+Cap individual contributions at $r$. Integrating the areas of the squares with radii $1-h$ for levels $0\le h\le r$ gives mass $r(a^2+r^2/3)$. The total excess in a period cell is thus at most $r^3/12$ since $H\ge a^2+r^2/4$.
+
+At a receiver, let each pair of towers at displacement $A$ claim the positive part of the sum of their capped signals minus $r$. This fits the excess. The edges with positive claims form finite paths on the chains in direction $A$. The claim at a leaf edge costs at most the leaf's signal. Removing leaves until only one edge remains per component saves $r$ on that last edge. Thus each nonempty component saves $r$ from its vertex sum. Summed over components this fits the total excess, including when no edge has a positive claim.
+
+Integration over the cell of the sum of claims gives the integral of one pair's claim over the whole plane. Count each edge once from its tail in the positive $A$ direction and translate the cell by the tails. The translates partition the plane up to boundary sets of measure zero. For capped signals $u,v$, the claim is the length of the set of levels $h\in[0,r]$ with $u\ge h$ and $v\ge r-h$. For $0<h<r$ the two signal squares have radii $1-h,1-r+h$. Their intersection has side lengths $a-\max(p,s)$ and $a-\max(q,s)$, where $s=|2h-r|$. Hence
+
+\[
+\int_0^r(a-\max(p,s))(a-\max(q,s))\,ds\le r^3/12.
+\]
+
+If $p\le a-r/3$ the integrand is at least $\min(r/3,r-s)^2$, giving $7r^3/81>r^3/12$. We conclude
+
+\[
+p>a-r/3=(4a-2)/3\ge2/3,\qquad w<2,
+\]
+
+using $pw\le H\le a^2+r^2/3\le 2(a-r/3)$ for the last inequality. Equivalently $3(a^2+r^2/3-2(a-r/3))=4(a-1)(a-2)\le0$.
+
+\section{When the second height exceeds the core width}\label{sec:22}
+
+For $w>a$ we prove the first two bounds below. Section~\ref{sec:23} proves the third for all lattices under consideration.
+
+\[
+2p+w\le C,\qquad 2(q+w)\le C,\qquad p+q+z+w\le C.
+\]
+
+We will use two exclusions. If $w\le C-2p-z$, then $H\le p(w+z)\le p(C-2p)\le C^2/8<L$. Also the following three inequalities cannot hold together,
+
+\[
+2p+w\le C,\quad q<1-w/2,\quad z<2(1-p).
+\]
+
+Indeed they would imply
+
+\[
+\begin{gathered}
+H<(2p-1)w+2(1-p)\le (2p-1)(C-2p)+2(1-p) \\[3pt]
+\le a^2/4+1\le a^2+b^2.
+\end{gathered}
+\]
+
+The penultimate step maximizes a quadratic in $p$ and the last uses $a\ge1$.
+
+\subsubsection{Ruling out a short horizontal separation}
+
+Suppose $w>a$ but $p+z<1$. We have $p<1$ and $H<p(w+1-p)\le w$, so $w>L\ge81/64$. First take $q+w/2\ge1$. At $(0,w/2)$ the only possible contributors are
+
+\[
+0,\ B,\ A,\ B-A,\ A-B,\ 2B-A.
+\]
+
+To check the list, write a center as $iA+jB$. In rows $j=0,1$ indices $|i|\ge2$ miss horizontally since $2p-z>3p-1>1$. The towers $-A,A+B$ miss vertically. In higher rows one needs $i<0$ and in lower rows $i>0$, so $|i|\ge2$ misses horizontally. Beyond rows $-1,2$ the vertical gap is at least $5w/2-q>1$ even for $|i|=1$.
+
+If $3w/2-q\ge1$, the last two towers of the list are also absent. The signal is then at most $2-w+2-2p-z$ by vertical distances for the first pair and horizontal distances for the second pair. This gives the first exclusion. Otherwise the last two give at most $2(1-p-z)$ together. Thus $H\le p(w+z)\le p(a+4-4p)$. But $p\ge q>3w/2-1>27C^2/128-1$. Put $h=p/C>115/384$ using $C\ge3$. It follows that
+
+\[
+H/C^2\le h(5/3-4h)<(115/384)(5/3-460/384)<9/64.
+\]
+
+\subsection{Two axial probes}
+
+Still assuming $p+z<1$, it remains to consider $q+w/2<1$. Test the point
+
+\[
+(x,y)=(1-p-z,w-1).
+\]
+
+Towers $iA+jB$ with $j\ge1$ miss vertically for $i\ge0$ and horizontally for $i<0$. With $j\le-1$ they miss vertically for $i\le0$ and horizontally for $i\ge2$. For $i=1$ in those rows the vertical gap is at least $2w-1-q>5w/2-2>1$. In row zero only $0,\pm A$ are possible since $2p-x>1$. They give at most $2-w+2-2p$ by $p+x\le1$. This forces $2p+w\le C$, so the second exclusion applies. Thus $p+z\ge1$.
+
+\subsubsection{The vertical ray}
+
+Now use $(0,w-1)$. Only $0,\pm A$ can contribute. In rows $j\ge1$ all $i\ge0$ miss vertically and all $i<0$ miss horizontally by $p+z\ge1$. The lower rows are excluded similarly. Hence
+
+\[
+2-w+2(1-p)_+\ge r.
+\]
+
+Since $w>a$ we have $p<1$ and $2p+w\le C$.
+
+\subsubsection{Halfway to the second generator}
+
+At $B/2$ the only possible towers are
+
+\[
+0,\ B,\ -A,\ A+B,\ A,\ B-A.
+\]
+
+Indeed, for $|j-1/2|\ge3/2$, the gap is too large vertically if $i$ and $j-1/2$ have like signs or $i=0$, and horizontally otherwise by $p+z\ge1$. For $|j-1/2|=1/2$ and $|i|\ge2$ the horizontal gap is at least $3p/2>1$.
+
+If $p+z/2<1$ and $q+w/2\ge1$, the middle pair cannot contribute. The first and last pairs give at most $2-w+2-2p-z$, the first exclusion. If both quantities are below one, use the second exclusion. Thus $p+z/2\ge1$, ruling out the last pair. The first pair supplies at most $2-w<r$, so the middle pair must contribute. Their vertical distance is $q+w/2$. Summing all four vertical bounds gives $4-2q-2w\ge r$ as required.
+
+\section{The parallelogram center}\label{sec:23}
+
+Test $(A+B)/2$. The four principal towers $0,A,B,A+B$ have distances in pairs at least $(q+w)/2$ and $(p+z)/2$ respectively, pairing opposite corners. The only possible extra pairs have displacements
+
+\[
+\pm(3A+B)/2,\qquad \pm(A-3B)/2.
+\]
+
+Indeed the two basis coefficients are half odd integers. For like signs the second coefficient must have magnitude $1/2$ by $3w/2>1$. The first then has magnitude at most $3/2$ by $5p-z>2$. For unlike signs interchange the roles, using $3p/2>1$ and $5w-q>2$.
+
+If the first extra pair contributes, $3p-z<2$ and $3q+w<2$, so $p<1$. The second would require $3w-q<2$ and $p+3z<2$, so $w<1$. Both together imply $p,w<4/5$ and $q,z<4/9$, inconsistent with $H\ge81/64$.
+
+\subsubsection{No extra pair can contribute}
+
+Suppose the first contributes. Then $2p+w\le C$ by Section~\ref{sec:22} if $w>a$, and by $p<1$ otherwise. Also $q+w<2$ and $p+z<2$. The principal towers supply at most $4-p-z-q-w$, and the extra pair at most $2-3q-w$. Consequently $p+z+4q+2w\le a+4$. Using $16qz\le(4q+z)^2$, we obtain
+
+\[
+H\le pw+(a+4-p-2w)^2/16\le p(C-2p)+(3p-a)^2/16.
+\]
+
+The second step increases $w$ to $C-2p$. The derivative of the middle expression is positive since $5p+2w>a+4$. Indeed $p+w\ge2\sqrt{H/2}>3/2$, as $qz\le pw$. So $5p+2w=3p+2(p+w)>4a+1\ge a+4$ by Section~\ref{sec:21}.
+
+Maximizing the last quadratic over $p$ and putting $x=a/C\in[1/3,1/2]$ gives
+
+\[
+H/C^2\le ((16-6x)^2/92+x^2)/16\le29/207<9/64,
+\]
+
+since the expression decreases on this interval. For the second extra pair exchange $p,w$ and $q,z$ in the preceding estimate. To justify this without making any new shortest-vector assumption, note that $w<1$ and $p\le w$ imply $2w+p\le C$ and both principal spans are below two. That pair contributes at most $2-3z-p$. Thus $w+q+4z+2p\le a+4$. We still have $qz\le pw$ and $p,w>(4a-2)/3$, so $5w+2p>a+4$. The same increasing-quadratic estimate applies with the variables exchanged and again gives a contradiction.
+
+\subsection{Equality and optimality}
+
+Only the principal towers can supply the center. If $w\le a$, then $p+z$ and $q+w$ each exceed $a$, since all four parameters are at most $a$ and $H\ge L>a^2$. If either sum is at least two the other pair alone is insufficient. When $w>a$, Section~\ref{sec:22} gives $p<1$ and $q+w\le C/2<2$. Thus both sums are below two in all cases. The signal at the center gives
+
+\[
+p+q+z+w\le C.
+\]
+
+\subsubsection{First branch}
+
+If $w\le a$ put $m=(p+w)/2$. Then $m\ge\sqrt{H/2}\ge3C/(8\sqrt{2})>C/4$ and
+
+\[
+H\le m^2+(C/2-m)^2\le a^2+b^2.
+\]
+
+We used the arithmetic-geometric mean inequality for both products and monotonicity for $m>C/4$. Equality requires $p=w=a$ and $q=z=b$.
+
+\subsubsection{Second branch}
+
+If $w>a$ then $q\le C/2-w$ and $2p+w\le C$. Now
+
+\[
+H\le p(w-q)+q(C-w-q).
+\]
+
+The right hand side increases in $q$ up to $C/2-w$, as its derivative there is $w-p>0$. With $q$ at this endpoint the coefficient of $p$ is $2w-C/2>0$. Increase $p$ to $(C-w)/2$. This gives
+
+\[
+H\le w(3C/4-w)\le9C^2/64.
+\]
+
+Equality requires $w=3C/8$ and $(p,q,z)=(5,2,3)C/16$. This is the second basis of Section~\ref{sec:20}. We have proved \hyperref[th:E]{Theorem~E}.
+
+
+\section{Two cosets at equal strength and demand}\label{sec:24}
+
+Return to the grid. For the parameters of \hyperref[th:F]{Theorem~F} take the periods and translate, in original coordinates,
+
+\[
+\begin{gathered}
+P=(5k-4d,0),\qquad Q=(2k-d,k+d+e), \\[3pt]
+V=(3k+\lfloor k/2\rfloor-2d,\lceil k/2\rceil).
+\end{gathered}
+\]
+
+Use the lattice generated by $P,Q$ together with its translate by $V$. The height of $V$ is strictly between zero and the height of $Q$, giving two distinct cosets and the claimed density.
+
+\subsubsection{Comparison}
+
+The denominator in \hyperref[th:F]{Theorem~F}, with numerator two, exceeds $t^2+F(t)$ by
+
+\[
+d(k-4d-4e)+ke-e+((k+e)\bmod2).
+\]
+
+For odd $t\ge5$ we have $d=\lfloor k/8\rfloor$ and the difference is positive. For even $t\ge10$, $1\le d<k/4$ and it is again positive. At multiples of 16 the denominator is $81t^2/64$, attaining the plane lattice benchmark in \hyperref[th:E]{Theorem~E}. The two-coset set itself cannot be a lattice then. At $t=16m$ twice the shift has height $8m$, not divisible by the period height $9m$, and it cannot lie in the shifted coset either.
+
+\subsubsection{Six parameters in rotated coordinates}
+
+In $(u,v)$ the periods become $(a,a),(b,c)$ and the shift becomes $(f,g)$, where
+
+\[
+\begin{gathered}
+a=5k-4d,\quad b=3k+e,\quad c=k-2d-e, \\[3pt]
+f=4k-2d,\quad g=3k-2d-(k\bmod 2).
+\end{gathered}
+\]
+
+Both $|b|,|c|$ are at most $a$. Thus $[-a,a]^2$ contains a centered fundamental parallelogram. For $8\le s\le23$ and $n\ge0$, the tuple $D=(t,a,b,c,f,g)$ satisfies
+
+\[
+D(s+16n)=D(s)+nD(16).
+\]
+
+Indeed increasing $t$ by 16 raises $k$ by eight and $d$ by one, preserving both parities. The slope tuple is $(16,36,24,6,30,22)$.
+
+\subsection{A finite continuation proof}
+
+For each starting strength $s=4,\ldots,23$ use the following finite list of towers indexed by $(i,j,h)$,
+
+\[
+i(a,a)+j(b,c)+h(f,g),\quad -5\le i,j\le5,\quad h=0,1.
+\]
+
+Retain an index if the maximum norm of this center is at most $a+t$ at $t=s$ or at $t=16$. The list is fixed for each $s$. It need only supply the stated lower bound on its own. No assertion about omitted towers is necessary.
+
+\subsubsection{Checks}
+
+The program \file{check\_diagonal.py} verifies the following integer facts.
+
+For $4\le s\le7$, the retained centers at $s$ supply at least $s$ at every integer pair of the square $[-a,a]^2$. This includes both parity classes. For $8\le s\le23$ the same test passes at $t=s,s+16,s+32,s+48$, and at the slope tuple $D(16)$. Strength equals demand in every test. Each test gives the full continuous square by concavity on unit squares, since all support edges have integral coordinates.
+
+For the sixteen starts $8\le s\le23$, use the list of support lines at each center coordinate plus or minus the strength. Include the two domain edges $-a,a$ in each coordinate. Sort each list by the line positions at $D(16)$, breaking ties by positions at $D(s+48)$. The positions at $D(s+48)$ in this order are nondecreasing. Thus both geometries have compatible orders.
+
+\subsubsection{Continuation}
+
+For $n\ge3$ each line position is the start position at $D(s+48)$ plus $(n-3)$ times its slope position. This preserves order. Every rectangle between consecutive lines inside the domain is the sum of the corresponding start rectangle and $(n-3)$ times the slope rectangle, with independent choices of the two coordinates. The active indices are fixed in each open moving cell. At each endpoint a nonactive index still gives zero, by the weak inequalities defining the common order. An active index has nonnegative unclipped signal at both endpoints, even if its square just touches the limiting cell.
+
+For each active tower, strength minus distance at the sum of two points is at least the sum of the respective values, by the triangle inequality with centers added in the same way. This also holds after scaling the second geometry by $n-3$. Summing gives signal at least $s+48+16(n-3)$. Collapsed cells follow by continuity. This finishes the proof of \hyperref[th:F]{Theorem~F}.
+
+As a comparison, \file{check\_standard.py} recovers the best standard densities in \vref{2}{2, Table 1} for $3\le t=r\le15$. It suffices to try $1\le d\le(2t^2+1)/3$ by signal mass and $0\le e<d$. \hyperref[th:F]{Theorem~F} and the $3/17$ example improve ten of these thirteen entries, tying at $4,6,14$. This is a comparison with the standard class.
+
+\clearpage
+\renewcommand{\PartName}{Integer lattices}
+\section{A three-parameter family of grid lattices}\label{sec:25}
+
+We prove \hyperref[th:G]{Theorem~G}. From here on use $C,M,e,N,d,J,H_1,H_2,H_3$ as defined just before \hyperref[th:G]{Theorem~G} in Section~\ref{sec:1}. Work in maximum-distance coordinates. A basis $A=(p,q), B=(-z,w)$ comes from the original grid when $p\equiv q$ and $z\equiv w$ modulo two. Its determinant $H=pw+qz$ gives density $2/H$ for positive orientation. Both $H$ and the two target determinants $H_1,H_2$ are even.
+
+\subsubsection{The second construction}
+
+\hyperref[th:A]{Theorem~A} attains $H_1$. For $H_2$ use
+
+\[
+p=M+e-2d,\qquad q=M+e-4d,\qquad z=2d-e,\qquad w=4d-e.
+\]
+
+These have the required parities and determinant. For the value of the optimum we need this construction only if $H_2>H_1$. We also consider ties when classifying equality. Put $s=t/C$. Then
+
+\[
+D^2+r^2/4=C^2(5/4-6s+8s^2).
+\]
+
+For $s\le13/40$ this is at least $9C^2/64+7C^2/1600$. The loss in replacing $r^2/4$ by $F(r)$ is at most $r/2+1\le3C/20+1$, smaller than the last gain when $C\ge48$. Completing the square gives
+
+\[
+H_2=9C^2/64-5Ce/32+17e/64-16(d-3N/16)^2\le9C^2/64.
+\]
+
+Hence for $C\ge48$ it suffices to treat $13/40\le s\le1/3$. For $C<48$ the second branch only wins at $(9,9),(10,10),(13,13),(14,14)$. The file \file{check\_grid\_lattice.py} checks these four directly, using the towers $iA+jB$ with $|i|,|j|\le3$ on the entire bounding rectangle of $0,A,B,A+B$ at its integer points. This suffices on the grid.
+
+\subsubsection{A continuum of valid bases}
+
+In fact we can vary three real parameters independently. Take
+
+\[
+\begin{gathered}
+9C/32\le p\le11C/32,\quad 0\le h\le C/64,\quad 13C/40\le t\le C/3, \\[3pt]
+q=2p-C/2-h,\qquad z=C/2-p-h,\qquad w=C-2p.
+\end{gathered}
+\]
+
+The entire plane receives at least $4t-C$. Our integer parameters fit this claim with $h=e/2$, since $p=5C/16-e/16-2(d-3N/16)$.
+
+\subsection{Subdividing parameter space}
+
+The centered parallelogram with basis $A,B$ lies in the square of radius $C/4$ since $p+z=q+w=C/2-h$. Use only the 25 towers $iA+jB$ with $|i|,|j|\le2$. They are distinct since $p,w>0$ and $q,z>0$. We may fix $C=960$ by homogeneity.
+
+\subsubsection{Changing the order of support lines}
+
+In each coordinate list the two domain boundaries and the two support lines of each tower, whose positions are its coordinate plus or minus $t$. Omit lines that always lie strictly outside the domain on the same side. These positions are affine in $(p,h,t)$, so the test uses only the corners of the box.
+
+Cut the parameter box by every comparison of two positions in a list for which their difference takes both signs. In any resulting polytope the order of the lines is fixed, allowing ties on the boundary. For fixed parameters each rectangular cell between consecutive lines has the same contributing towers in its interior. A tower outside the list of contributors gives zero there. For every active tower the formula $t$ minus maximum distance is jointly concave in position and parameters. The same descriptions hold on the closure by continuity.
+
+For a point in a cell, keep the two relative positions between its pairs of bounding lines fixed. Its coordinates are then affine in the parameters. The signal minus demand is concave on this polytope, so its minimum occurs at a parameter vertex. At that vertex concavity on each closed cell reduces the test to the corners of the cells. Cells that shrink to segments or points cause no problem. This covers all parameters by the closures of the full-dimensional pieces.
+
+\subsubsection{Computing all parameter vertices}
+
+The checker \file{check\_cone.py} starts from the eight corners. The six faces of the box are included in the plane list. Insert each cutting plane in turn. A new vertex is an old vertex or lies on an old edge crossed by the plane. The endpoints of any such edge share two independent active planes. Intersect the new plane with every segment of stored points sharing two independent planes and on opposite sides. Extra points inside the box can safely be included. Retain all previous vertices as well.
+
+This gives 41 planes including the faces of the box and 222 parameter vertices. With rational coordinates cleared of denominators the checker tests 42054 receiver points. Every test passes. This proves the construction, and we will reuse this subdivision method in Section~\ref{sec:29}.
+
+\section{A shortest grid vector}\label{sec:26}
+
+Consider a broadcasting lattice of determinant $H$. For \hyperref[th:G]{Theorem~G} we will test $H\ge\max(H_1,H_2)$, including equality. Choose a basis as in Section~\ref{sec:21}, now in the checkerboard grid. Thus $0\le q\le p\le w$, $0\le z<p$, and $p$ is the shortest nonzero maximum distance. We have $p\le D$. A site at distance $t-r+1$ from the origin needs another tower within $t-1$, which is therefore within $D$ of the origin.
+
+\subsubsection{Three necessary projections}
+
+We seek the following inequalities, named for use in the finite verification.
+
+\[
+\begin{gathered}
+\text{F}\quad 2p+w\le C,\qquad \text{G}\quad 2(q+w)\le C, \\[3pt]
+\text{H}\quad p+q+z+w\le C.
+\end{gathered}
+\]
+
+The upright letters F, G and H here label projection inequalities, independently of the theorem labels. We need the sum inequality H in all cases, but F and G only if $w>D$. Section~\ref{sec:28} explains why these suffice. For $t<64,\ p\le t$ we will check the candidates directly. Throughout the projection arguments assume $H>D^2$, automatic at the target for $r\ge3$. For $r=2$ we will use only the pair bound below.
+
+\subsubsection{The case $p>t$}
+
+First $w\le D$. Otherwise test $y=w-t$ with $x$ equal to zero or one to match parity. A tower $iA+jB$ with $j\ge1$ misses vertically if $i\ge0$, horizontally if $i<0$. For $j\le-1$ a nonpositive $i$ misses vertically, while a positive $i$ misses horizontally because $p-1\ge t$. In row zero only the origin can contribute and it is insufficient.
+
+At the midpoint $(A+B)/2$, round the two coordinates to the checkerboard with errors at most one. Only $0,A,B,A+B$ can supply this site. Indeed any other displacement has two half odd coefficients with one of magnitude at least $3/2$. For like signs, the second coordinate excludes a large second coefficient. With second coefficient of magnitude $1/2$, the first coordinate has magnitude at least $(3p-z)/2\ge t+1$ before rounding. For unlike signs reverse the roles using $(3w-q)/2\ge t+1$.
+
+Put $u=p+z$ and $v=q+w$. Both exceed $D$ since $H>D^2$ and all four parameters are at most $D$. We can bound the pair $A,B$ by $(2t-u)_+$ using horizontal distances and the pair $0,A+B$ by $(2t-v)_+$ using vertical distances. To see this, $u,v$ have the same parity. When odd both coordinates can be rounded within half a unit. When even we only need to move one coordinate by at most one. If a span is exactly $2t$, keep that coordinate centered, choosing either one if both spans equal $2t$. A span of at most $2t-1$ has enough margin for half a step when odd, and a full step when even. A span above $2t$ has both endpoints out of positive range in that coordinate. Thus whenever one pair gives zero the other is insufficient since its span exceeds $D$. If both are $2t$, the total is at most one, impossible. Thus both spans must be below $2t$ and their bounds give H.
+
+\subsection{Integer pair claims}
+
+The following estimate works for $p\le D$, even at $H=D^2$. By capped mass,
+
+\[
+H\le D^2+(r^2+2)/3.
+\]
+
+Use the pair claims along $A$ from Section~\ref{sec:21} but count sites with weight two, in accordance with the transformed area. For the positive part of the sum of two integer capped signals minus $r$, count the levels $j=1,\ldots,r$ where the signals are at least $j$ and $r+1-j$, respectively. The closed squares for these tests have radii $t-j$ and $t-r-1+j$.
+
+In the first coordinate their intersection contains
+
+\[
+b_j=D-\max(p,|2j-r-1|)
+\]
+
+integer positions, and the second coordinate contains at least as many. If the second length is larger, the scaled checkerboard count is at least $b_j(b_j+1)-1\ge b_j^2$ for $b_j\ge1$. For equal positive lengths, either $p=q$, giving identical projection intervals, or both displacements are at most $|2j-r-1|$ and one square contains the other. In either case the starting positions have equal parity by $p\equiv q\bmod2$, again giving at least $b_j^2$. A zero length needs no estimate.
+
+Consequently the claims fit in the total excess only if
+
+\[
+\sum_{j=1}^r b_j^2\le r(D^2+(r^2+2)/3-H).
+\]
+
+Given a target determinant, this gives a necessary condition on $p$ without knowing the other three parameters.
+
+\subsubsection{Small strengths}
+
+For $3\le r\le t\le63$, \file{small\_lattice.cpp} tests $1\le p\le t$ passing the pair bound with $H=\max(H_1,H_2)$. Loop over $q,z$ in the reduced ranges, matching the parity of $q$ to $p$. For $w\ge p$ of the parity of $z$, use exactly the interval where the determinant reaches or exceeds the target and obeys the mass bound.
+
+There are 7179516 candidates. At each site invert the basis to include every tower within range. For example the first basis coefficient of a contributing tower differs from $(wx+zy)/H$ by at most $t(w+z)/H$. Use analogous bounds for the second. A site below demand excludes the candidate. After five probes only 128 remain. Scanning the checkerboard in the rectangle enclosing a period parallelogram leaves 97 broadcasts, each attaining equality. The program compares these with the list in Section~\ref{sec:28}.
+
+\section{A uniform proof for large grid lattices}\label{sec:27}
+
+Let $t\ge64$, $p\le t$ and $H>D^2$. We give the proof with some slack for use in \hyperref[th:I]{Theorem~I}. Assume
+
+\[
+\begin{gathered}
+H>D^2+r^2/4-r/2-1-9t/16, \\[3pt]
+H>9C^2/64-5C/32-4-t/16.
+\end{gathered}
+\]
+
+These hold in particular if $H\ge\max(H_1,H_2)-t/16$ by Section~\ref{sec:25}, including when either rounding error is exactly half a step. For the second bound odd $C$ has the positive term $17/64$, and even $C$ avoids the linear loss.
+
+The mean of the $b_j^2$ of Section~\ref{sec:26} is below $r^2/12+r/2+5/3+9t/16$. Each $b_j$ is at least $t-r$. At $r=3t/4$ the upper bound is smaller than $t^2/16$ for $t\ge64$, so $r>3t/4$ and $D<5t/4$. If $p\le t/2$, at least $\lfloor r/2\rfloor$ levels have $b_j\ge r/2$, impossible since $r>48$ and $t<4r/3$. Indeed the lower estimate for the mean is at least $r^2/8-r/8$, whereas the upper estimate is less than $r^2/12+5r/4+5/3$. Thus $p>t/2$ and by mass $w\le H/p<4t$.
+
+\subsubsection{Uniform scale and area tests}
+
+Scale strength to $S=32768$. Let $\lambda=S/t$ be one grid step with upper bound $E=S/64=512$. Write all lengths and areas in scaled units, so $C=2S+D$. Start with
+
+\[
+S/2\le p\le S,\quad 0\le q,z\le S,\qquad S/2\le w\le4S.
+\]
+
+On each box tighten endpoints using $q,z\le p\le w$. Use upper endpoints to compute an upper determinant $H_+$ and lower endpoints for a lower determinant $H_-$. Discard if
+
+\[
+3H_->3(5S/4)^2+(3S/4)^2+2E^2,
+\]
+
+by mass and monotonicity in $D$. Start with a lower bound $a=S$ on $D$. Discard if $a>5S/4$, or if either of the following tests succeeds.
+
+\[
+\begin{gathered}
+4H_+\le4a^2+(2S-a)^2-2(2S-a)E-148E^2, \\[3pt]
+64H_+\le9(2S+a)^2-10(2S+a)E-512E^2.
+\end{gathered}
+\]
+
+These are the strict lower bounds above, relaxed using $t\lambda^2\le64E^2$. Both right sides increase with $a$ in the allowed range.
+
+\subsection{Rounding the probes}
+
+For a receiver in the square of radius $S$, possible suppliers have centers inside the open square of radius $2S$. Since $H>5S^2/4-SE/2-37E^2$, inverting the basis gives $|i|\le8$ and $|j|\le3$ for any such center $iA+jB$. In detail, $H/S^2>5051/4096$. The two inverse bounds are $2S(w+z)/H<9$ and $2S(p+q)/H<4$. These are strict inequalities on integer indices. Compute its coordinate intervals directly from the parameter box. For the distance between boxes take the larger of the two coordinate gaps, using zero for overlapping intervals. This is a lower bound on each distance between a receiver and a tower in the respective boxes.
+
+\subsubsection{Fixed probes}
+
+Take the points in \file{check\_grid\_lattice.py}, all in the square of radius $31S/32$. Round each coordinate to a nearest even multiple of $\lambda$, keeping zeros fixed. Allow error $E$ in each nonzero coordinate. Sum upper bounds on the signals using the distance lower bounds. If the sum is $U$, raise $a$ to at least $2S-U$ and repeat the area tests.
+
+For each of the inequalities F, G, H, check whether all possible suppliers belong to the corresponding list and every displayed projection is at most $S$ on the entire box. Write $(x,y)$ for the rounded point.
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering \small
+\begin{tabular}{@{}lll@{}}\toprule
+{\color{sea}\bfseries Test} & {\color{sea}\bfseries Towers in order} & {\color{sea}\bfseries Lower projections on distances}\\
+\midrule
+F & $0,A,-A,B$ & $y,p-x,p+x,w-y$\\
+G & $0,-A,B,A+B$ & $y,q+y,w-y,q+w-y$\\
+H & $0,A,B,A+B$ & $y,p-x,z+x,q+w-y$\\
+\bottomrule\end{tabular}\end{minipage}\par\smallskip
+
+For F take only $x=0$. Subtracting each projection from $S$ bounds the corresponding signal from above, even if the tower gives zero. Summation gives the inequality in Section~\ref{sec:26}. A projection may be negative without invalidating the argument.
+
+\subsubsection{Two variable probes}
+
+Also test $B/2$ for G and $(A+B)/2$ for H. Use only a test whose vertical span $w$ or $q+w$ is at most $2S-2E$. The unrounded horizontal coordinate has magnitude at most $S/2$. Round $y$ within $\lambda/2$ first, then $x$ within $\lambda$ to match parity. This stays in the test square. Exclude every supplier outside the corresponding list by the same interval distance test. For H, the vertical projections then work without clipping. The horizontal span $p+z$ is strictly below $2S$. When odd in grid steps, both coordinates before rounding are half integers in those units, so the error in $x$ is only half a step. When even the available margin allows a full step. Hence H follows as well.
+
+\section{Completing the discrete optimization}\label{sec:28}
+
+At the rounded point for G the vertical pairs $0,B$ and $-A,A+B$ supply at most $2S-w$ and $(2S-2q-w)_+$ respectively. Indeed each pair of vertical projections consists of two integer numbers of steps differing by at most one, so clipping cannot leave a positive term opposite a negative term. If $w>D$ the first pair alone is insufficient. This gives G whenever needed. In particular the second upper bound is then positive and the two pair bounds add to $4S-2(q+w)$.
+
+The program \file{check\_grid\_lattice.py} stops on a box proving H and either $w\le D$ or both F and G, which may be conditional on $w>D$. The inequalities can also follow directly from the upper endpoints and the lower bound $a$. Otherwise split the longest side into two closed halves. There are 34363 nodes including 17181 splits, with no unresolved box. The program uses integer endpoints and would fail on an unresolved interval of one scaled unit. This proves the reduction for the full range of large strengths.
+
+\subsubsection{Back to unscaled integers}
+
+Let $w\le D$ and put $m=\lfloor r/2\rfloor$, $u=(p+w)/2$. Inequality H and parity imply $q+z\le2(D+m-u)$. For $u\le(D+m)/2$ we have $H\le2u^2\le D^2+m^2$. Otherwise
+
+\[
+H\le u^2+(D+m-u)^2\le D^2+m^2
+\]
+
+by monotonicity and $u\le D$. Evenness gives $H\le H_1$.
+
+\subsubsection{The second branch and its rounding loss}
+
+Let $w>D$. Put
+
+\[
+j=(p-q)/2,\quad U=C-2p-w,\quad V=M-q-w,\quad k=U-V.
+\]
+
+Here $j,U,V$ are nonnegative integers and $k=M+e-4j-q$. The sum inequality and parity give $z\le2M-p-q-w$. Write $R_0=2M-p-q-w-z$. It is a nonnegative even integer. Substituting $q=M+e-4j-k$, $p=q+2j$, $w=M-q-V$ and $z=2M-p-q-w-R_0$ shows that the loss $9N^2/16-2e(M+1)-H$ is exactly
+
+\[
+16(j-3N/16)^2+2k^2-2k(N-6j)+2jV+qR_0.
+\]
+
+For $k=0$, choosing a nearest integer proves $H\le H_2$. For $k>0$ we have $k\le N-1$ since $p>0$. Completing the square in $j$ gives a lower bound $k(N-k)/4$. For $k<0$ put $l=-k$ and use $V\ge l$. Completing the square now gives $lN/8+7l^2/16$. Both bounds exceed four since $t\ge64$, while rounding to $d$ costs at most four. This proves $H\le H_2$ in the second branch.
+
+\subsection{Near-optimal integer lattices}
+
+The estimates have the following quantitative consequence. Suppose $t\ge64$ and a broadcasting lattice has $H>D^2$ and $H\ge\max(H_1,H_2)-t/16$. It must belong to the family in Section~\ref{sec:3} or have the basis of Section~\ref{sec:25} with an integer $j$ in place of $d$. Use the normalized basis throughout.
+
+\subsubsection{The first branch}
+
+If $w\le D$ and $u<D$, the first quadratic bound in Section~\ref{sec:28} falls short of $D^2+m^2$ by at least $(D-m)^2/2$ before the midpoint. After it the shortfall is at least $D-m-1/2$, since $u\le D-1/2$. Both exceed $1+t/16$. Thus $p=w=D$, and the sum bound gives $q+z\le2m$. This is Section~\ref{sec:3}.
+
+For exact equality with $H_1$ and $r\ge3$ the same conclusion holds even when $t<64$ and $p>t$, since $D-m\ge2$ makes both shortfalls greater than one. The product $qz$ must equal $F(r)$. Thus the two widths are precisely those in Section~\ref{sec:4}.
+
+\subsubsection{The second branch}
+
+If $w>D$ then $p\le t$. The loss in Section~\ref{sec:28} is at most $4+t/16$. The two bounds for $k\ne0$ exceed this since $N\ge3t/2-1$. Thus $k=0$. For $V\ge1$ the loss is at least
+
+\[
+16(j-3N/16)^2+2j\ge3N/8-1/16.
+\]
+
+If the bound $z\le2M-p-q-w$ has positive slack, it is at least two by parity. This adds at least $2q$ to the loss. Since $q=N-e-4j$, completing the square gives
+
+\[
+16(j-3N/16)^2+2q\ge N/2-1-2e.
+\]
+
+Both lower bounds are too large. Thus $U=V=0$ and the bound on $z$ is tight. Substitution yields exactly the second family. To attain $H_2$ the integer $j$ must be nearest to $3N/16$.
+
+These statements concern density within the single-lattice class. The comparison of Section~\ref{sec:29} shows why restricting the lattice type can change the answer.
+
+\newpage
+\subsection{All maximizing integer lattices}
+
+Here is the complete list for $t\ge r\ge3$ up to translation and square symmetry. Tuples denote $(p,q,z,w)$ and repetitions up to symmetry are allowed.
+
+\textbf{First family.} If $H_1\ge H_2$, take $p=w=D$ and $q,z$ in either order as in Section~\ref{sec:4}.
+
+\textbf{Second family.} If $H_2\ge H_1$, use Section~\ref{sec:25} with every nearest integer $d$ to $3N/16$. Both choices at a tie work. For $C\ge48$ the same parameter bounds as in Section~\ref{sec:25} include both. For smaller $C$ the finite scan below verifies the second family as well.
+
+\textbf{Additional tuples.} All occur at $t=r$.
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering \small
+\begin{tabular}{@{}cl@{}}\toprule
+{\color{sea}\bfseries Strength} & {\color{sea}\bfseries Additional maximizing tuples}\\
+\midrule
+3 & $(2,0,1,5)$\\
+4 & $(4,0,1,5)$ and $(4,0,3,5)$\\
+5 & $(4,0,1,7)$\\
+15 & $(14,4,9,17)$\\
+16 & $(15,5,10,18)$\\
+\bottomrule\end{tabular}\end{minipage}\par\smallskip
+
+For $t<64$ with $p\le t$ the 97 tuples of Section~\ref{sec:26} are exactly the first family with $D\le t$, the maximizing second family, and the additional tuples, counting each distinct tuple once at each parameter pair. This verifies both inclusion directions. The case $p>t$ and the range $t\ge64$ were treated above.
+
+\subsubsection{Demand two}
+
+Let $r=2$ and $t\ge3$. Then $H_1=D^2>9C^2/64$ since $C=2D+2$ and $D\ge4$. For $H\ge D^2$ the pair bound of Section~\ref{sec:26} gives $2(D-p)^2\le4$, valid even for $p>t$. In the case $p=D-1$ we must check $H=D^2$ only, since the same pair bound forces it. Then $q=p$ would imply $p$ divides $D^2$, impossible. Otherwise $q\le D-3$ and both $p,q$ are odd. The two interval lengths in each intersection are one and $D-q\ge3$. They start at matching parity, so each scaled count is at least four. This exceeds the total allowance of four across both levels.
+
+Thus $p=D$. The mass bound gives $H\le D^2+2$, whereas $w>D$ would give $H\ge D(D+1)>D^2+2$. Hence $w=D$. Both $q$ and $z$ must now be even and $qz\le2$, so $qz=0$. These lattices tile by squares of side $D$ with parallel rows or columns shifted. At interior grid sites the supplying tower gives at least two. On any boundary at least two closed squares supply one each. This proves optimality and completes \hyperref[th:G]{Theorem~G}.
+
+\clearpage
+\renewcommand{\PartName}{Two cosets and standard patterns}
+\section{Two translates against all lattices}\label{sec:29}
+
+Write $L=3M+e-4J$ and let $b$ be the parity of $J$. In original coordinates take the periods
+
+\[
+(L,0),\quad (M-J,J).
+\]
+
+Take a second coset shifted by the vector with maximum-distance coordinates $(2M-2J,2M-3J+b)$. These have equal parity and the shift has original height $\lfloor J/2\rfloor$, strictly between zero and $J$ in the cases below. Thus density is $2/(JL)=2/H_3$.
+
+As with the second grid lattice, $H_3\le9C^2/64$, so for $C\ge48$ an improvement on $H_1$ requires $t/C>13/40$. When $C<96$, \file{check\_pair.py} examines all cases with $H_3>\max(H_1,H_2)$ by direct sums in the original grid modulo the periods. There are 19 successes and the exception $(6,6)$, where this shift fails. We make no claim about the optimal density at that pair. In particular the failure refers to this shift alone.
+
+\subsubsection{Centering two cosets}
+
+For $C\ge96$ take $13/40\le t/C\le1/3$. Return to maximum-distance coordinates and introduce a real grid step $\lambda$ with the desired value one. Put
+
+\[
+\begin{gathered}
+A=(C/2-2J,C/2-J),\quad B=(2J-e\lambda/2,-J-e\lambda/2), \\[3pt]
+v=(-e\lambda/2,b\lambda-e\lambda/2).
+\end{gathered}
+\]
+
+For $\lambda=1$ the periods are $3A+B$ and $A+B$ and the shift is $2A+B+v$. The periods generate the points $iA+jB$ with $i-j$ even. Translate the entire pattern by $-v/2$. The resulting towers are $iA+jB$ displaced by $v/2$ for odd $i-j$ and by $-v/2$ for even $i-j$.
+
+Consider the tiling by the centered parallelogram of $A,B$ translated to every $iA+jB$. The map $x\mapsto A-x$ preserves the tower pattern and exchanges the two tile types. It therefore suffices to cover the tile at zero. It lies in the square of radius $(C+e\lambda)/4$ by the sums of the absolute coordinate projections. We will cover this whole square.
+
+\subsection{A parameter box and 23 residue classes}
+
+For each fixed choice of the bits $e,b$ we check the full three-dimensional box
+
+\[
+|J/C-3/16|\le1/160,\quad0\le\lambda/C\le1/96,\quad13/40\le t/C\le1/3.
+\]
+
+This contains the desired parameters because $|J-3C/16|\le9/16$. Take the 25 displacements with $|i|,|j|\le2$ from Section~\ref{sec:29} and fix $C=960$. The towers stay distinct throughout. In original coordinates the period $3A+B$ is horizontal with positive length and $A+B$ has height $J$. The two classes differ by $2A+B+v$, whose height $(J-b\lambda)/2$ is strictly between zero and $J$.
+
+The same arrangement argument as in Section~\ref{sec:25} applies, now with affine domain edges as well. The program \file{check\_pair.py} uses coordinates $(J,\lambda/4,t)$. For $(e,b)=(0,0),(0,1),(1,0),(1,1)$ there are respectively 24, 39, 80 and 80 parameter vertices. All 51886 receiver tests give at least $4t-C$. This proves \hyperref[th:H]{Theorem~H}.
+
+\subsubsection{Comparing the three denominators}
+
+Let $u(x)$ denote distance to the nearest integer. Then
+
+\[
+H_3=(3C-e)^2/64-4u((3M+e)/8)^2.
+\]
+
+For odd $C$ the difference $H_3-H_2$ is $C/16-1/4$ plus $16u(3N/16)^2-4u((3M+1)/8)^2$. It is positive for $C>20$. For even $C$ the difference is the saving in rounding $3M/16$ to a half integer instead of an integer, in the squared loss multiplied by 16. It is positive exactly when $3C$ modulo 32 is even and between 10 and 22 inclusive.
+
+For fixed $t-r=f$ the ratio $t/C$ tends to $1/3$. Thus $H_1/C^2$ tends to $5/36$, strictly below the limiting $9/64$ of $H_3/C^2$. Since $C=3t+f$, each residue is taken once in a full cycle of 32. This proves the comparison in 23 classes. More generally, for a limiting ratio $u=r/t$, the leading comparison with $H_1$ holds if $112-184u+71u^2<0$, or $u>(92-16\sqrt{2})/71$ in our range. Strict improvement on $H_2$ still requires the separate arithmetic test.
+
+On the diagonal $t=r$ the denominator $H_3$ equals the one in \hyperref[th:F]{Theorem~F} except for its special choice at six. This follows by substituting $J=k+\lfloor(k+4)/8\rfloor$ for even $t$ and $J=k+1+\lfloor k/8\rfloor$ for odd $t$. Section~\ref{sec:24} and the residue test give the stated threshold seven for those residue classes. This specializes the same comparison and should not be counted as a second diagonal improvement.
+
+\subsection{Excluding standard patterns}
+
+We can now strengthen the comparison for the standard class in Question 3 of \vref{2}{2}. For any tuple $(p,q,z,w)$ in Section~\ref{sec:28}, a lattice in its symmetry class is standard precisely when at least one of
+
+\[
+\gcd((p-q)/2,(w+z)/2),\qquad \gcd((p+q)/2,(w-z)/2)
+\]
+
+is one. Indeed these are the steps of the two coordinate projections in the original grid. Section~\ref{sec:16} proves the criterion.
+
+For the second family with integer parameter $d$ the two steps are
+
+\[
+\gcd(d,3d-e),\qquad \gcd(M+e-3d,d).
+\]
+
+Thus at odd $C$ this family always has a standard representative. At even $C$ the criterion is $\gcd(M,d)=1$.
+
+\subsubsection{Counting the remaining classes}
+
+Fix $f=t-r\ge0$. For all sufficiently large $t$ we have $H_2>H_1$ and $M>16$. By Section~\ref{sec:29} all odd $C$ and all even $C$ with $|s|>4$, where $s=3M-16d$, already exclude every single lattice. In the remaining classes $d$ is uniquely determined and $\gcd(M,d)$ divides $s$. The following cases exhaust them.
+
+For $s=0$, $M$ and $d$ are $16h,3h$ for some $h>1$, so the gcd is too large. For $|s|=1$ it is one. For $|s|=2$ or four, $M$ is even, so the gcd is one exactly when $d$ is odd. For $|s|=3$, $d$ is divisible by three, so the criterion holds precisely when three does not divide $M$, equivalently when three does not divide $f$.
+
+For $t$ modulo 64 each signed value $-4,\ldots,4$ occurs twice among even $C$, since increasing $t$ by two increases $M$ by three. Increasing $t$ by 32 preserves $s$ and raises $d$ by nine. Thus eight classes remain if three divides $f$ and twelve otherwise.
+
+On the diagonal $t=r\ge17$, $H_2-H_1$ is at least $t^2/64-4$ for even $t$ and at least $(t^2+2t-255)/64$ for odd $t$, both positive. The eight remaining residues of $t$ modulo 64 are
+
+\[
+4,\ 14,\ 18,\ 24,\ 40,\ 46,\ 50,\ 60.
+\]
+
+\plate{7}{On the diagonal $t=r\ge17$, two cosets beat every lattice in 46 classes modulo 64. In ten others the best single lattice has no standard orientation. The remaining eight have a standard representative for the best lattice.}
+
+They admit standard representatives of the best single lattice. This argument leaves their unrestricted optimality open.
+
+
+\section{Rounding to a standard pattern}\label{sec:30}
+
+We prove \hyperref[th:I]{Theorem~I}. A small estimate on gaps between coprime choices will keep the loss in Section~\ref{sec:27} explicit.
+
+\subsubsection{Coprime choices}
+
+Let $k$ be the number of distinct prime divisors of a positive integer $m$. Every block of the following length $g$ contains an integer coprime to $m$.
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering \small
+\begin{tabular}{@{}lcccccccc@{}}\toprule
+{\color{sea}\bfseries $k$} & {\color{sea}\bfseries 0} & {\color{sea}\bfseries 1} & {\color{sea}\bfseries 2} & {\color{sea}\bfseries 3} & {\color{sea}\bfseries 4} & {\color{sea}\bfseries 5} & {\color{sea}\bfseries 6} & {\color{sea}\bfseries 7}\\
+$g$ & 1 & 2 & 4 & 6 & 12 & 30 & 60 & 210\\
+\bottomrule\end{tabular}\end{minipage}\par\smallskip
+
+For even $m$ start with the $g/2$ odd entries. Each odd prime $p$ excludes at most $\lceil g/(2p)\rceil$ of them. For odd $m$ start with all $g$ integers and subtract at most $\lceil g/p\rceil$ per prime. In either calculation substituting the smallest allowed primes leaves a positive remainder for every column. For example, with seven prime factors the odd case leaves at least $210-70-42-30-20-17-13-12=6$. For $m=1$ use a single integer.
+
+For $k\ge8$ take $g=(k+1)2^k$. By inclusion-exclusion the count in a block differs from $g$ times the product of $1-1/p$ over the prime divisors by less than $2^k$. Indeed each of the $2^k$ terms has error less than one. The $i$th smallest prime is at least $i+1$, so the product is at least $1/(k+1)$, as required.
+
+In all cases we may also take $g\le m$. We have
+
+\[
+g^2\le\max(36,3m/4).
+\]
+
+For $4\le k\le8$ compare with the smallest possible values $210,2310,30030,510510,9699690$ of $m$. Each further prime grows this lower bound by a factor greater than the growth factor of $g^2$.
+
+\subsubsection{The first family}
+
+In Section~\ref{sec:3} fix $a+b=2m$. The standard projection criterion is coprimality to $m$ of $(D-b)/2$ or $(D-a)/2$. Interchanging the widths suffices, so take $x=(D-b)/2$ nearest to $(D-m)/2$ among integers coprime to $m$. Its distance to that number is at most $g/2\le m/2$, so both widths are nonnegative. Then $ab=m^2-(D-m-2x)^2$. The loss from $m^2$ is at most $g^2$.
+
+\subsection{Smaller sums and screening}
+
+A smaller sum $a+b$ gives product at most $(m-1)^2$. Thus for $m\ge19$ the estimate on $g^2$ proves optimality of the nearest choice within the first family. The same is true for $m=1$, for powers of a single prime with $m\ge3$, and for $9\le m\le18$ with two distinct prime factors, since the respective bounds on the loss are one, four and sixteen.
+
+For $m=2$ odd demand gives product three at full sum and even demand gives no positive product at any lower sum. For $m=6$ odd demand gives loss at most nine because the center is a half integer. At $r=12$ the center is $t-9$. Its distance to the nearest integer coprime to six is two exactly when six divides $t$. Then sum ten gives the better product $4\cdot6=24$. One of $(D-4)/2,(D-6)/2$ is coprime to five. These are consecutive integers. Taking whichever is coprime to five chooses the orientation with primitive projection. The smaller sums cannot help.
+
+This proves the expression for $S_1$. In particular $S_1\ge D^2$, since $(a,b)=(0,2)$ for even demand and $(1,1)$ for odd demand have a primitive projection.
+
+\subsubsection{Loss at large strengths}
+
+Let $t\ge64$. Then $D^2+m^2-S_1\le\max(36,3m/4)\le9t/16$. We also need the sharper inequality
+
+\[
+D^2+m^2-S_1<D-m-1/2.
+\]
+
+For $t\ge76$ this follows from $D-m\ge t/2$. At $64\le t\le75$ we have $m\le37$, and only $m=30$ can have three prime divisors. In that case $D-m-1/2\ge36.5$, and in all other cases the loss is at most sixteen.
+
+If $t/C\le13/40$, the comparison in Section~\ref{sec:25} gives $S_1>9C^2/64$ since $C\ge192$ and $7C^2/1600>3C/20+1+9t/16$. In particular neither $S_2$ nor $S_3$ can win there. The remaining range of $t/C$ allows the constructions below.
+
+At demand two $S_1=D^2$ already attains \hyperref[th:G]{Theorem~G} and $9C^2/64<D^2$. This case is settled at every $t\ge3$.
+
+\section{The remaining standard constructions and the upper bound}\label{sec:31}
+
+Let $t\ge64$ and $13/40\le t/C\le1/3$. At odd $C$ the choice $S_2=H_2$ works by Sections 25 and 29. At even $C$ an alternative to the coprime choice improves the estimate.
+
+\subsubsection{A displacement by one}
+
+Choose the nearest integer $i$ to $(3M+5)/16$. Take
+
+\[
+(p,q,z,w)=(M+1-2i,M+1-4i,2i,4i-2).
+\]
+
+This basis has the required parities and one projection step is $\gcd(i,3i-1)=1$. Its determinant is $S_3$. In fact for any $i$ the loss of this determinant from $9C^2/64$ is
+
+\[
+16(i-(3M+5)/16)^2+(2M+7)/16.
+\]
+
+Thus the nearest choice loses at most $M/8+71/16$. The idea for this basis came from the extra optimal tuple at strength 16 in Section~\ref{sec:28}.
+
+For its validity, take a box of real parameters
+
+\[
+\begin{gathered}
+|p-5C/16|\le C/120,\quad0\le h\le C/192,\quad13C/40\le t\le C/3, \\[3pt]
+q=2p-C/2-h,\qquad z=C/2-p+h,\qquad w=C-2p.
+\end{gathered}
+\]
+
+The integer basis belongs with $h=1$ since $|p-5C/16|\le11/8$. The centered parallelogram lies in the square of radius $C/4+h$, because $p+z=C/2+h$ and $q+w=C/2-h$.
+
+The same support-line proof as in Section~\ref{sec:25} applies with the new sign of $h$ in $z$, including the moving square edges. At $C=960$ use $292\le p\le308$, $0\le h\le5$ and $312\le t\le320$. The 25 centers with $|i|,|j|\le2$ suffice. The program \file{check\_standard\_cone.py} tests 37 parameter vertices and 8152 receivers. This proves the third construction throughout the stated box.
+
+\subsubsection{The coprime choice}
+
+If $S_2\ge S_3$ at even $C$, the chosen $j$ has $16(j-3M/16)^2\le M/8+71/16$. This gives $2|j-3M/16|\le M/16$ for $M\ge96$, so the basis with $j$ in Section~\ref{sec:25} lies in the valid box. By Section~\ref{sec:29} a projection step is one. Hence the maximum of the three denominators is attained.
+
+\subsection{No better standard lattice}
+
+Suppose at $t\ge64$ a standard lattice gives a determinant strictly greater than $\max(S_1,S_2,S_3)$. Then $H>D^2$. The first lower hypothesis of Section~\ref{sec:27} follows from Section~\ref{sec:30}. The second follows either from $S_1>9C^2/64$ or by using $S_2$ at odd $C$ and $S_3$ at even $C$. Indeed $M/8+71/16<5C/32+4$ for even $C\ge192$.
+
+Thus the projections in Sections 26 and 27 apply. If $w\le D$, the loss estimate of Section~\ref{sec:28} forces $p=w=D$ by the sharper inequality in Section~\ref{sec:30}. But then $H\le S_1$ by the first-family optimization.
+
+\subsubsection{The second branch}
+
+Suppose $w>D$. For odd $C$ the second branch of Section~\ref{sec:28} gives $H\le H_2=S_2$. For even $C$ we would need loss less than $M/8+71/16$. Recall $N=M$ and $M\ge96$. If $k>0$ the loss is at least $(M-1)/4$. If $k\le-2$ it is at least $M/4+7/4$. Both are too large.
+
+If $k=-1$ use $V\ge1$. Substitution into the loss expression in Section~\ref{sec:28} gives at least
+
+\[
+16(j-(3M+5)/16)^2+(2M+7)/16.
+\]
+
+The nearest integer choice therefore gives $H\le S_3$. For $k=0$ the two completed squares in the gap argument of Section~\ref{sec:28} exclude $V>0$ and any slack in $z$. Thus the second basis of Section~\ref{sec:25} holds exactly. Since this lattice has a primitive projection, $\gcd(M,j)=1$, so $H\le S_2$.
+
+\subsubsection{The finite range}
+
+For $3\le r\le t<64$, \file{small\_lattice.cpp} compares $S_1$ with the direct maximum in Section~\ref{sec:3} over all widths with a primitive projection. It then considers $1\le p\le D$, $H>S_1$ using the pair bound of Section~\ref{sec:26} at the actual determinant, and for $p>t$ also $w\le D$ and the sum inequality. Of 4115825 tuples, 3461544 admit a standard orientation. The five probes leave 854 for a full scan. The best determinant exceeds $S_1$ at 69 pairs. Only $(8,8)$ needs the stated exception, realized by $(7,3,5,9)$. This proves \hyperref[th:I]{Theorem~I}.
+
+The proof of the optimum does not require a unique representation by a reduced basis. As a check, Section~\ref{sec:32} describes an enumeration in the original coordinates that removes repetitions of the same lattice. Neither enumeration assumes that a general periodic optimum has a single lattice of towers.
+\clearpage
+\renewcommand{\PartName}{Reproducibility}
+\section{Verification and references}\label{sec:32}
+
+\subsection{Finite proof data}
+The supplied integer tables form part of the proof. Each entry in the second column is a data file or a checking program in the same directory as the source of this paper. The accompanying \file{README.md} gives both a single command and individual commands.
+
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}p{.34\linewidth}Xl@{}}
+\toprule
+Claim & Data or principal check & Sections\\
+\midrule
+Optimal density $3/17$ & \file{shares.json} & 12--13\\
+Optimal density $2/9$ & \file{waste34.json} & 14\\
+Optimal density $1/13$ & \file{waste43.json} & 14\\
+Optimal density $1/10$ & \file{waste.json} & 14\\
+Boundary lower bound & \file{edge.json}, \file{shares.json} & 15\\
+Rectangle upper bound & \file{corners.json} & 15\\
+Exact finite square & \file{16.txt}, \file{square16.cpp} & 15\\
+\addlinespace
+Plane endpoint tables & \file{check\_plane.py} & 20\\
+Two-coset continuation & \file{check\_diagonal.py} & 24\\
+Integer lattice construction & \file{check\_cone.py} & 25\\
+Lattice optimum and equality & \file{small\_lattice.cpp}, \file{check\_grid\_lattice.py} & 26--28\\
+Two translates & \file{check\_pair.py} & 29\\
+Third standard construction & \file{check\_standard\_cone.py} & 31\\
+Standard optimum & \file{small\_lattice.cpp}, \file{check\_grid\_lattice.py} & 26--31\\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\subsection{Reproducing the computations}
+With Python 3.9 or later and a C++17 compiler supporting unsigned 128-bit integers, run \file{python3 -I -B verify.py} in the full-paper directory. The driver works on temporary copies, regenerates the equality lists and checks their contents across implementations. It requires no network, external solver or previously compiled executable. The program stops on a failed check.
+
+The search that produced some transfer rules used numerical methods. Verification uses the integer files directly. At equal strength and demand \file{check\_lattice.py} also checks the determinant bound of Section 23 by a separate integer subdivision of a continuum of real parameters. This extra step is optional. The last two parameter-box checks reuse the subdivision in \file{check\_cone.py}. The additional path below uses a different construction of the parameter vertices. Tests of isolated examples in the package serve as diagnostics only.
+
+\subsection{Constructing examples}
+Use \file{periodic.py} to find the smallest strength for a given standard pattern and demand. Use \file{standard.py} to obtain an optimal standard pattern for a specified strength and demand. The program \file{rectangles.py} constructs a finite rectangle from the two uniform templates. These generators do not require the lower-bound searches.
+
+\newpage
+\subsection{Additional verification paths}
+
+\subsubsection{Local certificates and rectangles}
+The programs \file{audit\_local.py} and \file{audit\_walk.cpp} read the same proof data as the primary checks. They rebuild the rotations, reflections, reversed transfers and receiver masks. At strength three, order the diamond sites by Euclidean distance with fixed tie breaks. For each receiver keep two minima on each prefix of occupied and vacant bits, reversing the sign of an upper-bounded charge. The second minimum also requires exact receiver payment at $(3,3)$. This allows a subcube to pass the bound without losing possible zero-slack stars. The same code tests the fourteen boundary cases.
+
+At strength four, branch on the first new occupied site at a deficient receiver with fewest available suppliers. Omitting all those suppliers accounts for a separate infeasible subcube. If all demands are met, test the completion with no new towers and partition the rest by the first addition. Adding all still possible deductions, even mutually incompatible ones, gives a safe lower estimate. Each partition accounts for $2^{84}$ assignments. Comparing the entire lists gives $849$, $738$, $17800$ and $1932$ stars in the order of the first four rows of the table. An incremental union of occupied and forbidden sets checks joint extensions. A $6$ by $6$ displacement cell checks the axial crossing obstruction twice per quotient class.
+
+For the upper bound in Section 15, \file{audit\_rectangle.py} builds all $9826$ full boards for the representative sizes. One base-64 digit stores each phase. Signal cannot exceed 19, so the digit additions have no carry. The program also checks the two one-period count changes. The proof that these changes persist is in Section 15.
+
+\subsubsection{Moving edges and unbounded parameters}
+The program \file{audit\_cells.py} compares every pair of moving lines in Section 24 and tests the resulting support vertices. For Sections 25, 29 and 31, keep all labeled edges. Recover their affine forms from the origin and the three unit vectors. Include the faces of the box and all equality planes of edge pairs reversing order in it. A vertex has three linearly independent active normals. Solving all such triples by integer determinants gives 482 parameter vertices across six boxes and 102092 receiver tests.
+
+The projection audit \file{audit\_intervals.py} takes $S=65536$ and $E=S/64$. It bounds linear forms for the difference between a moving probe and a tower before allowing for rounding. It adds the point $(0,w/2)$, rounding its second coordinate to an even grid multiple. When $w\le2S-2E$ the projections for F are then at most $S$. The same exclusion of other suppliers is required. Fixed probes on an eighth-step mesh use the bounds of Section 27. This partition closes 50881 boxes, including internal nodes.
+
+\newpage
+\subsubsection{A check in the original grid}
+The program \file{audit\_hnf.cpp} enumerates integer lattices in the original coordinates. A full-rank lattice has a unique basis in the form $(a,0),(b,g)$ with $a,g>0$ and $0\le b<a$. Take the least positive vertical step $g$, take the least positive horizontal period $a$, and reduce the horizontal offset of a step at height $g$ modulo $a$. These vectors generate the lattice by first clearing the height. Its index is $ag$. A standard pattern has $g=1$.
+
+For every pair $3\le t\le63$, $2\le r\le t$, enumerate all indices from the predicted best standard index to the capped-mass ceiling, rounded down. Below the predicted best lattice index we need only $g=1$. At every larger index, including the proposed lattice optimum, take all positive factorizations and all shifts $b$. At a given index the pair inequality of Section 26 gives a necessary minimum spacing. Its left side is nonincreasing in the length of the shortest vector. A nonzero vector on row $jg$ for $j>0$ has least Manhattan length $jg$ plus the distance of $jb$ from a multiple of $a$. On row zero the shortest length is $a$.
+
+After a necessary reception check on 24 sites of row zero, sum all positive kernel offsets in a full set of quotient classes. An offset $(x,y)$ maps to $(x-bj\bmod a,y-jg)$ with $j=\lfloor y/g\rfloor$. Each offset is counted, including coincidences in the quotient. We independently require attainment at the proposed indices and compare the complete maximizing lattice set with Section 28, including every image under square symmetries. Thus the lower end of the search interval is justified by witnesses.
+
+The check covers 1952 parameter pairs and screens 258783219 normal forms. Spacing leaves 44338732, and the row test leaves 2514262 for full scans. Across the parameter pairs the result gives 9571 maximizing normal forms and 8788 maximizing standard slopes, with orientations retained. The two-coset cases with $C<96$ are also checked in the original coordinates. The optional \file{-{}-no-spacing} run skips the pair bound entirely. The row test then sends 28575820 normal forms to full scans and the two sets of optima agree. These are finite checks. Sections 25--31 supply the reductions for the remaining parameters.
+
+The program \file{audit\_identities.py} compares coefficients over the rationals for 35 identities in the two determinant bounds, the diagonal construction and the integer rounding arguments. This checks the algebra, leaving the hypotheses of each inequality to the proofs.
+
+\subsection{Limits of the evidence}
+The numerical verifications reproduce exact finite inequalities within the stated reductions. They share mathematical definitions, transfer data and some analytic arguments. Agreement does not test all of those assumptions. The compactness and propagation arguments, the classification of kernel zeros, the overlap integrals and the reduction to continuous parameter boxes still require mathematical review.
+
+For a first independent reading we suggest checking the signs and exact intersections in Sections 12--14, the rounded probes in Section 27 and the equality analysis in Sections 28 and 31. Direct proofs of A, D and E can be read separately from those searches.
+
+\newpage
+\renewcommand{\PartName}{References and version record}
+\subsection{References}
+\oldref{1}{D. Blessing, K. Johnson, C. Mauretour and E. Insko.
+\href{https://doi.org/10.1016/j.dam.2015.02.005}{On $(t,r)$ broadcast domination numbers of grids}.
+\emph{Discrete Applied Mathematics} 187 (2015), 19--40.}
+\oldref{2}{B. F. Drews, P. E. Harris and T. W. Randolph.
+\href{https://doi.org/10.1016/j.dam.2018.08.009}{Optimal $(t,r)$ broadcasts on the infinite grid}.
+\emph{Discrete Applied Mathematics} 255 (2019), 183--197.}
+\oldref{3}{R. Herrman and P. van Hintum.
+\href{https://doi.org/10.1016/j.dam.2020.11.014}{The $(t,r)$ broadcast domination number of some regular graphs}.
+\emph{Discrete Applied Mathematics} 289 (2021), 270--280.}
+\oldref{4}{T. Shlomi. \href{https://doi.org/10.46298/dmtcs.5732}{Bounds on $(t,r)$ broadcast domination of $n$-dimensional grids}.
+\emph{Discrete Mathematics \& Theoretical Computer Science} 24(1), published online in 2023.}
+\oldref{5}{P. Herva and J. Kari. \href{https://doi.org/10.1007/s00224-023-10127-x}{On forced periodicity of perfect colorings}.
+\emph{Theory of Computing Systems} 67 (2023), 732--759. See Theorem 2.}
+\oldref{6}{M. Axenovich. \href{https://doi.org/10.1016/S0012-365X(02)00744-6}{On multiple coverings of the infinite rectangular grid with balls of constant radius}.
+\emph{Discrete Mathematics} 268 (2003), 31--48.}
+\oldref{7}{\href{https://rec-puzzles.org/competition/games/chess/modular.queens.html}{Modular queens}, Question 2, rec.puzzles archive. See the solution by K. F. Pettersen (2002) and the accompanying discussion of toroidal line counts. No proof in this paper depends on this archive.}
+\oldref{8}{B. F. Drews, P. E. Harris and T. W. Randolph. \href{https://arxiv.org/abs/1712.00150}{Computing upper bounds for optimal density of $(t,r)$ broadcasts on the infinite grid}. arXiv:1712.00150 (2017).}
+\oldref{9}{Broadcast Domination project. \vlink{counterexamples}{Three Counterexamples in Broadcast Domination on the Square Grid and the Plane}. Research note, version 1.0.0, 21 December 2026.}
+\oldref{10}{Broadcast Domination project. \vlink{square16}{The Exact $(3,3)$ Broadcast Domination Number of the $16\times16$ Grid}. Research note, version 1.0.0, 21 December 2026.}
+\oldref{11}{J. Kari and M. Szabados. \href{https://arxiv.org/abs/1605.05929}{An algebraic geometric approach to Nivat's conjecture}. Extended version, arXiv:1605.05929 (2016).}
+
+\subsection{Version record}
+{\small
+Theorem 3.11 in [1] corresponds to Theorem 3.9 in \href{https://arxiv.org/abs/1401.2499}{arXiv:1401.2499}. Conjecture 2 of [2] is Conjecture 1 in \href{https://arxiv.org/abs/1711.11116}{arXiv:1711.11116}. For the continuous question in [3] we use journal Conjecture 11, numbered 12 in \href{https://arxiv.org/abs/1912.11560}{arXiv:1912.11560}. Section 4 measures density in the original coordinates.
+
+Both project notes are pinned to the same \href{https://github.com/fly-ctrl/broadcast-domination/tree/fce99cc41e7549bc2b557dd61881d858eeafbab3}{repository commit} in the public release \href{https://github.com/fly-ctrl/broadcast-domination/releases/tag/v1.0.0}{v1.0.0}.\par
+{\ttfamily fce99cc41e7549bc2b557dd61881d858eeafbab3}\par
+The paper and its figures are offered under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. Verification software uses the MIT License, and original constructions and certificate data are dedicated under \href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0 1.0}. These terms apply only to rights that can lawfully be granted. Third-party works retain their own terms.\par}
+\label{last}
+\end{document}
+
