@@ -1,0 +1,1275 @@
+Broadcast.Paper.A :
+  (∀ (t r : ℕ),
+      2 ≤ r →
+        r ≤ t →
+          Broadcast.Grid.delta t r ≤ 2 / ((2 * ↑t - ↑r) ^ 2 + ↑(Broadcast.Grid.F r)) ∧
+            (80 * ↑r ≤ 2 * ↑t - ↑r →
+              Broadcast.Grid.delta t r = 2 / ((2 * ↑t - ↑r) ^ 2 + ↑(Broadcast.Grid.F r)) ∧
+                (4 ≤ r →
+                  ∀ (T : Set Broadcast.Grid.Pt),
+                    (Broadcast.Grid.Minimizer t r T ↔ Broadcast.Grid.Tilted t r T) ∧
+                      (Broadcast.Grid.Minimizer t r T → Broadcast.Grid.Single T)))) ∧
+    ∀ (t r : ℝ),
+      0 < r →
+        r ≤ t →
+          Broadcast.Plane.delta t r ≤ ENNReal.ofReal (2 / ((2 * t - r) ^ 2 + r ^ 2 / 4)) ∧
+            (80 * r ≤ 2 * t - r →
+              Broadcast.Plane.delta t r = ENNReal.ofReal (2 / ((2 * t - r) ^ 2 + r ^ 2 / 4)) ∧
+                ∀ (T : Set Broadcast.Plane.Pt),
+                  (Broadcast.Plane.Local T ∧
+                        Broadcast.Plane.DoublyPeriodic T ∧
+                          Broadcast.Plane.Covers t r T ∧ Broadcast.Plane.density T = Broadcast.Plane.delta t r ↔
+                      Broadcast.Plane.Orbit T (Broadcast.Plane.Test.shape₁ t r)) ∧
+                    (Broadcast.Plane.Local T →
+                      Broadcast.Plane.DoublyPeriodic T →
+                        Broadcast.Plane.Covers t r T →
+                          Broadcast.Plane.density T = Broadcast.Plane.delta t r → Broadcast.Plane.Single T))
+Broadcast.Paper.B :
+  (∀ (T : Set Broadcast.Grid.Pt), ¬Broadcast.Grid.Covers 1 3 T ∧ ¬Broadcast.Grid.Covers 1 4 T) ∧
+    Broadcast.Grid.delta 2 3 = 1 / 2 ∧
+      Broadcast.Grid.delta 3 3 = 3 / 17 ∧
+        (∀ (t : ℕ), 4 ≤ t → Broadcast.Grid.delta t 3 = 1 / (2 * ↑t ^ 2 - 6 * ↑t + 5)) ∧
+          Broadcast.Grid.delta 2 4 = 2 / 3 ∧
+            Broadcast.Grid.delta 3 4 = 2 / 9 ∧
+              (∀ (t : ℕ), 4 ≤ t → Broadcast.Grid.delta t 4 = 1 / (2 * (↑t - 2) ^ 2 + 2)) ∧
+                (∀ (t : ℕ),
+                    2 ≤ t →
+                      ∀ (T : Set Broadcast.Grid.Pt),
+                        (Broadcast.Grid.Minimizer t 3 T ↔ Broadcast.Grid.Class3 t T) ∧
+                          (Broadcast.Grid.Minimizer t 4 T ↔ Broadcast.Grid.Class4 t T)) ∧
+                  (∀ (h : ℤ → Bool),
+                      Broadcast.Grid.Covers 4 4 (Broadcast.Grid.chain h) ∧
+                        Broadcast.Grid.density (Broadcast.Grid.chain h) = 1 / 10 ∧
+                          (Broadcast.Grid.DoublyPeriodic (Broadcast.Grid.chain h) ↔ Broadcast.Grid.Recurs h) ∧
+                            (∀ (c : ℤ), ∃ a, Broadcast.Grid.Phases h a ∧ a 0 = c) ∧
+                              ∀ (a : ℤ → ℤ),
+                                Broadcast.Grid.Phases h a →
+                                  Broadcast.Grid.Covers 3 4 (Broadcast.Grid.pairs h a) ∧
+                                    Broadcast.Grid.density (Broadcast.Grid.pairs h a) = 2 / 9 ∧
+                                      (Broadcast.Grid.DoublyPeriodic (Broadcast.Grid.pairs h a) ↔
+                                        Broadcast.Grid.Recurs h)) ∧
+                    ∀ (T : Set Broadcast.Grid.Pt),
+                      Broadcast.Grid.Covers 3 3 T →
+                        ∀ (s : ℕ),
+                          Broadcast.Grid.density (Broadcast.Grid.exceptions T Broadcast.Grid.model17 s) ≤
+                            ↑(Broadcast.Grid.diamond 0 (s + 28)).card * 29952 * (17 * Broadcast.Grid.density T / 3 - 1)
+Broadcast.Paper.C :
+  (∀ (m n : ℕ), 8 ≤ m → 8 ≤ n → ⌈(30 * ↑m * ↑n + 27 * ↑m + 27 * ↑n + 24) / 170⌉ ≤ ↑(Broadcast.Board.gamma 3 3 m n)) ∧
+    (∀ (m n : ℕ),
+        16 ≤ m →
+          16 ≤ n →
+            ⌈(30 * ↑m * ↑n + 27 * ↑m + 27 * ↑n + 24) / 170⌉ ≤ ↑(Broadcast.Board.gamma 3 3 m n) ∧
+              ↑(Broadcast.Board.gamma 3 3 m n) ≤ ⌊(3 * ↑m * ↑n + 6 * ↑m + 6 * ↑n) / 17⌋ - 2 ∧
+                Broadcast.Board.gamma 3 3 m n < Broadcast.Board.old m n) ∧
+      Broadcast.Board.gamma 3 3 16 16 = 53 ∧ Broadcast.Board.old 16 16 = 60
+Broadcast.Paper.D (t : ℕ) (ht : 3 ≤ t) (T : Set Broadcast.Grid.Pt) :
+  (∃ k, ∀ (p : Broadcast.Grid.Pt), ∑' (q : Broadcast.Grid.Pt), T.indicator (Broadcast.Grid.power t p) q = k) ↔
+    Broadcast.Grid.AxisPeriods (2 * t) T ∧
+      ∃ k,
+        ∀ u ∈ {(1, 0), (0, 1), (1, -1), (1, 1)},
+          ∀ (p : Broadcast.Grid.Pt), ∑ i ∈ Finset.range (2 * t), Broadcast.Grid.bit T (p + i • u) = k
+Broadcast.Paper.E (t r : ℝ) (hr : 0 < r) (ht : r ≤ t) :
+  Broadcast.Plane.deltaLat t r = ENNReal.ofReal (2 / max ((2 * t - r) ^ 2 + r ^ 2 / 4) (9 * (4 * t - r) ^ 2 / 64)) ∧
+    (∀ (T : Set Broadcast.Plane.Pt),
+        Broadcast.Plane.Single T ∧
+            Broadcast.Plane.Covers t r T ∧ Broadcast.Plane.density T = Broadcast.Plane.deltaLat t r ↔
+          r / t ≤ (92 - 16 * √2) / 71 ∧ Broadcast.Plane.Orbit T (Broadcast.Plane.Test.shape₁ t r) ∨
+            (92 - 16 * √2) / 71 ≤ r / t ∧ Broadcast.Plane.Orbit T (Broadcast.Plane.Test.shape₂ t r)) ∧
+      (∀ (T : Set Broadcast.Plane.Pt),
+          ¬(Broadcast.Plane.Orbit T (Broadcast.Plane.Test.shape₁ t r) ∧
+              Broadcast.Plane.Orbit T (Broadcast.Plane.Test.shape₂ t r))) ∧
+        Broadcast.Plane.deltaLat 1 1 = ENNReal.ofReal (128 / 81)
+Broadcast.Paper.F (t : ℕ) (ht : 4 ≤ t) :
+  have k := t / 2;
+  have e := t % 2;
+  have d := if t = 6 then 1 else (k + 4 - 4 * e) / 8;
+  have z := 2 / ((5 * ↑k - 4 * ↑d) * (↑k + ↑d + ↑e));
+  ∃ p q v,
+    Broadcast.Grid.det p q ≠ 0 ∧
+      Disjoint (Broadcast.Grid.coset 0 p q) (Broadcast.Grid.coset v p q) ∧
+        Broadcast.Grid.Covers t t (Broadcast.Grid.pair p q v) ∧
+          Broadcast.Grid.density (Broadcast.Grid.pair p q v) = z ∧
+            Broadcast.Grid.delta t t ≤ z ∧
+              Broadcast.Plane.Local (Broadcast.Grid.lifted p q v) ∧
+                Broadcast.Plane.Covers (↑t) (↑t) (Broadcast.Grid.lifted p q v) ∧
+                  Broadcast.Plane.density (Broadcast.Grid.lifted p q v) = ENNReal.ofReal z ∧
+                    (5 ≤ t ∧ t % 2 = 1 ∨ 10 ≤ t ∧ t % 2 = 0 → z < 2 / (↑t ^ 2 + ↑(Broadcast.Grid.F t))) ∧
+                      (16 ∣ t →
+                        ¬Broadcast.Grid.Single (Broadcast.Grid.pair p q v) ∧
+                          ¬Broadcast.Plane.Single (Broadcast.Grid.lifted p q v) ∧
+                            Broadcast.Plane.density (Broadcast.Grid.lifted p q v) = Broadcast.Plane.deltaLat ↑t ↑t ∧
+                              Broadcast.Grid.density (Broadcast.Grid.pair p q v) = 128 / (81 * ↑t ^ 2))
+Broadcast.Paper.G (t r : ℕ) (ht : 3 ≤ t) (hr : 2 ≤ r) (hrt : r ≤ t) :
+  Broadcast.Grid.deltaLat t r = 2 / ↑(max (Broadcast.Grid.Index.H₁ t r) (Broadcast.Grid.Index.H₂ t r)) ∧
+    (∃ T,
+        Broadcast.Grid.Single T ∧
+          Broadcast.Grid.Covers t r T ∧ Broadcast.Grid.density T = Broadcast.Grid.deltaLat t r) ∧
+      ∀ (T : Set Broadcast.Grid.Pt),
+        Broadcast.Grid.Single T ∧ Broadcast.Grid.Covers t r T ∧ Broadcast.Grid.density T = Broadcast.Grid.deltaLat t r ↔
+          Broadcast.Grid.Index.Orbit t r T
+Broadcast.Paper.H :
+  (∀ (t r : ℕ),
+      3 ≤ t →
+        2 ≤ r →
+          r ≤ t →
+            max (Broadcast.Grid.Index.H₁ t r) (Broadcast.Grid.Index.H₂ t r) < Broadcast.Grid.Index.H₃ t r →
+              (t, r) ≠ (6, 6) → Broadcast.Grid.Beats t r) ∧
+    (∀ (f : ℕ),
+        {a ∈ Finset.range 32 | Broadcast.Grid.Index.Class (3 * ↑a + ↑f)}.card = 23 ∧
+          ∀ (t : ℕ),
+            100 * (f + 1) ≤ t →
+              Broadcast.Grid.Index.Class (Broadcast.Grid.Index.C t (t - f)) → Broadcast.Grid.Beats t (t - f)) ∧
+      (∀ (t : ℕ), 7 ≤ t → Broadcast.Grid.Index.Class (Broadcast.Grid.Index.C t t) → Broadcast.Grid.Beats t t) ∧
+        ∀ (c : ℤ), Broadcast.Grid.Index.Class c ↔ c % 2 = 1 ∨ 3 * c % 32 ∈ {10, 12, 14, 16, 18, 20, 22}
+Broadcast.Paper.I (t r : ℕ) (ht : 3 ≤ t) (hr : 2 ≤ r) (hrt : r ≤ t) :
+  (∀ (x j i : ℤ),
+      Broadcast.Grid.Index.Nearest (Broadcast.Grid.Index.D t r - Broadcast.Grid.Index.half r) 2
+          (Broadcast.Grid.Index.half r) x →
+        (Broadcast.Grid.Index.e t r = 0 →
+            Broadcast.Grid.Index.Nearest (3 * Broadcast.Grid.Index.M t r) 16 (Broadcast.Grid.Index.M t r) j ∧
+              Broadcast.Grid.Index.Nearest (3 * Broadcast.Grid.Index.M t r + 5) 16 1 i) →
+          Broadcast.Grid.deltaStandard t r =
+            if t = 8 ∧ r = 8 then 1 / 39
+            else
+              2 /
+                ↑(max (Broadcast.Grid.Index.firstScore t r x)
+                    (max (Broadcast.Grid.Index.secondScore t r j) (Broadcast.Grid.Index.thirdScore t r i)))) ∧
+    match Broadcast.Grid.Index.optimalPattern t r with
+    | (l, a) =>
+      0 < l ∧
+        a < l ∧
+          Broadcast.Grid.Covers t r (Broadcast.Grid.cyclic l ↑a {0}) ∧
+            Broadcast.Grid.density (Broadcast.Grid.cyclic l ↑a {0}) = Broadcast.Grid.deltaStandard t r ∧
+              ∀ (m : ℕ) (b : ℤ), 0 < m → Broadcast.Grid.Covers t r (Broadcast.Grid.cyclic m b {0}) → m ≤ l
+@[reducible] def Broadcast.Grid.Pt : Type :=
+ℤ × ℤ
+def Broadcast.Grid.dist : Broadcast.Grid.Pt → Broadcast.Grid.Pt → ℕ :=
+fun p q => (p.1 - q.1).natAbs + (p.2 - q.2).natAbs
+def Broadcast.Grid.power : ℕ → Broadcast.Grid.Pt → Broadcast.Grid.Pt → ℕ :=
+fun t p q => t - Broadcast.Grid.dist p q
+def Broadcast.Grid.Covers : ℕ → ℕ → Set Broadcast.Grid.Pt → Prop :=
+fun t r T => ∀ (p : Broadcast.Grid.Pt), ∃ s, (∀ q ∈ s, q ∈ T) ∧ r ≤ ∑ q ∈ s, Broadcast.Grid.power t p q
+def Broadcast.Grid.box : ℕ → Finset Broadcast.Grid.Pt :=
+fun n => Finset.Ico (-↑n) ↑n ×ˢ Finset.Ico (-↑n) ↑n
+def Broadcast.Grid.sites : Set Broadcast.Grid.Pt → ℕ → Finset Broadcast.Grid.Pt :=
+fun T n => {p ∈ Broadcast.Grid.box n | p ∈ T}
+def Broadcast.Grid.ratio : Set Broadcast.Grid.Pt → ℕ → ℝ :=
+fun T n => ↑(Broadcast.Grid.sites T n).card / (4 * ↑n ^ 2)
+def Broadcast.Grid.density : Set Broadcast.Grid.Pt → ℝ :=
+fun T => Filter.limsup (Broadcast.Grid.ratio T) Filter.atTop
+def Broadcast.Grid.delta : ℕ → ℕ → ℝ :=
+fun t r => sInf {d | ∃ T, Broadcast.Grid.Covers t r T ∧ Broadcast.Grid.density T = d}
+def Broadcast.Grid.DoublyPeriodic : Set Broadcast.Grid.Pt → Prop :=
+fun T => ∃ u v, Broadcast.Grid.det u v ≠ 0 ∧ Broadcast.Grid.IsPeriod T u ∧ Broadcast.Grid.IsPeriod T v
+def Broadcast.Grid.coset : Broadcast.Grid.Pt → Broadcast.Grid.Pt → Broadcast.Grid.Pt → Set Broadcast.Grid.Pt :=
+fun p u v => {q | ∃ i j, p + i • u + j • v = q}
+def Broadcast.Grid.Single : Set Broadcast.Grid.Pt → Prop :=
+fun T => ∃ p u v, Broadcast.Grid.det u v ≠ 0 ∧ T = Broadcast.Grid.coset p u v
+def Broadcast.Grid.deltaLat : ℕ → ℕ → ℝ :=
+fun t r => sInf {d | ∃ T, Broadcast.Grid.Single T ∧ Broadcast.Grid.Covers t r T ∧ Broadcast.Grid.density T = d}
+def Broadcast.Grid.res : ℕ → ℤ → Broadcast.Grid.Pt → ℤ :=
+fun l a p => (p.1 - a * p.2) % ↑l
+def Broadcast.Grid.cyclic : ℕ → ℤ → Finset ℤ → Set Broadcast.Grid.Pt :=
+fun l a R => {p | Broadcast.Grid.res l a p ∈ R}
+def Broadcast.Grid.Standard : Set Broadcast.Grid.Pt → Prop :=
+fun T => ∃ l h, 0 < l ∧ T = Broadcast.Grid.cyclic l h {0}
+def Broadcast.Grid.deltaStandard : ℕ → ℕ → ℝ :=
+fun t r => sInf {d | ∃ T, Broadcast.Grid.Standard T ∧ Broadcast.Grid.Covers t r T ∧ Broadcast.Grid.density T = d}
+@[reducible] def Broadcast.Plane.Pt : Type :=
+ℝ × ℝ
+def Broadcast.Plane.dist : Broadcast.Plane.Pt → Broadcast.Plane.Pt → ℝ :=
+fun p q => |p.1 - q.1| + |p.2 - q.2|
+def Broadcast.Plane.power : ℝ → Broadcast.Plane.Pt → Broadcast.Plane.Pt → ℝ :=
+fun t p q => max (t - Broadcast.Plane.dist p q) 0
+def Broadcast.Plane.Covers : ℝ → ℝ → Set Broadcast.Plane.Pt → Prop :=
+fun t r T => ∀ (p : Broadcast.Plane.Pt), ∃ s, (∀ q ∈ s, q ∈ T) ∧ r ≤ ∑ q ∈ s, Broadcast.Plane.power t p q
+def Broadcast.Plane.square : ℝ → Set Broadcast.Plane.Pt :=
+fun n => Set.Ico (-n) n ×ˢ Set.Ico (-n) n
+def Broadcast.Plane.Local : Set Broadcast.Plane.Pt → Prop :=
+fun T => ∀ (n : ℝ), 0 ≤ n → (T ∩ Broadcast.Plane.square n).Finite
+def Broadcast.Plane.count : Set Broadcast.Plane.Pt → ℝ → ℕ :=
+fun T n => (T ∩ Broadcast.Plane.square n).ncard
+def Broadcast.Plane.ratio : Set Broadcast.Plane.Pt → ℝ → ℝ :=
+fun T n => ↑(Broadcast.Plane.count T n) / (4 * n ^ 2)
+def Broadcast.Plane.density : Set Broadcast.Plane.Pt → ENNReal :=
+fun T => Filter.limsup (fun n => ENNReal.ofReal (Broadcast.Plane.ratio T n)) Filter.atTop
+def Broadcast.Plane.delta : ℝ → ℝ → ENNReal :=
+fun t r => sInf {d | ∃ T, Broadcast.Plane.Local T ∧ Broadcast.Plane.Covers t r T ∧ Broadcast.Plane.density T = d}
+def Broadcast.Plane.DoublyPeriodic : Set Broadcast.Plane.Pt → Prop :=
+fun T => ∃ u v, Broadcast.Plane.det u v ≠ 0 ∧ Broadcast.Plane.IsPeriod T u ∧ Broadcast.Plane.IsPeriod T v
+def Broadcast.Plane.lattice : Broadcast.Plane.Pt → Broadcast.Plane.Pt → Set Broadcast.Plane.Pt :=
+fun A B => Set.range fun z => (Broadcast.Plane.mat A B) (Broadcast.Plane.embed z)
+def Broadcast.Plane.Single : Set Broadcast.Plane.Pt → Prop :=
+fun T => ∃ p U V, Broadcast.Plane.det U V ≠ 0 ∧ T = Broadcast.Plane.shift p (Broadcast.Plane.lattice U V)
+def Broadcast.Plane.deltaLat : ℝ → ℝ → ENNReal :=
+fun t r => sInf {d | ∃ T, Broadcast.Plane.Single T ∧ Broadcast.Plane.Covers t r T ∧ Broadcast.Plane.density T = d}
+structure Broadcast.Plane.Motion : Type
+number of parameters: 0
+fields:
+  Broadcast.Plane.Motion.swap : Bool
+  Broadcast.Plane.Motion.sx : Bool
+  Broadcast.Plane.Motion.sy : Bool
+constructor:
+  Broadcast.Plane.Motion.mk (swap sx sy : Bool) : Broadcast.Plane.Motion
+def Broadcast.Plane.Orbit : Set Broadcast.Plane.Pt → Set Broadcast.Plane.Pt → Prop :=
+fun T L => ∃ p s, T = Broadcast.Plane.shift p (⇑Broadcast.Plane.xy '' s.act '' L)
+Broadcast.Grid.covers_iff_tsum (t r : ℕ) (T : Set Broadcast.Grid.Pt) :
+  Broadcast.Grid.Covers t r T ↔
+    ∀ (p : Broadcast.Grid.Pt), r ≤ ∑' (q : Broadcast.Grid.Pt), T.indicator (Broadcast.Grid.power t p) q
+Broadcast.Plane.covers_iff_tsum {t r : ℝ} {T : Set Broadcast.Plane.Pt} (hl : Broadcast.Plane.Local T) (ht : 0 ≤ t) :
+  Broadcast.Plane.Covers t r T ↔
+    ∀ (p : Broadcast.Plane.Pt), r ≤ ∑' (q : Broadcast.Plane.Pt), T.indicator (Broadcast.Plane.power t p) q
+Broadcast.Grid.feasible_iff {t r : ℕ} : (∃ T, Broadcast.Grid.Covers t r T) ↔ r ≤ Broadcast.Grid.mass t t
+Broadcast.Grid.hierarchy {t r : ℕ} (hr : r ≤ Broadcast.Grid.mass t t) :
+  Broadcast.Grid.delta t r ≤ Broadcast.Grid.deltaLat t r ∧
+    Broadcast.Grid.deltaLat t r ≤ Broadcast.Grid.deltaStandard t r
+Broadcast.Grid.covers_iff_windows {t r : ℕ} {T : Set Broadcast.Grid.Pt} :
+  Broadcast.Grid.Covers t r T ↔
+    ∀ (n : ℕ), ∀ p ∈ Broadcast.Grid.box n, r ≤ ∑ q ∈ Broadcast.Grid.sites T (n + t), Broadcast.Grid.power t p q
+Broadcast.Plane.covers_iff_windows {t r : ℝ} {T : Set Broadcast.Plane.Pt} (ht : 0 ≤ t) (hl : Broadcast.Plane.Local T) :
+  Broadcast.Plane.Covers t r T ↔
+    ∀ (n : ℝ) (hn : 0 ≤ n), ∀ p ∈ Broadcast.Plane.square n, r ≤ ∑ q ∈ ⋯.toFinset, Broadcast.Plane.power t p q
+Broadcast.Grid.periodic_reduction {T : Set Broadcast.Grid.Pt} {t r : ℕ} (hv : Broadcast.Grid.Covers t r T) :
+  Broadcast.Grid.delta t r = Broadcast.Grid.periodicDelta t r ∧
+    Broadcast.Grid.delta t r ≤ Broadcast.Grid.lowerDensity T ∧ Broadcast.Grid.lowerDensity T ≤ Broadcast.Grid.density T
+Broadcast.Plane.periodic_reduction {t r : ℝ} (ht : 0 ≤ t) :
+  Broadcast.Plane.delta t r = Broadcast.Plane.periodicDelta t r
+Broadcast.Grid.DoublyPeriodic.limit {T : Set Broadcast.Grid.Pt} (h : Broadcast.Grid.DoublyPeriodic T) :
+  Filter.Tendsto (Broadcast.Grid.ratio T) Filter.atTop (nhds (Broadcast.Grid.density T))
+Broadcast.Plane.lower_bound_all {t r : ℝ} {T : Set Broadcast.Plane.Pt} (hl : Broadcast.Plane.Local T) (ht : 0 ≤ t)
+  (hv : Broadcast.Plane.Covers t r T) :
+  Broadcast.Plane.delta t r ≤ Broadcast.Plane.lowerDensity T ∧
+    Broadcast.Plane.lowerDensity T ≤ Broadcast.Plane.density T
+Broadcast.Plane.periodic_limit {T : Set Broadcast.Plane.Pt} {A B : Broadcast.Plane.Pt} (hl : Broadcast.Plane.Local T)
+  (hd : Broadcast.Plane.det A B ≠ 0) (ha : Broadcast.Plane.IsPeriod T A) (hb : Broadcast.Plane.IsPeriod T B) :
+  Filter.Tendsto (Broadcast.Plane.ratio T) Filter.atTop
+    (nhds (↑(T ∩ Broadcast.Plane.tile A B 0).ncard / |Broadcast.Plane.det A B|))
+Broadcast.Plane.finite_density_local {T : Set Broadcast.Plane.Pt} (h : Broadcast.Plane.ambientDensity T ≠ ⊤) :
+  Broadcast.Plane.Local T
+Broadcast.Plane.ambient_delta {t r : ℝ} (P : Set Broadcast.Plane.Pt → Prop)
+  (hp : ∀ (S : Set Broadcast.Plane.Pt), Broadcast.Plane.Local S → (P S ↔ Broadcast.Plane.Covers t r S)) :
+  sInf {d | ∃ S, P S ∧ Broadcast.Plane.ambientDensity S = d} = Broadcast.Plane.delta t r
+Broadcast.Grid.cyclic_density {l : ℕ} (hl : 0 < l) (a : ℤ) {R : Finset ℤ} (hR : ∀ j ∈ R, 0 ≤ j ∧ j < ↑l) :
+  Broadcast.Grid.density (Broadcast.Grid.cyclic l a R) = ↑R.card / ↑l
+Broadcast.Plane.dist_uv (p q : Broadcast.Plane.Pt) :
+  Broadcast.Plane.boxDist (Broadcast.Plane.uv p) (Broadcast.Plane.uv q) = Broadcast.Plane.dist p q
+Broadcast.Plane.xy_det (A B : Broadcast.Plane.Pt) :
+  Broadcast.Plane.det (Broadcast.Plane.xy A) (Broadcast.Plane.xy B) = -Broadcast.Plane.det A B / 2
+Broadcast.Plane.lattice_density {A B : Broadcast.Plane.Pt} (hd : Broadcast.Plane.det A B ≠ 0) :
+  Broadcast.Plane.density (Broadcast.Plane.lattice A B) = ENNReal.ofReal (1 / |Broadcast.Plane.det A B|)
+Broadcast.Grid.coset_density {p u v : Broadcast.Grid.Pt} (hd : Broadcast.Grid.det u v ≠ 0) :
+  Broadcast.Grid.density (Broadcast.Grid.coset p u v) = 1 / |↑(Broadcast.Grid.det u v)|
+def Broadcast.Grid.F : ℕ → ℕ :=
+fun r =>
+  have m := r / 2;
+  if m % 2 = r % 2 then m ^ 2 else m ^ 2 - 1
+structure Broadcast.Grid.AChoice (r : ℕ) (D a b : ℤ) : Prop
+number of parameters: 4
+fields:
+  Broadcast.Grid.AChoice.left : 0 < a
+  Broadcast.Grid.AChoice.right : 0 < b
+  Broadcast.Grid.AChoice.size : a + b ≤ ↑r
+  Broadcast.Grid.AChoice.pa : a % 2 = D % 2
+  Broadcast.Grid.AChoice.pb : b % 2 = D % 2
+  Broadcast.Grid.AChoice.prod : a * b = ↑(Broadcast.Grid.F r)
+constructor:
+  Broadcast.Grid.AChoice.mk {r : ℕ} {D a b : ℤ} (left : 0 < a) (right : 0 < b) (size : a + b ≤ ↑r) (pa : a % 2 = D % 2)
+    (pb : b % 2 = D % 2) (prod : a * b = ↑(Broadcast.Grid.F r)) : Broadcast.Grid.AChoice r D a b
+def Broadcast.Grid.Tilted : ℕ → ℕ → Set Broadcast.Grid.Pt → Prop :=
+fun t r T =>
+  ∃ p s a b,
+    Broadcast.Grid.AChoice r (Broadcast.Grid.Index.D t r) a b ∧
+      T =
+        Broadcast.Grid.move p s
+          (Broadcast.Grid.Index.form (Broadcast.Grid.Index.D t r) b a (Broadcast.Grid.Index.D t r))
+structure Broadcast.Plane.Gap.Good (t r D a b : ℝ) : Prop
+number of parameters: 5
+fields:
+  Broadcast.Plane.Gap.Good.hD : D = 2 * t - r
+  Broadcast.Plane.Gap.Good.hr : 0 < r
+  Broadcast.Plane.Gap.Good.ht : r ≤ t
+  Broadcast.Plane.Gap.Good.ha : 0 ≤ a
+  Broadcast.Plane.Gap.Good.hb : 0 ≤ b
+  Broadcast.Plane.Gap.Good.hab : a + b ≤ r
+constructor:
+  Broadcast.Plane.Gap.Good.mk {t r D a b : ℝ} (hD : D = 2 * t - r) (hr : 0 < r) (ht : r ≤ t) (ha : 0 ≤ a) (hb : 0 ≤ b)
+    (hab : a + b ≤ r) : Broadcast.Plane.Gap.Good t r D a b
+def Broadcast.Plane.Gap.cell : (ℝ → ℝ → Set ℝ) → ℝ → ℝ → ℝ → Broadcast.Plane.Pt → Bool → Set Broadcast.Plane.Pt :=
+fun J D a b p gap =>
+  if gap = true then J (p.1 + D / 2 - a) (p.1 + D / 2) ×ˢ J (p.2 + D / 2) (p.2 + D / 2 + b)
+  else J (p.1 - D / 2) (p.1 + D / 2) ×ˢ J (p.2 - D / 2) (p.2 + D / 2)
+def Broadcast.Plane.Test.shape₁ : ℝ → ℝ → Set Broadcast.Plane.Pt :=
+fun t r => Broadcast.Plane.basis (2 * t - r) (r / 2) (r / 2) (2 * t - r)
+Broadcast.Plane.Gap.closed_tiles {t r D a b : ℝ} (h : Broadcast.Plane.Gap.Good t r D a b) (x : Broadcast.Plane.Pt) :
+  (∃ p ∈ Broadcast.Plane.Gap.towers D a b,
+      ∃ k, x ∈ Broadcast.Plane.Gap.cell Set.Icc D a b p k ∧ (k = true → 0 < a ∧ 0 < b)) ∧
+    ∀ p ∈ Broadcast.Plane.Gap.towers D a b,
+      ∀ q ∈ Broadcast.Plane.Gap.towers D a b,
+        ∀ (u v : Bool),
+          x ∈ interior (Broadcast.Plane.Gap.cell Set.Icc D a b p u) →
+            x ∈ interior (Broadcast.Plane.Gap.cell Set.Icc D a b q v) → p = q ∧ u = v
+Broadcast.Plane.Gap.covers {t r D a b : ℝ} (h : Broadcast.Plane.Gap.Good t r D a b) :
+  Broadcast.Plane.Covers t r (Broadcast.Plane.Gap.pattern D a b)
+Broadcast.Plane.Gap.exact_density {t r D a b : ℝ} (h : Broadcast.Plane.Gap.Good t r D a b) :
+  Broadcast.Plane.density (Broadcast.Plane.Gap.pattern D a b) = ENNReal.ofReal (2 / (D ^ 2 + a * b))
+Broadcast.Plane.Gap.plane_A {t r : ℝ} (hr : 0 < r) (ht : r ≤ t) :
+  Broadcast.Plane.delta t r ≤ ENNReal.ofReal (2 / ((2 * t - r) ^ 2 + r ^ 2 / 4))
+Broadcast.Grid.grid_A {t r : ℕ} (hr : 2 ≤ r) (ht : r ≤ t) :
+  Broadcast.Grid.delta t r ≤ 2 / ((2 * ↑t - ↑r) ^ 2 + ↑(Broadcast.Grid.F r))
+Broadcast.Grid.exact_A {t r : ℕ} (hr : 2 ≤ r) (hd : 80 * r ≤ 2 * t - r) :
+  Broadcast.Grid.delta t r = 2 / ((2 * ↑t - ↑r) ^ 2 + ↑(Broadcast.Grid.F r))
+Broadcast.Plane.exact_A {t r : ℝ} (hr : 0 < r) (hd : 80 * r ≤ 2 * t - r) :
+  Broadcast.Plane.delta t r = ENNReal.ofReal (2 / ((2 * t - r) ^ 2 + r ^ 2 / 4))
+Broadcast.Grid.classify_A {t r : ℕ} (hr : 4 ≤ r) (hd : 80 * r ≤ 2 * t - r) (T : Set Broadcast.Grid.Pt) :
+  Broadcast.Grid.DoublyPeriodic T ∧ Broadcast.Grid.Covers t r T ∧ Broadcast.Grid.density T = Broadcast.Grid.delta t r ↔
+    Broadcast.Grid.Tilted t r T
+Broadcast.Plane.classify_A {t r : ℝ} (hr : 0 < r) (hd : 80 * r ≤ 2 * t - r) (T : Set Broadcast.Plane.Pt) :
+  Broadcast.Plane.Local T ∧
+      Broadcast.Plane.DoublyPeriodic T ∧
+        Broadcast.Plane.Covers t r T ∧ Broadcast.Plane.density T = Broadcast.Plane.delta t r ↔
+    Broadcast.Plane.Orbit T (Broadcast.Plane.Test.shape₁ t r)
+Broadcast.Grid.long_bound {t r : ℕ} {T : Set Broadcast.Grid.Pt} (hr : 2 ≤ r) (hd : 80 * r ≤ 2 * t - r)
+  (h : Broadcast.Grid.Covers t r T) : 2 / ((2 * ↑t - ↑r) ^ 2 + ↑(Broadcast.Grid.F r)) ≤ Broadcast.Grid.density T
+Broadcast.Plane.long_bound {t r : ℝ} (hr : 0 < r) (hd : 80 * r ≤ 2 * t - r) {T : Set Broadcast.Plane.Pt}
+  (hl : Broadcast.Plane.Local T) (hc : Broadcast.Plane.Covers t r T) :
+  ENNReal.ofReal (2 / ((2 * t - r) ^ 2 + r ^ 2 / 4)) ≤ Broadcast.Plane.density T
+Broadcast.Long.Params.sharp (a : Broadcast.Long.Params) {V S : Finset Broadcast.Long.P}
+  (hv : ∀ p ∈ V, Broadcast.Long.valid p) (hS : ∀ q ∈ S, Broadcast.Long.valid q) (ht : ∀ p ∈ V, a.Tested S p) :
+  ∃ G,
+    a.Represents S G ∧
+      G.card ≤ S.card ∧
+        0 ≤ ∑ f ∈ G, a.defect S f ∧
+          40 * (Broadcast.Long.area V + ∑ f ∈ G, a.defect S f) + ∑ q ∈ S, a.loss S q ≤
+            40 * (↑S.card * (a.D ^ 2 + a.D % 2) + ↑G.card * a.allowance)
+Broadcast.Grid.mass_formula {t k : ℕ} (h : k ≤ t) :
+  ↑(Broadcast.Grid.mass t k) = ↑k * ((2 * ↑t - ↑k) ^ 2 / 2 + (↑k ^ 2 + 2) / 6)
+Broadcast.Grid.exact_one (m : ℕ) : Broadcast.Grid.delta (m + 1) 1 = 1 / (2 * ↑m * (↑m + 1) + 1)
+Broadcast.Grid.counterexample33 : Broadcast.Grid.delta 3 3 < Broadcast.Grid.delta 2 1
+Broadcast.Grid.seven_bounds {t r : ℕ} (hr : 4 ≤ r) (hh : r ≤ 10) (ht : r ≤ t) :
+  Broadcast.Grid.delta t r ≤ 2 / ((2 * ↑t - ↑r) ^ 2 + ↑(Broadcast.Grid.proposed r)) ∧
+    (r = 4 ∨ r = 7 ∨ r = 8 → Broadcast.Grid.delta t r < 2 / ((2 * ↑t - ↑r) ^ 2 + ↑(Broadcast.Grid.proposed r)))
+Broadcast.Grid.strict_seven {t r : ℕ} (hr : r = 2 ∨ r = 3 ∨ r = 4 ∨ r = 5 ∨ r = 6 ∨ r = 8 ∨ r = 10) (ht : r + 1 ≤ t) :
+  Broadcast.Grid.delta (t + 1) (r + 2) < Broadcast.Grid.delta t r
+Broadcast.Grid.strict_long {t r : ℕ} (hr : 2 ≤ r) (hd : 80 * r ≤ 2 * t - r) :
+  Broadcast.Grid.delta (t + 1) (r + 2) < Broadcast.Grid.delta t r
+Broadcast.Grid.never_eventual {r : ℕ} (hr : 2 ≤ r) :
+  ¬∃ N, ∀ (t : ℕ), N ≤ t → Broadcast.Grid.delta (t + 1) (r + 2) = Broadcast.Grid.delta t r
+Broadcast.Grid.equality_boundary {t : ℕ} (ht : 2 ≤ t) :
+  Broadcast.Grid.delta (t + 1) 3 = Broadcast.Grid.delta t 1 ↔ 3 ≤ t
+Broadcast.Plane.scale_delta {α : ℝ} (h : 0 < α) (t r : ℝ) :
+  Broadcast.Plane.delta (α * t) (α * r) = Broadcast.Plane.delta t r / ENNReal.ofReal (α ^ 2)
+Broadcast.Plane.area_lower {t r : ℝ} (ht : 0 < t) (hr : 0 < r) :
+  ENNReal.ofReal (1 / (2 * t ^ 2)) ≤ Broadcast.Plane.delta t r
+Broadcast.Plane.small_limit {s : ℝ} (hs : 0 < s) :
+  Filter.Tendsto (fun ε => (Broadcast.Plane.delta s ε).toReal) (nhdsWithin 0 (Set.Ioi 0)) (nhds (1 / (2 * s ^ 2)))
+Broadcast.Plane.counterexample {r : ℝ} (hr : 0 < r) (hr' : r ≤ 1) :
+  (Broadcast.Plane.delta 1 r).toReal < 1 / (2 * (1 - r / 2) ^ 2) ∧
+    Filter.Tendsto (fun ε => (Broadcast.Plane.delta (1 - r / 2) ε).toReal) (nhdsWithin 0 (Set.Ioi 0))
+      (nhds (1 / (2 * (1 - r / 2) ^ 2)))
+@[reducible] def Broadcast.Grid.Minimizer : ℕ → ℕ → Set Broadcast.Grid.Pt → Prop :=
+fun t r T =>
+  Broadcast.Grid.DoublyPeriodic T ∧ Broadcast.Grid.Covers t r T ∧ Broadcast.Grid.density T = Broadcast.Grid.delta t r
+def Broadcast.Grid.Class3 : ℕ → Set Broadcast.Grid.Pt → Prop :=
+fun t T =>
+  if h : 5 ≤ t then ∃ p b, T = (Broadcast.Grid.three t h).model p b
+  else
+    if t = 4 then Broadcast.Grid.CopyOf T Broadcast.Grid.model13
+    else
+      if t = 3 then Broadcast.Grid.CopyOf T Broadcast.Grid.model17
+      else
+        ∃ s,
+          Broadcast.Grid.X T = Broadcast.Grid.Rule.band ↑↑s ∨
+            Broadcast.Grid.X T = Broadcast.Grid.flip (Broadcast.Grid.Rule.band ↑↑s)
+def Broadcast.Grid.Class4 : ℕ → Set Broadcast.Grid.Pt → Prop :=
+fun t T =>
+  if h : 5 ≤ t then ∃ p b, T = (Broadcast.Grid.four t h).model p b
+  else
+    if t = 4 then
+      Broadcast.Grid.CopyOf T Broadcast.Grid.model10 ∨
+        ∃ h, Broadcast.Grid.Recurs h ∧ Broadcast.Grid.CopyOf T (Broadcast.Grid.chain h)
+    else
+      if t = 3 then
+        Broadcast.Grid.CopyOf T Broadcast.Grid.model6 ∨
+          ∃ h a,
+            Broadcast.Grid.Recurs h ∧ Broadcast.Grid.Phases h a ∧ Broadcast.Grid.CopyOf T (Broadcast.Grid.pairs h a)
+      else ∃ s b, Broadcast.Grid.X T = Broadcast.Grid.Rule.diag (↑↑s) b
+def Broadcast.Grid.three : (t : ℕ) → 5 ≤ t → Broadcast.Shell.Spec :=
+fun t h => { k := t - 2, r := 3, range := ⋯ }
+def Broadcast.Grid.four : (t : ℕ) → 5 ≤ t → Broadcast.Shell.Spec :=
+fun t h => { k := t - 3, r := 4, range := ⋯ }
+def Broadcast.Shell.Spec.step : Broadcast.Shell.Spec → Bool → Broadcast.Grid.Pt :=
+fun a b => if b = true then (a.long, ↑a.k) else (↑a.k, a.long)
+def Broadcast.Shell.Spec.model : Broadcast.Shell.Spec → Broadcast.Grid.Pt → Bool → Set Broadcast.Grid.Pt :=
+fun a p b => Broadcast.Grid.coset p (a.step b) (Broadcast.Shell.turn (a.step b))
+def Broadcast.Grid.model17 : Set Broadcast.Grid.Pt :=
+Broadcast.Grid.cyclic 17 4 {0, 3, 10}
+def Broadcast.Grid.model13 : Set Broadcast.Grid.Pt :=
+Broadcast.Grid.coset 0 (3, 2) (-2, 3)
+def Broadcast.Grid.model10 : Set Broadcast.Grid.Pt :=
+Broadcast.Grid.coset 0 (3, 1) (-1, 3)
+def Broadcast.Grid.pattern6 : Finset Broadcast.Grid.Pt :=
+{(0, 0), (0, 3), (1, 4), (2, 1), (3, 2), (3, 5), (4, 4), (5, 1)}
+def Broadcast.Grid.model6 : Set Broadcast.Grid.Pt :=
+{x | Broadcast.Grid.atSix x = true}
+def Broadcast.Grid.CopyOf : Set Broadcast.Grid.Pt → Set Broadcast.Grid.Pt → Prop :=
+fun T U => ∃ a s, T = Broadcast.Grid.move a s U
+def Broadcast.Grid.move : Broadcast.Grid.Pt → Broadcast.Plane.Motion → Set Broadcast.Grid.Pt → Set Broadcast.Grid.Pt :=
+fun a s T => (fun x => a + Broadcast.Grid.motion s x) '' T
+def Broadcast.Grid.motion : Broadcast.Plane.Motion → Broadcast.Grid.Pt → Broadcast.Grid.Pt :=
+fun s x =>
+  if s.swap = true then (Broadcast.Grid.intFlip s.sx x.2, Broadcast.Grid.intFlip s.sy x.1)
+  else (Broadcast.Grid.intFlip s.sx x.1, Broadcast.Grid.intFlip s.sy x.2)
+def Broadcast.Grid.Rule.band : ℤ → Broadcast.Grid.Field :=
+fun s x y => if (x - 2 * y - s) % 4 < 2 then 1 else 0
+def Broadcast.Grid.Rule.diag : ℤ → Bool → Broadcast.Grid.Field :=
+fun s b x y => if ((x - if b = true then y else -y) - s) % 3 = 0 then 0 else 1
+def Broadcast.Grid.X : Set Broadcast.Grid.Pt → Broadcast.Grid.Field :=
+fun T x y => if (x, y) ∈ T then 1 else 0
+def Broadcast.Grid.chain : (ℤ → Bool) → Set Broadcast.Grid.Pt :=
+fun h => {p | ∃ i, p.1 - p.2 = 5 * i ∧ p.1 % 2 = Broadcast.Grid.digit (h i)}
+def Broadcast.Grid.Recurs : (ℤ → Bool) → Prop :=
+fun h => ∃ n, 0 < n ∧ ∀ (j : ℤ), h (j + n) = h j
+def Broadcast.Grid.Phases : (ℤ → Bool) → (ℤ → ℤ) → Prop :=
+fun h a => ∀ (j : ℤ), a (j + 1) % 3 = (a j + Broadcast.Grid.digit (h j) + Broadcast.Grid.digit (h (j + 1)) - 1) % 3
+def Broadcast.Grid.pairs : (ℤ → Bool) → (ℤ → ℤ) → Set Broadcast.Grid.Pt :=
+fun h a =>
+  {p |
+    ∃ i,
+      p.1 + p.2 = 3 * i - 1 ∧ p.1 % 3 = (a i - Broadcast.Grid.digit (h i)) % 3 ∨
+        p.1 + p.2 = 3 * i + 1 ∧ p.1 % 3 = (a i + Broadcast.Grid.digit (h i)) % 3}
+def Broadcast.Grid.exceptions : Set Broadcast.Grid.Pt → Set Broadcast.Grid.Pt → ℕ → Set Broadcast.Grid.Pt :=
+fun T U s => {o | ¬∃ V, Broadcast.Grid.CopyOf V U ∧ Broadcast.Packed.Match T V o s}
+def Broadcast.Packed.Match : Set Broadcast.Grid.Pt → Set Broadcast.Grid.Pt → Broadcast.Grid.Pt → ℕ → Prop :=
+fun T U o s => ∀ (x : Broadcast.Grid.Pt), Broadcast.Grid.dist o x ≤ s → (x ∈ T ↔ x ∈ U)
+Broadcast.Grid.mod17 :
+  Broadcast.Grid.Covers 3 3 (Broadcast.Grid.cyclic 17 4 {0, 3, 10}) ∧
+    Broadcast.Grid.density (Broadcast.Grid.cyclic 17 4 {0, 3, 10}) = 3 / 17
+Broadcast.Grid.exact33 : Broadcast.Grid.delta 3 3 = 3 / 17
+Broadcast.Grid.exact34 : Broadcast.Grid.delta 3 4 = 2 / 9
+Broadcast.Grid.exact43 : Broadcast.Grid.delta 4 3 = 1 / 13
+Broadcast.Grid.exact44 : Broadcast.Grid.delta 4 4 = 1 / 10
+Broadcast.Grid.minimizers_B (t : ℕ) (ht : 2 ≤ t) (T : Set Broadcast.Grid.Pt) :
+  (Broadcast.Grid.Minimizer t 3 T ↔ Broadcast.Grid.Class3 t T) ∧
+    (Broadcast.Grid.Minimizer t 4 T ↔ Broadcast.Grid.Class4 t T)
+Broadcast.Grid.stability33 {T : Set Broadcast.Grid.Pt} (hc : Broadcast.Grid.Covers 3 3 T) (s : ℕ) :
+  Broadcast.Grid.density (Broadcast.Grid.exceptions T Broadcast.Grid.model17 s) ≤
+    ↑(Broadcast.Grid.diamond 0 (s + 28)).card * 29952 * (17 * Broadcast.Grid.density T / 3 - 1)
+Broadcast.Grid.Shapes.the_models :
+  {T | Broadcast.Grid.Minimizer 3 3 T}.ncard = 68 ∧ {T | Broadcast.Grid.Minimizer 3 3 T ∧ 0 ∈ T}.ncard = 12
+Broadcast.Grid.Shapes.star_identifies {T U : Set Broadcast.Grid.Pt} (ht : Broadcast.Grid.Minimizer 3 3 T)
+  (hu : Broadcast.Grid.Minimizer 3 3 U) (hx : 0 ∈ T) (hy : 0 ∈ U) (he : Broadcast.Packed.Match T U 0 4) : T = U
+Broadcast.Grid.chain_periodic (h : ℤ → Bool) :
+  Broadcast.Grid.DoublyPeriodic (Broadcast.Grid.chain h) ↔ Broadcast.Grid.Recurs h
+Broadcast.Grid.pairs_periodic {h : ℤ → Bool} {a : ℤ → ℤ} (ha : Broadcast.Grid.Phases h a) :
+  Broadcast.Grid.DoublyPeriodic (Broadcast.Grid.pairs h a) ↔ Broadcast.Grid.Recurs h
+Broadcast.Grid.all_bits (h : ℤ → Bool) (c : ℤ) : ∃ a, Broadcast.Grid.Phases h a ∧ a 0 = c
+@[reducible] def Broadcast.Board.Site : ℕ → ℕ → Type :=
+fun m n => Fin m × Fin n
+def Broadcast.Board.one : {m n : ℕ} → ℕ → Broadcast.Board.Site m n → Broadcast.Board.Site m n → ℕ :=
+fun {m n} t p q => t - (Broadcast.Board.gap ↑p.1 ↑q.1 + Broadcast.Board.gap ↑p.2 ↑q.2)
+def Broadcast.Board.received : {m n : ℕ} → ℕ → List (Broadcast.Board.Site m n) → Broadcast.Board.Site m n → ℕ :=
+fun {m n} t s p => (List.map (Broadcast.Board.one t p) s).sum
+def Broadcast.Board.Valid : {m n : ℕ} → ℕ → ℕ → List (Broadcast.Board.Site m n) → Prop :=
+fun {m n} t r s => s.Nodup ∧ ∀ (x : Fin m) (y : Fin n), r ≤ Broadcast.Board.received t s (x, y)
+def Broadcast.Board.gamma : ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun t r m n => sInf {k | ∃ s, Broadcast.Board.Valid t r s ∧ s.length = k}
+def Broadcast.Board.old : ℕ → ℕ → ℕ :=
+fun m n => (m + 2) * (n + 2) / 5 - 4
+def Broadcast.Board.ground : ℕ → ℕ → Finset Broadcast.Grid.Pt :=
+fun m n => Finset.Ico 0 ↑m ×ˢ Finset.Ico 0 ↑n
+def Broadcast.Board.Cover : ℕ → ℕ → Finset Broadcast.Grid.Pt → Prop :=
+fun m n S => S ⊆ Broadcast.Board.ground m n ∧ ∀ p ∈ Broadcast.Board.ground m n, 3 ≤ ∑ q ∈ S, Broadcast.Grid.power 3 p q
+def Broadcast.Quarter.trail : ℕ → ℕ → Broadcast.Quarter.Work :=
+fun x x_1 => Nat.brecOn (motive := fun x => ℕ → Broadcast.Quarter.Work) x Broadcast.Quarter.trail._f x_1
+def Broadcast.Quarter.Claim : ℕ → ℕ → Prop :=
+fun d m => (Broadcast.Quarter.trail d m).run = true
+def Broadcast.Quarter.Counted : ℕ → ℕ → Prop :=
+fun d m => (Broadcast.Quarter.trail d m).accepts = true
+def Broadcast.Quarter.byCount : ℕ → ℕ → ℕ → ℕ → Bool :=
+fun m lim j x => Nat.brecOn x (Broadcast.Quarter.byCount._f m lim j)
+Broadcast.Quarter.regression :
+  ¬Broadcast.Quarter.Claim 32 3150380478 ∧
+    ¬Broadcast.Quarter.Claim 32 3150380479 ∧
+      Broadcast.Quarter.Counted 32 3150380478 ∧ Broadcast.Quarter.Counted 32 3150380479
+Broadcast.Quarter.promote {d m : ℕ} (h : Broadcast.Quarter.Claim d m) : Broadcast.Quarter.Counted d m
+Broadcast.Quarter.lift_settlement {a x y j k : ℕ} {avoid : Bool} (h : Broadcast.Quarter.Admissible a x y) (hj : j ≼ₘ x)
+  (hk : k ≼ₘ y) (hav : avoid = true → Broadcast.Quarter.has x Broadcast.Quarter.center = false)
+  (hs : Broadcast.Quarter.settleAt a (Broadcast.Quarter.score a) j k avoid = true) :
+  7905 + Broadcast.Quarter.charged a x ≤
+    32 * (Broadcast.Quarter.score a + Broadcast.Quarter.count x + Broadcast.Quarter.count y) +
+      Broadcast.Quarter.earned a y
+Broadcast.Quarter.dfs_sound {t x y a u h : ℕ} (v : Broadcast.Quarter.Violation t x y) (n : ℕ)
+  (ls : Broadcast.Quarter.Live t a u h) (hc : Broadcast.Quarter.dfsAt n a u h = true) : False
+def Broadcast.Quarter.cost : Finset Broadcast.Grid.Pt → ℕ :=
+fun S =>
+  Broadcast.Quarter.score (Broadcast.Quarter.tile S) + Broadcast.Quarter.count (Broadcast.Quarter.extraX S) +
+    Broadcast.Quarter.count (Broadcast.Quarter.extraY S)
+Broadcast.Board.witness : Broadcast.Board.towers.length = 53 ∧ Broadcast.Board.Valid 3 3 Broadcast.Board.towers
+Broadcast.Board.histogram :
+  List.map (fun i => List.count i Broadcast.Board.readings) [3, 4, 5, 6] = [141, 95, 16, 4] ∧
+    Broadcast.Board.readings.sum = 907
+Broadcast.Board.violates : ∃ s, Broadcast.Board.Valid 3 3 s ∧ s.length < Broadcast.Board.old 16 16
+Broadcast.Board.realized (m n : ℕ) : ∃ S, Broadcast.Board.Cover m n S ∧ S.card = Broadcast.Board.gamma 3 3 m n
+Broadcast.Board.to_board {m n : ℕ} {S : Finset Broadcast.Grid.Pt} (h : Broadcast.Board.Cover m n S) :
+  ∃ s, Broadcast.Board.Valid 3 3 s ∧ s.length = S.card
+Broadcast.Board.of_board {m n : ℕ} {s : List (Broadcast.Board.Site m n)} (h : Broadcast.Board.Valid 3 3 s) :
+  ∃ S, Broadcast.Board.Cover m n S ∧ S.card = s.length
+Broadcast.Board.area_bound (m n : ℕ) : 3 * m * n ≤ 17 * Broadcast.Board.gamma 3 3 m n
+Broadcast.Board.Plain.short_counterexample {n : ℕ} (hn : 137 ≤ n) (hd : 17 ∣ n) :
+  Broadcast.Board.gamma 3 3 n n ≤ (Broadcast.Board.Plain.pattern n).card ∧
+    (Broadcast.Board.Plain.pattern n).card ≤ 3 * n * n / 17 + 4 * n - 4 ∧
+      3 * n * n / 17 + 4 * n - 4 < Broadcast.Board.old n n
+Broadcast.Board.lower_ceil {m n : ℕ} (hm : 8 ≤ m) (hn : 8 ≤ n) :
+  ⌈(30 * ↑m * ↑n + 27 * ↑m + 27 * ↑n + 24) / 170⌉ ≤ ↑(Broadcast.Board.gamma 3 3 m n)
+Broadcast.Board.upper_floor {m n : ℕ} (hm : 16 ≤ m) (hn : 16 ≤ n) :
+  ↑(Broadcast.Board.gamma 3 3 m n) ≤ ⌊(3 * ↑m * ↑n + 6 * ↑m + 6 * ↑n) / 17⌋ - 2
+Broadcast.Board.all_counterexamples {m n : ℕ} (hm : 16 ≤ m) (hn : 16 ≤ n) :
+  Broadcast.Board.gamma 3 3 m n < Broadcast.Board.old m n
+Broadcast.Quarter.checked16 : Broadcast.Quarter.Counted 0 0
+Broadcast.Quarter.bill_sum {S : Finset Broadcast.Grid.Pt} (hv : Broadcast.Board.Cover 16 16 S) :
+  Broadcast.Quarter.cost S + Broadcast.Quarter.cost (Broadcast.Quarter.turn S) +
+        Broadcast.Quarter.cost (Broadcast.Quarter.turn (Broadcast.Quarter.turn S)) +
+      Broadcast.Quarter.cost (Broadcast.Quarter.turn (Broadcast.Quarter.turn (Broadcast.Quarter.turn S))) =
+    19 * S.card
+Broadcast.Quarter.telescope {S : Finset Broadcast.Grid.Pt} (hv : Broadcast.Board.Cover 16 16 S) :
+  Broadcast.Quarter.earned (Broadcast.Quarter.tile S) (Broadcast.Quarter.extraY S) =
+    Broadcast.Quarter.debit (Broadcast.Quarter.turn S)
+Broadcast.Quarter.cycle_bill {S : Finset Broadcast.Grid.Pt} (hv : Broadcast.Board.Cover 16 16 S)
+  (hc : Broadcast.Quarter.dfsAt 82 0 Broadcast.Quarter.board Broadcast.Quarter.allKeys = true) :
+  7905 + Broadcast.Quarter.debit S ≤ 32 * Broadcast.Quarter.cost S + Broadcast.Quarter.debit (Broadcast.Quarter.turn S)
+Broadcast.Quarter.required16 {S : Finset Broadcast.Grid.Pt} (hv : Broadcast.Board.Cover 16 16 S)
+  (hc : Broadcast.Quarter.dfsAt 82 0 Broadcast.Quarter.board Broadcast.Quarter.allKeys = true) : 53 ≤ S.card
+Broadcast.Board.square_minimum : Broadcast.Board.gamma 3 3 16 16 = 53
+def Broadcast.Grid.bit : Set Broadcast.Grid.Pt → Broadcast.Grid.Pt → ℕ :=
+fun T x => if x ∈ T then 1 else 0
+def Broadcast.Grid.rawSignal : ℕ → Set Broadcast.Grid.Pt → Broadcast.Grid.Pt → ℕ :=
+fun t T x => ∑ v ∈ Broadcast.Raw.radius t, Broadcast.Raw.kernel t v * Broadcast.Grid.bit T (x + v)
+def Broadcast.Grid.ConstantRaw : ℕ → Set Broadcast.Grid.Pt → Prop :=
+fun t T => ∃ r, ∀ (x : Broadcast.Grid.Pt), Broadcast.Grid.rawSignal t T x = r
+def Broadcast.Grid.AxisPeriods : ℕ → Set Broadcast.Grid.Pt → Prop :=
+fun n T => Broadcast.Grid.IsPeriod T (↑n, 0) ∧ Broadcast.Grid.IsPeriod T (0, ↑n)
+def Broadcast.Grid.FourLines : ℕ → Set Broadcast.Grid.Pt → Prop :=
+fun n T =>
+  ∃ k,
+    ∀ u ∈ {(1, 0), (0, 1), (1, -1), (1, 1)},
+      ∀ (p : Broadcast.Grid.Pt), ∑ i ∈ Finset.range n, Broadcast.Grid.bit T (p + i • u) = k
+def Broadcast.Grid.Inverse.minimum : ℕ → ℤ → ℕ → ℕ :=
+fun d e r =>
+  have m := Broadcast.Grid.Inverse.blocks d e;
+  Broadcast.Threshold.minimize (Broadcast.Grid.Inverse.query m d r) (r + d)
+def Broadcast.Grid.StandardOpt : ℕ → ℕ → Prop :=
+fun t r =>
+  ∃ T, Broadcast.Grid.Standard T ∧ Broadcast.Grid.Covers t r T ∧ Broadcast.Grid.density T = Broadcast.Grid.delta t r
+Broadcast.Spectrum.zero_set {n t : ℕ} {a b : ℂ} (ht : 3 ≤ t) (hn : 0 < n) (ha : Broadcast.Spectrum.Root n a)
+  (hb : Broadcast.Spectrum.Root n b) (h : Broadcast.Spectrum.Nontriv a b) :
+  Broadcast.Spectrum.transform t a b = 0 ↔
+    ¬Broadcast.Spectrum.Forbidden a b ∧ Broadcast.Spectrum.Root (2 * t) a ∧ Broadcast.Spectrum.Root (2 * t) b
+Broadcast.Grid.exact_D {t : ℕ} (ht : 3 ≤ t) (T : Set Broadcast.Grid.Pt) :
+  Broadcast.Grid.ConstantRaw t T ↔ Broadcast.Grid.AxisPeriods (2 * t) T ∧ Broadcast.Grid.BalancedLines (2 * t) T
+Broadcast.Grid.exact_D_common {t : ℕ} (ht : 3 ≤ t) (T : Set Broadcast.Grid.Pt) :
+  Broadcast.Grid.ConstantRaw t T ↔ Broadcast.Grid.AxisPeriods (2 * t) T ∧ Broadcast.Grid.FourLines (2 * t) T
+Broadcast.Grid.raw_criterion {t r : ℕ} (ht : 3 ≤ t) (hr : r ≤ Broadcast.Grid.mass t t) :
+  Broadcast.Grid.delta t r = ↑r / ↑(Broadcast.Grid.mass t t) ↔ (2 * t ^ 2 + 1) / Nat.gcd 3 (2 * t ^ 2 + 1) ∣ r
+Broadcast.Grid.raw_exact_signal {t r : ℕ} (ht : 3 ≤ t) (hr : r ≤ Broadcast.Grid.mass t t) :
+  Broadcast.Grid.delta t r = ↑r / ↑(Broadcast.Grid.mass t t) ↔
+    ∃ T, ∀ (p : Broadcast.Grid.Pt), Broadcast.Grid.rawSignal t T p = r
+Broadcast.Grid.raw_strict {t r : ℕ} (ht : 3 ≤ t) (hr : 0 < r) (hrt : r ≤ t) :
+  ↑r / ↑(Broadcast.Grid.mass t t) < Broadcast.Grid.delta t r
+Broadcast.Grid.strict_capped {t r : ℕ} (hr : 3 ≤ r) (ht : r ≤ t) :
+  2 / ((2 * ↑t - ↑r) ^ 2 + (↑r ^ 2 + 2) / 3) < Broadcast.Grid.delta t r
+Broadcast.Grid.fixed_pattern {n : ℕ} {T : Set Broadcast.Grid.Pt} (hn : 0 < n) (hp : Broadcast.Grid.AxisPeriods n T) :
+  ((∃ t, 3 ≤ t ∧ Broadcast.Grid.ConstantRaw t T) ↔ Broadcast.Grid.BalancedLines n T) ∧
+    (Broadcast.Grid.BalancedLines n T ↔ ∀ (t : ℕ), 0 < t → n ∣ t → Broadcast.Grid.ConstantRaw t T)
+Broadcast.Grid.standard_constant {n : ℕ} (hn : 0 < n) (a : ℤ) :
+  (∃ t, 3 ≤ t ∧ Broadcast.Grid.ConstantRaw t (Broadcast.Grid.cyclic n a {0})) ↔ (↑n).gcd (a * (a - 1) * (a + 1)) = 1
+Broadcast.Grid.strength_two_exception :
+  (∀ (p : Broadcast.Grid.Pt), Broadcast.Grid.rawSignal 2 (Broadcast.Grid.cyclic 3 1 {0}) p = 2) ∧
+    ¬Broadcast.Grid.BalancedLines 3 (Broadcast.Grid.cyclic 3 1 {0})
+Broadcast.Grid.two_blocks {T : Set Broadcast.Grid.Pt} {n : ℕ} (h : Broadcast.Grid.AxisPeriods n T) (hn : 0 < n)
+  (p : Broadcast.Grid.Pt) (u j : ℕ) :
+  Broadcast.Grid.signalError T p (u + j * n) =
+    Broadcast.Grid.signalError T p u + ↑j * (Broadcast.Grid.signalError T p (u + n) - Broadcast.Grid.signalError T p u)
+Broadcast.Grid.Inverse.Blocks.minimal {T : Set Broadcast.Grid.Pt} {n a : ℕ} {data : Broadcast.Grid.Pt → ℕ → ℕ}
+  (h : Broadcast.Grid.Inverse.Blocks T n a data) (he : T.Nonempty) (r : ℕ) :
+  IsLeast {t | Broadcast.Grid.Covers t r T} (Broadcast.Grid.Inverse.strength n a r data)
+Broadcast.Grid.Inverse.inverse_strength {d : ℕ} (hd : 0 < d) (e : ℤ) (r : ℕ) :
+  IsLeast {t | Broadcast.Grid.Covers t r (Broadcast.Grid.cyclic d e {0})} (Broadcast.Grid.Inverse.minimum d e r) ∧
+    Broadcast.Grid.Inverse.minimum d e r ≤ r + d
+Broadcast.Grid.standard_three {t : ℕ} (ht : 2 ≤ t) : Broadcast.Grid.StandardOpt t 3 ↔ 4 ≤ t
+Broadcast.Grid.standard_four {t : ℕ} (ht : 2 ≤ t) : Broadcast.Grid.StandardOpt t 4 ↔ 4 ≤ t ∧ t % 2 = 0
+Broadcast.Grid.long_standard {t r : ℕ} {a b : ℤ} (hr : 4 ≤ r) (hd : 80 * r ≤ 2 * t - r)
+  (h : Broadcast.Grid.AChoice r (Broadcast.Grid.Index.D t r) a b) :
+  Broadcast.Grid.StandardOpt t r ↔
+    ((Broadcast.Grid.Index.D t r - b) / 2).gcd ((a + b) / 2) = 1 ∨
+      ((Broadcast.Grid.Index.D t r + b) / 2).gcd ((a + b) / 2) = 1
+def Broadcast.Plane.Test.shape₂ : ℝ → ℝ → Set Broadcast.Plane.Pt :=
+fun t r =>
+  Broadcast.Plane.basis (5 * (4 * t - r) / 16) (2 * (4 * t - r) / 16) (3 * (4 * t - r) / 16) (6 * (4 * t - r) / 16)
+def Broadcast.Grid.Diagonal.P : ℕ → Broadcast.Grid.Pt :=
+fun t => (5 * ↑(Broadcast.Grid.Diagonal.k t) - 4 * ↑(Broadcast.Grid.Diagonal.d t), 0)
+def Broadcast.Grid.Diagonal.Q : ℕ → Broadcast.Grid.Pt :=
+fun t =>
+  (2 * ↑(Broadcast.Grid.Diagonal.k t) - ↑(Broadcast.Grid.Diagonal.d t),
+    ↑(Broadcast.Grid.Diagonal.k t) + ↑(Broadcast.Grid.Diagonal.d t) + ↑(Broadcast.Grid.Diagonal.e t))
+def Broadcast.Grid.Diagonal.W : ℕ → Broadcast.Grid.Pt :=
+fun t =>
+  (3 * ↑(Broadcast.Grid.Diagonal.k t) + ↑(Broadcast.Grid.Diagonal.k t / 2) - 2 * ↑(Broadcast.Grid.Diagonal.d t),
+    ↑((Broadcast.Grid.Diagonal.k t + 1) / 2))
+def Broadcast.Grid.pair : Broadcast.Grid.Pt → Broadcast.Grid.Pt → Broadcast.Grid.Pt → Set Broadcast.Grid.Pt :=
+fun p q v => Broadcast.Grid.coset 0 p q ∪ Broadcast.Grid.coset v p q
+def Broadcast.Grid.lifted : Broadcast.Grid.Pt → Broadcast.Grid.Pt → Broadcast.Grid.Pt → Set Broadcast.Plane.Pt :=
+fun p q v => Broadcast.Plane.pair (Broadcast.Plane.embed p) (Broadcast.Plane.embed q) (Broadcast.Plane.embed v)
+Broadcast.Plane.exact_E {t r : ℝ} (hr : 0 < r) (ht : r ≤ t) :
+  Broadcast.Plane.deltaLat t r = ENNReal.ofReal (2 / max ((2 * t - r) ^ 2 + r ^ 2 / 4) (9 * (4 * t - r) ^ 2 / 64))
+Broadcast.Plane.classify_E {t r : ℝ} (hr : 0 < r) (ht : r ≤ t) (T : Set Broadcast.Plane.Pt) :
+  Broadcast.Plane.Single T ∧ Broadcast.Plane.Covers t r T ∧ Broadcast.Plane.density T = Broadcast.Plane.deltaLat t r ↔
+    r / t ≤ (92 - 16 * √2) / 71 ∧ Broadcast.Plane.Orbit T (Broadcast.Plane.Test.shape₁ t r) ∨
+      (92 - 16 * √2) / 71 ≤ r / t ∧ Broadcast.Plane.Orbit T (Broadcast.Plane.Test.shape₂ t r)
+Broadcast.Plane.distinct_E {t r : ℝ} (hr : 0 < r) (ht : r ≤ t) (T : Set Broadcast.Plane.Pt) :
+  ¬(Broadcast.Plane.Orbit T (Broadcast.Plane.Test.shape₁ t r) ∧
+      Broadcast.Plane.Orbit T (Broadcast.Plane.Test.shape₂ t r))
+Broadcast.Grid.Diagonal.split_pair {t : ℕ} (ht : 4 ≤ t) :
+  Broadcast.Grid.Split (Broadcast.Grid.Diagonal.P t) (Broadcast.Grid.Diagonal.Q t) (Broadcast.Grid.Diagonal.W t)
+Broadcast.Grid.exact_F {t : ℕ} (ht : 4 ≤ t) :
+  Broadcast.Grid.Covers t t (Broadcast.Grid.Diagonal.towers t) ∧
+    Broadcast.Plane.Covers (↑t) (↑t) (Broadcast.Grid.Diagonal.plane t) ∧
+      Broadcast.Grid.density (Broadcast.Grid.Diagonal.towers t) = 2 / Broadcast.Grid.Diagonal.D t ∧
+        Broadcast.Grid.delta t t ≤ 2 / Broadcast.Grid.Diagonal.D t ∧
+          (5 ≤ t ∧ t % 2 = 1 ∨ 10 ≤ t ∧ t % 2 = 0 →
+              Broadcast.Grid.density (Broadcast.Grid.Diagonal.towers t) < 2 / (↑t ^ 2 + ↑(Broadcast.Grid.F t))) ∧
+            (16 ∣ t →
+              ¬Broadcast.Grid.Single (Broadcast.Grid.Diagonal.towers t) ∧
+                ¬Broadcast.Plane.Single (Broadcast.Grid.Diagonal.plane t) ∧
+                  Broadcast.Plane.density (Broadcast.Grid.Diagonal.plane t) = Broadcast.Plane.deltaLat ↑t ↑t ∧
+                    Broadcast.Grid.density (Broadcast.Grid.Diagonal.towers t) = 128 / (81 * ↑t ^ 2))
+def Broadcast.Grid.Index.C : ℕ → ℕ → ℤ :=
+fun t r => 4 * ↑t - ↑r
+def Broadcast.Grid.Index.D : ℕ → ℕ → ℤ :=
+fun t r => 2 * ↑t - ↑r
+def Broadcast.Grid.Index.M : ℕ → ℕ → ℤ :=
+fun t r => Broadcast.Grid.Index.C t r / 2
+def Broadcast.Grid.Index.e : ℕ → ℕ → ℤ :=
+fun t r => Broadcast.Grid.Index.C t r % 2
+def Broadcast.Grid.Index.N : ℕ → ℕ → ℤ :=
+fun t r => Broadcast.Grid.Index.M t r + 2 * Broadcast.Grid.Index.e t r
+def Broadcast.Grid.Index.d : ℕ → ℕ → ℤ :=
+fun t r => (3 * Broadcast.Grid.Index.N t r + 8) / 16
+def Broadcast.Grid.Index.J : ℕ → ℕ → ℤ :=
+fun t r => (3 * Broadcast.Grid.Index.M t r + Broadcast.Grid.Index.e t r + 4) / 8
+def Broadcast.Grid.Index.L : ℕ → ℕ → ℤ :=
+fun t r => 3 * Broadcast.Grid.Index.M t r + Broadcast.Grid.Index.e t r - 4 * Broadcast.Grid.Index.J t r
+def Broadcast.Grid.Index.H₁ : ℕ → ℕ → ℤ :=
+fun t r => Broadcast.Grid.Index.D t r ^ 2 + ↑(Broadcast.Grid.F r)
+def Broadcast.Grid.Index.H₂ : ℕ → ℕ → ℤ :=
+fun t r =>
+  6 * Broadcast.Grid.Index.N t r * Broadcast.Grid.Index.d t r - 16 * Broadcast.Grid.Index.d t r ^ 2 -
+    2 * Broadcast.Grid.Index.e t r * (Broadcast.Grid.Index.M t r + 1)
+def Broadcast.Grid.Index.H₃ : ℕ → ℕ → ℤ :=
+fun t r => Broadcast.Grid.Index.J t r * Broadcast.Grid.Index.L t r
+def Broadcast.Grid.Index.First : ℕ → ℕ → ℤ → ℤ → ℤ → ℤ → Prop :=
+fun t r p q z w =>
+  p = Broadcast.Grid.Index.D t r ∧
+    w = Broadcast.Grid.Index.D t r ∧ 0 ≤ q ∧ 0 ≤ z ∧ q + z ≤ ↑r ∧ q % 2 = ↑r % 2 ∧ z % 2 = ↑r % 2
+def Broadcast.Grid.Index.Second : ℕ → ℕ → ℤ → ℤ → ℤ → ℤ → ℤ → Prop :=
+fun t r p q z w j =>
+  p = Broadcast.Grid.Index.P₂ t r j ∧
+    q = Broadcast.Grid.Index.Q₂ t r j ∧ z = Broadcast.Grid.Index.Z₂ t r j ∧ w = Broadcast.Grid.Index.W₂ t r j
+def Broadcast.Grid.Index.Extra : ℕ → ℕ → ℤ → ℤ → ℤ → ℤ → Prop :=
+fun t r p q z w =>
+  t = r ∧
+    (t = 3 ∧ p = 2 ∧ q = 0 ∧ z = 1 ∧ w = 5 ∨
+      t = 4 ∧ p = 4 ∧ q = 0 ∧ (z = 1 ∨ z = 3) ∧ w = 5 ∨
+        t = 5 ∧ p = 4 ∧ q = 0 ∧ z = 1 ∧ w = 7 ∨
+          t = 15 ∧ p = 14 ∧ q = 4 ∧ z = 9 ∧ w = 17 ∨ t = 16 ∧ p = 15 ∧ q = 5 ∧ z = 10 ∧ w = 18)
+def Broadcast.Grid.Index.Listed : ℕ → ℕ → ℤ → ℤ → ℤ → ℤ → Prop :=
+fun t r p q z w =>
+  Broadcast.Grid.Index.H₂ t r ≤ Broadcast.Grid.Index.H₁ t r ∧
+      Broadcast.Grid.Index.First t r p q z w ∧ q * z = ↑(Broadcast.Grid.F r) ∨
+    (Broadcast.Grid.Index.H₁ t r ≤ Broadcast.Grid.Index.H₂ t r ∧
+        ∃ j, Broadcast.Grid.Index.Second t r p q z w j ∧ Broadcast.Grid.Index.Near t r j) ∨
+      Broadcast.Grid.Index.Extra t r p q z w
+def Broadcast.Grid.Index.Maximal : ℕ → ℕ → ℤ → ℤ → ℤ → ℤ → Prop :=
+fun t r p q z w =>
+  r = 2 ∧ p = Broadcast.Grid.Index.D t r ∧ w = Broadcast.Grid.Index.D t r ∧ q * z = 0 ∨
+    3 ≤ r ∧ Broadcast.Grid.Index.Listed t r p q z w
+def Broadcast.Grid.Index.Orbit : ℕ → ℕ → Set Broadcast.Grid.Pt → Prop :=
+fun t r T =>
+  ∃ a s p q z w,
+    Broadcast.Grid.Index.Normal p q z w ∧
+      Broadcast.Grid.Index.Maximal t r p q z w ∧ T = Broadcast.Grid.move a s (Broadcast.Grid.Index.form p q z w)
+def Broadcast.Grid.Index.Families : ℕ → ℕ → ℤ → ℤ → ℤ → ℤ → Prop :=
+fun t r p q z w => Broadcast.Grid.Index.First t r p q z w ∨ ∃ j, Broadcast.Grid.Index.Second t r p q z w j
+def Broadcast.Grid.Index.Class : ℤ → Prop :=
+fun c => c % 2 = 1 ∨ 10 ≤ 3 * c % 32 ∧ 3 * c % 32 ≤ 22
+def Broadcast.Grid.Beats : ℕ → ℕ → Prop :=
+fun t r =>
+  ∃ p q v,
+    Broadcast.Grid.det p q ≠ 0 ∧
+      Disjoint (Broadcast.Grid.coset 0 p q) (Broadcast.Grid.coset v p q) ∧
+        Broadcast.Grid.Covers t r (Broadcast.Grid.pair p q v) ∧
+          Broadcast.Grid.density (Broadcast.Grid.pair p q v) = 2 / ↑(Broadcast.Grid.Index.H₃ t r) ∧
+            Broadcast.Grid.density (Broadcast.Grid.pair p q v) < Broadcast.Grid.deltaLat t r ∧
+              Broadcast.Grid.delta t r < Broadcast.Grid.deltaLat t r ∧
+                ∀ (T : Set Broadcast.Grid.Pt),
+                  Broadcast.Grid.Single T →
+                    Broadcast.Grid.Covers t r T →
+                      Broadcast.Grid.density (Broadcast.Grid.pair p q v) < Broadcast.Grid.density T
+Broadcast.Grid.exact_G {t r : ℕ} (ht : 3 ≤ t) (hr : 2 ≤ r) (hrt : r ≤ t) :
+  Broadcast.Grid.deltaLat t r = 2 / ↑(max (Broadcast.Grid.Index.H₁ t r) (Broadcast.Grid.Index.H₂ t r))
+Broadcast.Grid.classify_G {t r : ℕ} (ht : 3 ≤ t) (hr : 2 ≤ r) (hrt : r ≤ t) (T : Set Broadcast.Grid.Pt) :
+  Broadcast.Grid.Single T ∧ Broadcast.Grid.Covers t r T ∧ Broadcast.Grid.density T = Broadcast.Grid.deltaLat t r ↔
+    Broadcast.Grid.Index.Orbit t r T
+Broadcast.Grid.separation_G {t r : ℕ} (ht : 64 ≤ t) (hr : 2 ≤ r) (hrt : r ≤ t) {a u v : Broadcast.Grid.Pt}
+  (hd : Broadcast.Grid.det u v ≠ 0) (hc : Broadcast.Grid.Covers t r (Broadcast.Grid.coset a u v))
+  (hu : Broadcast.Grid.Index.D t r ^ 2 < 2 * |Broadcast.Grid.det u v|)
+  (hl : 16 * Broadcast.Grid.Index.best t r ≤ 16 * (2 * |Broadcast.Grid.det u v|) + ↑t) :
+  ∃ s p q z w,
+    Broadcast.Grid.Index.Normal p q z w ∧
+      Broadcast.Grid.Index.H p q z w = 2 * |Broadcast.Grid.det u v| ∧
+        Broadcast.Grid.Index.Families t r p q z w ∧
+          Broadcast.Grid.coset a u v = Broadcast.Grid.move a s (Broadcast.Grid.Index.form p q z w)
+Broadcast.Grid.exact_H {t r : ℕ} (ht : 3 ≤ t) (hr : 2 ≤ r) (hrt : r ≤ t)
+  (hh : max (Broadcast.Grid.Index.H₁ t r) (Broadcast.Grid.Index.H₂ t r) < Broadcast.Grid.Index.H₃ t r)
+  (hn : (t, r) ≠ (6, 6)) : Broadcast.Grid.Beats t r
+Broadcast.Grid.diagonal_H {t : ℕ} (ht : 7 ≤ t) (hh : Broadcast.Grid.Index.Class (Broadcast.Grid.Index.C t t)) :
+  Broadcast.Grid.Beats t t
+Broadcast.Grid.classes_H (f : ℕ) :
+  {a ∈ Finset.range 32 | Broadcast.Grid.Index.Class (3 * ↑a + ↑f)}.card = 23 ∧
+    ∀ (t : ℕ), 100 * (f + 1) ≤ t → Broadcast.Grid.Index.Class (3 * ↑(t % 32) + ↑f) → Broadcast.Grid.Beats t (t - f)
+Broadcast.Grid.Index.score_win {t r : ℕ} (hc : 20 < Broadcast.Grid.Index.C t r) :
+  Broadcast.Grid.Index.H₂ t r < Broadcast.Grid.Index.H₃ t r ↔ Broadcast.Grid.Index.Class (Broadcast.Grid.Index.C t r)
+Broadcast.Grid.Index.score_tie {t r : ℕ} (hc : ¬Broadcast.Grid.Index.Class (Broadcast.Grid.Index.C t r)) :
+  Broadcast.Grid.Index.H₃ t r = Broadcast.Grid.Index.H₂ t r
+Broadcast.Grid.Index.comparison_range {ι : Type} {l : Filter ι} {T R : ι → ℕ} {u : ℝ}
+  (ht : Filter.Tendsto T l Filter.atTop) (hr : ∀ᶠ (i : ι) in l, Broadcast.Grid.Index.Range (T i) (R i))
+  (hu : Filter.Tendsto (fun i => ↑(R i) / ↑(T i)) l (nhds u)) (hs : Broadcast.Plane.Test.switch < u) (hh : u ≤ 1) :
+  ∀ᶠ (i : ι) in l,
+    Broadcast.Grid.Index.H₁ (T i) (R i) < Broadcast.Grid.Index.H₂ (T i) (R i) ∧
+      Broadcast.Grid.Index.H₁ (T i) (R i) < Broadcast.Grid.Index.H₃ (T i) (R i) ∧
+        (Broadcast.Grid.Index.Class (Broadcast.Grid.Index.C (T i) (R i)) → Broadcast.Grid.Beats (T i) (R i))
+Broadcast.Grid.Index.fixed_difference_limits (f : ℕ) :
+  Filter.Tendsto (fun t => ↑t / ↑(Broadcast.Grid.Index.C t (t - f))) Filter.atTop (nhds (1 / 3)) ∧
+    Filter.Tendsto (fun t => ↑(Broadcast.Grid.Index.H₁ t (t - f)) / ↑(Broadcast.Grid.Index.C t (t - f)) ^ 2)
+        Filter.atTop (nhds (5 / 36)) ∧
+      Filter.Tendsto (fun t => ↑(Broadcast.Grid.Index.H₃ t (t - f)) / ↑(Broadcast.Grid.Index.C t (t - f)) ^ 2)
+        Filter.atTop (nhds (9 / 64))
+Broadcast.Grid.Index.ratio_threshold {u : ℝ} (hh : u ≤ 1) :
+  112 - 184 * u + 71 * u ^ 2 < 0 ↔ Broadcast.Plane.Test.switch < u
+def Broadcast.Grid.Index.Nearest : ℤ → ℤ → ℤ → ℤ → Prop :=
+fun a d m x => x.gcd m = 1 ∧ ∀ (y : ℤ), y.gcd m = 1 → |a - d * x| ≤ |a - d * y|
+def Broadcast.Grid.Index.half : ℕ → ℤ :=
+fun r => ↑r / 2
+def Broadcast.Grid.Index.six : ℕ → ℕ → Prop :=
+fun t r => r = 12 ∧ t % 6 = 0
+def Broadcast.Grid.Index.firstScore : ℕ → ℕ → ℤ → ℤ :=
+fun t r x =>
+  if Broadcast.Grid.Index.six t r then Broadcast.Grid.Index.D t r ^ 2 + 24
+  else Broadcast.Grid.Index.ideal t r - (Broadcast.Grid.Index.D t r - Broadcast.Grid.Index.half r - 2 * x) ^ 2
+def Broadcast.Grid.Index.secondScore : ℕ → ℕ → ℤ → ℤ :=
+fun t r j =>
+  if Broadcast.Grid.Index.e t r = 1 then Broadcast.Grid.Index.H₂ t r
+  else 6 * Broadcast.Grid.Index.M t r * j - 16 * j ^ 2
+def Broadcast.Grid.Index.thirdScore : ℕ → ℕ → ℤ → ℤ :=
+fun t r i =>
+  if Broadcast.Grid.Index.e t r = 1 then 0
+  else (Broadcast.Grid.Index.M t r + 1 - 2 * i) * (4 * i - 2) + (Broadcast.Grid.Index.M t r + 1 - 4 * i) * (2 * i)
+def Broadcast.Grid.Index.target : ℕ → ℕ → ℤ :=
+fun t r =>
+  if t = 8 ∧ r = 8 then 78
+  else max (Broadcast.Grid.Index.S₁ t r) (max (Broadcast.Grid.Index.S₂ t r) (Broadcast.Grid.Index.S₃ t r))
+def Broadcast.Grid.Index.Survives : ℤ → Prop :=
+fun c =>
+  have m := c / 2;
+  have j := (3 * m + 8) / 16;
+  have s := 3 * m - 16 * j;
+  c % 2 = 0 ∧ -4 ≤ s ∧ s ≤ 4 ∧ s ≠ 0 ∧ (m % 2 ≠ 0 ∨ j % 2 ≠ 0) ∧ (m % 3 ≠ 0 ∨ j % 3 ≠ 0)
+def Broadcast.Grid.ClassResult : ℕ → ℕ → Prop → Prop :=
+fun t r ok =>
+  (ok →
+      ∃ T,
+        Broadcast.Grid.Standard T ∧
+          Broadcast.Grid.Covers t r T ∧ Broadcast.Grid.density T = Broadcast.Grid.deltaLat t r) ∧
+    (¬ok →
+      ∀ (T : Set Broadcast.Grid.Pt),
+        Broadcast.Grid.Standard T → Broadcast.Grid.Covers t r T → Broadcast.Grid.delta t r < Broadcast.Grid.density T)
+def Broadcast.Grid.Index.excluded : ℕ → Finset ℕ :=
+fun f => {a ∈ Finset.range 64 | ¬Broadcast.Grid.Index.Survives (3 * ↑a + ↑f)}
+def Broadcast.Grid.Index.winners : ℕ → Finset ℕ :=
+fun f => {a ∈ Finset.range 64 | Broadcast.Grid.Index.Class (3 * ↑a + ↑f)}
+def Broadcast.Grid.Index.optimalPattern : ℕ → ℕ → ℕ × ℕ :=
+fun t r => (Broadcast.Grid.Index.modulus t r, Broadcast.Grid.Index.slope t r)
+Broadcast.Grid.exact_I {t r : ℕ} (ht : 3 ≤ t) (hr : 2 ≤ r) (hrt : r ≤ t) :
+  Broadcast.Grid.deltaStandard t r = 2 / ↑(Broadcast.Grid.Index.target t r)
+Broadcast.Grid.ties_I {t r : ℕ} (ht : 3 ≤ t) (hr : 2 ≤ r) (hrt : r ≤ t) (x j i : ℤ)
+  (hx :
+    Broadcast.Grid.Index.Nearest (Broadcast.Grid.Index.D t r - Broadcast.Grid.Index.half r) 2
+      (Broadcast.Grid.Index.half r) x)
+  (hj : Broadcast.Grid.Index.Nearest (3 * Broadcast.Grid.Index.M t r) 16 (Broadcast.Grid.Index.M t r) j)
+  (hi : Broadcast.Grid.Index.Nearest (3 * Broadcast.Grid.Index.M t r + 5) 16 1 i) :
+  Broadcast.Grid.deltaStandard t r =
+    if t = 8 ∧ r = 8 then 1 / 39
+    else
+      2 /
+        ↑(max (Broadcast.Grid.Index.firstScore t r x)
+            (max (Broadcast.Grid.Index.secondScore t r j) (Broadcast.Grid.Index.thirdScore t r i)))
+Broadcast.Grid.classes_I (f : ℕ) :
+  ((Broadcast.Grid.Index.excluded f).card = if f % 3 = 0 then 56 else 52) ∧
+    ∀ (t : ℕ), 100 * (f + 1) ≤ t → Broadcast.Grid.ClassResult t (t - f) (t % 64 ∉ Broadcast.Grid.Index.excluded f)
+Broadcast.Grid.diagonal_I {t : ℕ} (ht : 17 ≤ t) :
+  Broadcast.Grid.ClassResult t t (t % 64 ∈ {4, 14, 18, 24, 40, 46, 50, 60})
+Broadcast.Grid.examples_I :
+  (Broadcast.Grid.deltaStandard 8 8 = 1 / 39 ∧
+      Broadcast.Grid.deltaLat 8 8 = 1 / 40 ∧ Broadcast.Grid.delta 8 8 < Broadcast.Grid.deltaStandard 8 8) ∧
+    Broadcast.Grid.deltaStandard 9 9 = 1 / 49 ∧
+      Broadcast.Grid.deltaLat 9 9 = 1 / 49 ∧
+        ∃ p q v,
+          Broadcast.Grid.Split p q v ∧
+            Broadcast.Grid.Covers 9 9 (Broadcast.Grid.pair p q v) ∧
+              Broadcast.Grid.density (Broadcast.Grid.pair p q v) = 1 / 50
+Broadcast.Grid.Index.split_counts (f : ℕ) :
+  (Broadcast.Grid.Index.winners f).card = 46 ∧
+    ((Broadcast.Grid.Index.excluded f \ Broadcast.Grid.Index.winners f).card = if f % 3 = 0 then 10 else 6) ∧
+      (Finset.range 64 \ Broadcast.Grid.Index.excluded f).card = if f % 3 = 0 then 8 else 12
+Broadcast.Grid.Index.split_classes {t r : ℕ} (h : Broadcast.Grid.Index.Range t r)
+  (hl : Broadcast.Grid.Index.H₁ t r < Broadcast.Grid.Index.H₂ t r) (ht : 17 ≤ t) (f : ℕ) (hf : f = t - r) :
+  (t % 64 ∈ Broadcast.Grid.Index.winners f → Broadcast.Grid.Beats t r) ∧
+    (t % 64 ∈ Broadcast.Grid.Index.excluded f \ Broadcast.Grid.Index.winners f →
+        Broadcast.Grid.deltaLat t r < Broadcast.Grid.deltaStandard t r) ∧
+      (t % 64 ∉ Broadcast.Grid.Index.excluded f →
+        Broadcast.Grid.deltaStandard t r = Broadcast.Grid.deltaLat t r ∧
+          ∃ T,
+            Broadcast.Grid.Standard T ∧
+              Broadcast.Grid.Covers t r T ∧ Broadcast.Grid.density T = Broadcast.Grid.deltaLat t r)
+Broadcast.Grid.Index.optimalPattern_correct {t r : ℕ} (h : Broadcast.Grid.Index.Range t r) :
+  match Broadcast.Grid.Index.optimalPattern t r with
+  | (l, a) =>
+    0 < l ∧
+      a < l ∧
+        Broadcast.Grid.Covers t r (Broadcast.Grid.cyclic l ↑a {0}) ∧
+          Broadcast.Grid.density (Broadcast.Grid.cyclic l ↑a {0}) = Broadcast.Grid.deltaStandard t r ∧
+            ∀ (d : ℕ) (b : ℤ), 0 < d → Broadcast.Grid.Covers t r (Broadcast.Grid.cyclic d b {0}) → d ≤ l
+Broadcast.Grid.Index.slope_eight : Broadcast.Grid.Index.optimalPattern 8 8 = (39, 16)
+Broadcast.Grid.Index.slope_nine : Broadcast.Grid.Index.optimalPattern 9 9 = (49, 18)
+def Broadcast.Text.place : Broadcast.Text.Z → Broadcast.Text.R :=
+fun p => (↑p.1, ↑p.2)
+def Broadcast.Text.signal : ℝ → Broadcast.Text.R → Broadcast.Text.R → ℝ :=
+fun t p q => max (t - (|p.1 - q.1| + |p.2 - q.2|)) 0
+def Broadcast.Text.total : ℕ → Set Broadcast.Text.Z → Broadcast.Text.Z → ℝ :=
+fun t T p => ∑' (q : ↑T), Broadcast.Text.signal (↑t) (Broadcast.Text.place p) (Broadcast.Text.place ↑q)
+def Broadcast.Text.onGrid : ℕ → ℕ → Set Broadcast.Text.Z → Prop :=
+fun t r T => ∀ (p : Broadcast.Text.Z), ↑r ≤ Broadcast.Text.total t T p
+def Broadcast.Text.upper : Set Broadcast.Text.Z → ℝ :=
+fun T =>
+  Filter.limsup (fun n => ↑{p | p ∈ T ∧ -↑n ≤ p.1 ∧ p.1 < ↑n ∧ -↑n ≤ p.2 ∧ p.2 < ↑n}.ncard / (4 * ↑n ^ 2)) Filter.atTop
+def Broadcast.Text.gridValues : ℕ → ℕ → Set ℝ :=
+fun t r => {d | ∃ T, Broadcast.Text.onGrid t r T ∧ Broadcast.Text.upper T = d}
+def Broadcast.Text.inPlane : ℝ → ℝ → Set Broadcast.Text.R → Prop :=
+fun t r T =>
+  (∀ (b : ℝ), {p | p ∈ T ∧ |p.1| ≤ b ∧ |p.2| ≤ b}.Finite) ∧
+    ∀ (p : Broadcast.Text.R), r ≤ ∑' (q : ↑T), Broadcast.Text.signal t p ↑q
+def Broadcast.Text.upperPlane : Set Broadcast.Text.R → ENNReal :=
+fun T =>
+  Filter.limsup (fun n => ENNReal.ofReal (↑{p | p ∈ T ∧ -n ≤ p.1 ∧ p.1 < n ∧ -n ≤ p.2 ∧ p.2 < n}.ncard / (4 * n ^ 2)))
+    Filter.atTop
+def Broadcast.Text.planeValues : ℝ → ℝ → Set ENNReal :=
+fun t r => {d | ∃ T, Broadcast.Text.inPlane t r T ∧ Broadcast.Text.upperPlane T = d}
+def Broadcast.Text.board : ℕ → ℕ → Set Broadcast.Text.Z :=
+fun m n => {p | 0 ≤ p.1 ∧ p.1 < ↑m ∧ 0 ≤ p.2 ∧ p.2 < ↑n}
+def Broadcast.Text.boardCosts : ℕ → ℕ → Set ℕ :=
+fun m n =>
+  {k | ∃ T ⊆ Broadcast.Text.board m n, T.ncard = k ∧ ∀ p ∈ Broadcast.Text.board m n, 3 ≤ Broadcast.Text.total 3 T p}
+def Broadcast.Text.lines : ℕ → Set Broadcast.Text.Z → (Broadcast.Text.Z → ℤ) → ℤ → ℕ :=
+fun n T f c => {p | p ∈ Broadcast.Text.board n n ∧ p ∈ T ∧ ↑n ∣ f p - c}.ncard
+def Broadcast.Text.torus : ℕ → Set Broadcast.Text.Z → Prop :=
+fun n T =>
+  (∀ (p : Broadcast.Text.Z), (p.1 + ↑n, p.2) ∈ T ↔ p ∈ T) ∧
+    (∀ (p : Broadcast.Text.Z), (p.1, p.2 + ↑n) ∈ T ↔ p ∈ T) ∧
+      ∃ k,
+        ∀ (c : ℤ),
+          Broadcast.Text.lines n T (fun p => p.1) c = k ∧
+            Broadcast.Text.lines n T (fun p => p.2) c = k ∧
+              Broadcast.Text.lines n T (fun p => p.1 + p.2) c = k ∧ Broadcast.Text.lines n T (fun p => p.1 - p.2) c = k
+def Broadcast.Text.rankTwo : Broadcast.Text.Z → Broadcast.Text.Z → Prop :=
+fun u v => u.1 * v.2 ≠ u.2 * v.1
+def Broadcast.Text.translate : Broadcast.Text.Z → Broadcast.Text.Z → Broadcast.Text.Z → Set Broadcast.Text.Z :=
+fun p u v => {q | ∃ i j, p + i • u + j • v = q}
+def Broadcast.Text.pair : Broadcast.Text.Z → Broadcast.Text.Z → Broadcast.Text.Z → Set Broadcast.Text.Z :=
+fun p q v => Broadcast.Text.translate 0 p q ∪ Broadcast.Text.translate v p q
+def Broadcast.Text.gridLattice : Set Broadcast.Text.Z → Prop :=
+fun T => ∃ p u v, Broadcast.Text.rankTwo u v ∧ T = Broadcast.Text.translate p u v
+def Broadcast.Text.latticeValues : ℕ → ℕ → Set ℝ :=
+fun t r => {d | ∃ T, Broadcast.Text.gridLattice T ∧ Broadcast.Text.onGrid t r T ∧ Broadcast.Text.upper T = d}
+def Broadcast.Text.realLattice : Set Broadcast.Text.R → Prop :=
+fun T => ∃ p u v, u.1 * v.2 ≠ u.2 * v.1 ∧ T = {q | ∃ i j, p + i • u + j • v = q}
+def Broadcast.Text.realLatticeValues : ℝ → ℝ → Set ENNReal :=
+fun t r => {d | ∃ T, Broadcast.Text.realLattice T ∧ Broadcast.Text.inPlane t r T ∧ Broadcast.Text.upperPlane T = d}
+def Broadcast.Text.standard : ℤ → ℤ → Set Broadcast.Text.Z :=
+fun l h => {p | l ∣ p.1 - h * p.2}
+def Broadcast.Text.standardValues : ℕ → ℕ → Set ℝ :=
+fun t r =>
+  {d |
+    ∃ l h,
+      0 < l ∧
+        Broadcast.Text.onGrid t r (Broadcast.Text.standard l h) ∧
+          Broadcast.Text.upper (Broadcast.Text.standard l h) = d}
+def Broadcast.Text.bonus : ℕ → ℤ :=
+fun r =>
+  have m := ↑r / 2;
+  if 2 ∣ m - ↑r then m ^ 2 else m ^ 2 - 1
+def Broadcast.Text.H1 : ℕ → ℕ → ℤ :=
+fun t r => (2 * ↑t - ↑r) ^ 2 + Broadcast.Text.bonus r
+def Broadcast.Text.H2 : ℕ → ℕ → ℤ :=
+fun t r =>
+  have C := 4 * ↑t - ↑r;
+  have M := C / 2;
+  have e := C % 2;
+  have N := M + 2 * e;
+  have d := (3 * N + 8) / 16;
+  6 * N * d - 16 * d ^ 2 - 2 * e * (M + 1)
+def Broadcast.Text.H3 : ℕ → ℕ → ℤ :=
+fun t r =>
+  have C := 4 * ↑t - ↑r;
+  have M := C / 2;
+  have e := C % 2;
+  have J := (3 * M + e + 4) / 8;
+  J * (3 * M + e - 4 * J)
+def Broadcast.Text.closest : ℝ → ℤ → ℤ → Prop :=
+fun z m x => IsCoprime x m ∧ ∀ (y : ℤ), IsCoprime y m → |z - ↑x| ≤ |z - ↑y|
+def Broadcast.Text.rounded : ℝ → ℤ → Prop :=
+fun z i => ∀ (y : ℤ), |z - ↑i| ≤ |z - ↑y|
+def Broadcast.Text.choices : ℕ → ℕ → ℤ → ℤ → ℤ → Prop :=
+fun t r x j i =>
+  have D := 2 * ↑t - ↑r;
+  have C := 4 * ↑t - ↑r;
+  have m := ↑r / 2;
+  have M := C / 2;
+  Broadcast.Text.closest (↑(D - m) / 2) m x ∧
+    (2 ∣ C → Broadcast.Text.closest (↑(3 * M) / 16) M j ∧ Broadcast.Text.rounded (↑(3 * M + 5) / 16) i)
+def Broadcast.Text.predicted : ℕ → ℕ → ℤ → ℤ → ℤ → ℝ :=
+fun t r x j i =>
+  have D := 2 * ↑t - ↑r;
+  have C := 4 * ↑t - ↑r;
+  have m := ↑r / 2;
+  have M := C / 2;
+  have S₁ := if r = 12 ∧ 6 ∣ t then D ^ 2 + 24 else D ^ 2 + m ^ 2 - (D - m - 2 * x) ^ 2;
+  have S₂ := if 2 ∣ C then 6 * M * j - 16 * j ^ 2 else Broadcast.Text.H2 t r;
+  have S₃ := if 2 ∣ C then (M + 1 - 2 * i) * (4 * i - 2) + (M + 1 - 4 * i) * (2 * i) else 0;
+  if t = 8 ∧ r = 8 then 1 / 39 else 2 / ↑(max S₁ (max S₂ S₃))
+Broadcast.Text.grid_iff (t r : ℕ) (T : Set Broadcast.Text.Z) : Broadcast.Text.onGrid t r T ↔ Broadcast.Grid.Covers t r T
+Broadcast.Text.total_formula (t : ℕ) (T : Set Broadcast.Text.Z) (p : Broadcast.Text.Z) :
+  (Summable fun q => Broadcast.Text.signal (↑t) (Broadcast.Text.place p) (Broadcast.Text.place ↑q)) ∧
+    Broadcast.Text.total t T p = ↑(Broadcast.Grid.rawSignal t T p)
+Broadcast.Text.upper_eq (T : Set Broadcast.Text.Z) : Broadcast.Text.upper T = Broadcast.Grid.density T
+Broadcast.Text.plane_iff {t : ℝ} (ht : 0 ≤ t) (r : ℝ) (T : Set Broadcast.Text.R) :
+  Broadcast.Text.inPlane t r T ↔ Broadcast.Plane.Local T ∧ Broadcast.Plane.Covers t r T
+Broadcast.Text.plane_summable {T : Set Broadcast.Text.R} {t : ℝ} (hl : Broadcast.Plane.Local T) (ht : 0 ≤ t)
+  (p : Broadcast.Text.R) : Summable fun q => Broadcast.Text.signal t p ↑q
+Broadcast.Text.upperPlane_eq (T : Set Broadcast.Text.R) : Broadcast.Text.upperPlane T = Broadcast.Plane.density T
+Broadcast.Text.board_iff (m n k : ℕ) : k ∈ Broadcast.Text.boardCosts m n ↔ ∃ S, Broadcast.Board.Cover m n S ∧ S.card = k
+Broadcast.Text.param_count {n : ℕ} {T : Set Broadcast.Text.Z} {f g : Broadcast.Text.Z → ℤ} {d : Broadcast.Text.Z}
+  (D : Broadcast.Text.Direction d f g) (hn : 0 < n) (hp : Broadcast.Grid.AxisPeriods n T) (p : Broadcast.Text.Z) :
+  ∑ i ∈ Finset.range n, Broadcast.Grid.bit T (p + i • d) = Broadcast.Text.lines n T f (f p)
+Broadcast.Text.torus_iff {n : ℕ} {T : Set Broadcast.Text.Z} (hn : 0 < n) :
+  Broadcast.Text.torus n T ↔ Broadcast.Grid.AxisPeriods n T ∧ Broadcast.Grid.FourLines n T
+Broadcast.Text.closest_iff (A d m x : ℤ) (hd : 0 < d) :
+  Broadcast.Text.closest (↑A / ↑d) m x ↔ Broadcast.Grid.Index.Nearest A d m x
+Broadcast.Text.choices_exist (t r : ℕ) : ∃ x j i, Broadcast.Text.choices t r x j i
+Broadcast.Text.A_grid {t r : ℕ} (hr : 2 ≤ r) (ht : r ≤ t) :
+  have d := 2 / ((2 * ↑t - ↑r) ^ 2 + ↑(Broadcast.Text.bonus r));
+  d ∈ Broadcast.Text.gridValues t r ∧ (80 * ↑r ≤ 2 * ↑t - ↑r → IsLeast (Broadcast.Text.gridValues t r) d)
+Broadcast.Text.A_plane {t r : ℝ} (hr : 0 < r) (ht : r ≤ t) :
+  have d := ENNReal.ofReal (2 / ((2 * t - r) ^ 2 + r ^ 2 / 4));
+  d ∈ Broadcast.Text.planeValues t r ∧ (80 * r ≤ 2 * t - r → IsLeast (Broadcast.Text.planeValues t r) d)
+Broadcast.Text.B :
+  (∀ (T : Set Broadcast.Text.Z), ¬Broadcast.Text.onGrid 1 3 T ∧ ¬Broadcast.Text.onGrid 1 4 T) ∧
+    IsLeast (Broadcast.Text.gridValues 2 3) (1 / 2) ∧
+      IsLeast (Broadcast.Text.gridValues 3 3) (3 / 17) ∧
+        (∀ (t : ℕ), 4 ≤ t → IsLeast (Broadcast.Text.gridValues t 3) (1 / (2 * ↑t ^ 2 - 6 * ↑t + 5))) ∧
+          IsLeast (Broadcast.Text.gridValues 2 4) (2 / 3) ∧
+            IsLeast (Broadcast.Text.gridValues 3 4) (2 / 9) ∧
+              ∀ (t : ℕ), 4 ≤ t → IsLeast (Broadcast.Text.gridValues t 4) (1 / (2 * (↑t - 2) ^ 2 + 2))
+Broadcast.Text.C :
+  (∀ (m n : ℕ),
+      8 ≤ m →
+        8 ≤ n →
+          ∃ k,
+            IsLeast (Broadcast.Text.boardCosts m n) k ∧
+              ⌈(30 * ↑m * ↑n + 27 * ↑m + 27 * ↑n + 24) / 170⌉ ≤ ↑k ∧
+                (16 ≤ m →
+                  16 ≤ n → ↑k ≤ ⌊(3 * ↑m * ↑n + 6 * ↑m + 6 * ↑n) / 17⌋ - 2 ∧ ↑k < ⌊(↑m + 2) * (↑n + 2) / 5⌋ - 4)) ∧
+    IsLeast (Broadcast.Text.boardCosts 16 16) 53 ∧ ⌊(16 + 2) * (16 + 2) / 5⌋ - 4 = 60
+Broadcast.Text.D {t : ℕ} (ht : 3 ≤ t) (T : Set Broadcast.Text.Z) :
+  (∃ c, ∀ (p : Broadcast.Text.Z), Broadcast.Text.total t T p = c) ↔ Broadcast.Text.torus (2 * t) T
+Broadcast.Text.E {t r : ℝ} (hr : 0 < r) (ht : r ≤ t) :
+  IsLeast (Broadcast.Text.realLatticeValues t r)
+    (ENNReal.ofReal (2 / max ((2 * t - r) ^ 2 + r ^ 2 / 4) (9 * (4 * t - r) ^ 2 / 64)))
+Broadcast.Text.F {t : ℕ} (ht : 4 ≤ t) :
+  have k := t / 2;
+  have e := t % 2;
+  have d := if t = 6 then 1 else (k + 4 - 4 * e) / 8;
+  have z := 2 / ((5 * ↑k - 4 * ↑d) * (↑k + ↑d + ↑e));
+  ∃ p q v,
+    Broadcast.Text.rankTwo p q ∧
+      Disjoint (Broadcast.Text.translate 0 p q) (Broadcast.Text.translate v p q) ∧
+        Broadcast.Text.onGrid t t (Broadcast.Text.pair p q v) ∧
+          Broadcast.Text.upper (Broadcast.Text.pair p q v) = z ∧
+            Broadcast.Text.inPlane (↑t) (↑t) (Broadcast.Text.place '' Broadcast.Text.pair p q v) ∧
+              Broadcast.Text.upperPlane (Broadcast.Text.place '' Broadcast.Text.pair p q v) = ENNReal.ofReal z ∧
+                (5 ≤ t ∧ t % 2 = 1 ∨ 10 ≤ t ∧ t % 2 = 0 → z < 2 / (↑t ^ 2 + ↑(Broadcast.Text.bonus t))) ∧
+                  (16 ∣ t →
+                    ¬Broadcast.Text.gridLattice (Broadcast.Text.pair p q v) ∧
+                      ¬Broadcast.Text.realLattice (Broadcast.Text.place '' Broadcast.Text.pair p q v) ∧
+                        IsLeast (Broadcast.Text.realLatticeValues ↑t ↑t)
+                            (Broadcast.Text.upperPlane (Broadcast.Text.place '' Broadcast.Text.pair p q v)) ∧
+                          Broadcast.Text.upper (Broadcast.Text.pair p q v) = 128 / (81 * ↑t ^ 2))
+Broadcast.Text.G {t r : ℕ} (ht : 3 ≤ t) (hr : 2 ≤ r) (hrt : r ≤ t) :
+  IsLeast (Broadcast.Text.latticeValues t r) (2 / ↑(max (Broadcast.Text.H1 t r) (Broadcast.Text.H2 t r)))
+Broadcast.Text.H {t r : ℕ} (ht : 3 ≤ t) (hr : 2 ≤ r) (hrt : r ≤ t)
+  (hh : max (Broadcast.Text.H1 t r) (Broadcast.Text.H2 t r) < Broadcast.Text.H3 t r) (hn : (t, r) ≠ (6, 6)) :
+  ∃ p q v,
+    Broadcast.Text.rankTwo p q ∧
+      Disjoint (Broadcast.Text.translate 0 p q) (Broadcast.Text.translate v p q) ∧
+        Broadcast.Text.onGrid t r (Broadcast.Text.pair p q v) ∧
+          Broadcast.Text.upper (Broadcast.Text.pair p q v) = 2 / ↑(Broadcast.Text.H3 t r) ∧
+            ∀ d ∈ Broadcast.Text.latticeValues t r, Broadcast.Text.upper (Broadcast.Text.pair p q v) < d
+Broadcast.Text.I {t r : ℕ} (ht : 3 ≤ t) (hr : 2 ≤ r) (hrt : r ≤ t) (x j i : ℤ) (h : Broadcast.Text.choices t r x j i) :
+  IsLeast (Broadcast.Text.standardValues t r) (Broadcast.Text.predicted t r x j i)
+Broadcast.Text.three_residues :
+  have T := {p | (p.1 - 4 * p.2) % 17 ∈ {0, 3, 10}};
+  Broadcast.Text.onGrid 3 3 T ∧
+    Broadcast.Text.upper T = 3 / 17 ∧
+      Broadcast.Text.upper T < sInf (Broadcast.Text.gridValues 2 1) ∧
+        IsLeast (Broadcast.Text.gridValues 3 3) (Broadcast.Text.upper T)
+Broadcast.Text.grid_strict {r : ℕ} (hr : 2 ≤ r) :
+  (∀ (t : ℕ),
+      80 * ↑r ≤ 2 * ↑t - ↑r → sInf (Broadcast.Text.gridValues (t + 1) (r + 2)) < sInf (Broadcast.Text.gridValues t r)) ∧
+    ¬∃ N, ∀ (t : ℕ), N ≤ t → sInf (Broadcast.Text.gridValues (t + 1) (r + 2)) = sInf (Broadcast.Text.gridValues t r)
+Broadcast.Text.plane_strict {r : ℝ} (hr : 0 < r) (ht : r ≤ 1) :
+  have s := 1 - r / 2;
+  sInf (Broadcast.Text.planeValues 1 r) < ENNReal.ofReal (1 / (2 * s ^ 2)) ∧
+    Filter.Tendsto (fun ε => sInf (Broadcast.Text.planeValues s ε)) (nhdsWithin 0 (Set.Ioi 0))
+      (nhds (ENNReal.ofReal (1 / (2 * s ^ 2))))
+Broadcast.Grid.signals17 (p : Broadcast.Grid.Pt) :
+  Broadcast.Grid.rawSignal 3 (Broadcast.Grid.cyclic 17 4 {0, 3, 10}) p =
+    if Broadcast.Grid.res 17 4 p = 16 ∨ Broadcast.Grid.res 17 4 p ≤ 4 then 4 else 3
+Broadcast.Grid.signals11 (p : Broadcast.Grid.Pt) :
+  Broadcast.Grid.rawSignal 3 (Broadcast.Grid.cyclic 11 3 {0, 4}) p = if Broadcast.Grid.res 11 3 p ≤ 4 then 4 else 3
+Broadcast.Grid.signals9 (p : Broadcast.Grid.Pt) :
+  Broadcast.Grid.rawSignal 3 (Broadcast.Grid.cyclic 9 2 {0, 4}) p = if Broadcast.Grid.res 9 2 p = 2 then 6 else 4
+Broadcast.Grid.mod11 :
+  Broadcast.Grid.Covers 3 3 (Broadcast.Grid.cyclic 11 3 {0, 4}) ∧
+    Broadcast.Grid.density (Broadcast.Grid.cyclic 11 3 {0, 4}) = 2 / 11 ∧
+      Broadcast.Grid.density (Broadcast.Grid.cyclic 11 3 {0, 4}) < Broadcast.Grid.delta 2 1
+Broadcast.Grid.nonperiodic33 :
+  have T := insert (1, 0) (Broadcast.Grid.cyclic 17 4 {0, 3, 10});
+  Broadcast.Grid.Covers 3 3 T ∧
+    Broadcast.Grid.density T = Broadcast.Grid.delta 3 3 ∧
+      (∀ (v : Broadcast.Grid.Pt), Broadcast.Grid.IsPeriod T v → v = 0) ∧
+        ∀ (s : ℕ), Broadcast.Grid.density (Broadcast.Grid.exceptions T Broadcast.Grid.model17 s) = 0
+Broadcast.Grid.raw_two (T : Set Broadcast.Grid.Pt) (r : ℕ) :
+  (∀ (p : Broadcast.Grid.Pt), Broadcast.Grid.rawSignal 2 T p = r) ↔
+    r = 0 ∧ T = ∅ ∨
+      (r = 2 ∧ ∃ s b, Broadcast.Grid.X Tᶜ = Broadcast.Grid.Rule.diag (↑↑s) b) ∨
+        (r = 3 ∧
+            ∃ s,
+              Broadcast.Grid.X T = Broadcast.Grid.Rule.band ↑↑s ∨
+                Broadcast.Grid.X T = Broadcast.Grid.flip (Broadcast.Grid.Rule.band ↑↑s)) ∨
+          (r = 4 ∧ ∃ s b, Broadcast.Grid.X T = Broadcast.Grid.Rule.diag (↑↑s) b) ∨ r = 6 ∧ T = Set.univ
+Broadcast.Grid.two_periodic {T : Set Broadcast.Grid.Pt} (h : Broadcast.Grid.ConstantRaw 2 T) :
+  Broadcast.Grid.DoublyPeriodic T
+def Broadcast.Grid.HasCounts : ℕ → ℕ → Set Broadcast.Grid.Pt → Prop :=
+fun n k T =>
+  Broadcast.Grid.AxisPeriods n T ∧
+    ∀ d ∈ {(1, 0), (0, 1), (1, -1), (1, 1)},
+      ∀ (p : Broadcast.Grid.Pt), ∑ i ∈ Finset.range n, Broadcast.Grid.bit T (p + i • d) = k
+Broadcast.Grid.HasCounts.relation {t k r : ℕ} {T : Set Broadcast.Grid.Pt} (ht : 0 < t)
+  (h : Broadcast.Grid.HasCounts (2 * t) k T) (he : ∀ (p : Broadcast.Grid.Pt), Broadcast.Grid.rawSignal t T p = r) :
+  6 * r = (2 * t ^ 2 + 1) * k
+Broadcast.Grid.strip_counts {n k : ℕ} (hn : 0 < n) (hk : k ≤ n) (hd : Nat.gcd 6 n ∣ k) :
+  Broadcast.Grid.HasCounts n k (Broadcast.Grid.Strip.strip n 2 k)
+def Broadcast.Text.equalSizes : ℕ → ℕ → Set Broadcast.Text.Z → Prop :=
+fun n k S =>
+  ∀ (c : ℤ),
+    Broadcast.Text.lines n S (fun p => p.1) c = k ∧
+      Broadcast.Text.lines n S (fun p => p.2) c = k ∧
+        Broadcast.Text.lines n S (fun p => p.1 + p.2) c = k ∧ Broadcast.Text.lines n S (fun p => p.1 - p.2) c = k
+Broadcast.Text.prescribed {t : ℕ} (ht : 3 ≤ t) (k : ℕ) :
+  (∃ S ⊆ Broadcast.Text.board (2 * t) (2 * t), Broadcast.Text.equalSizes (2 * t) k S) ↔
+    k ≤ 2 * t ∧ Nat.gcd 6 (2 * t) ∣ k
+Broadcast.Grid.Diagonal.compare_standard {t : ℕ} (ht : 3 ≤ t) (hu : t ≤ 15) :
+  if t ∈ Broadcast.Grid.Diagonal.ties then
+    Broadcast.Grid.density (Broadcast.Grid.Diagonal.exampleSet t) = Broadcast.Grid.deltaStandard t t
+  else Broadcast.Grid.density (Broadcast.Grid.Diagonal.exampleSet t) < Broadcast.Grid.deltaStandard t t
+Broadcast.Grid.Diagonal.ten :
+  Broadcast.Grid.Diagonal.improvements = Finset.Icc 3 15 \ Broadcast.Grid.Diagonal.ties ∧
+    Broadcast.Grid.Diagonal.improvements.card = 10
+def Broadcast.Grid.Index.SmallWinners.actual : Set (ℕ × ℕ × Broadcast.Grid.Index.SmallWinners.Tuple) :=
+{(t, r, p, q, z, w) |
+  3 ≤ r ∧
+    r ≤ t ∧
+      t ≤ 63 ∧
+        Broadcast.Grid.Index.Normal p q z w ∧
+          p ≤ ↑t ∧
+            Broadcast.Grid.Covers t r (Broadcast.Grid.Index.form p q z w) ∧
+              Broadcast.Grid.Index.best t r ≤ Broadcast.Grid.Index.H p q z w}
+Broadcast.Grid.Index.SmallWinners.mem_winners {t r : ℕ} {p q z w : ℤ} (hr : 3 ≤ r) (ht : r ≤ t) :
+  (p, q, z, w) ∈ Broadcast.Grid.Index.SmallWinners.winners t r ↔
+    Broadcast.Grid.Index.Normal p q z w ∧
+      p ≤ ↑t ∧
+        Broadcast.Grid.Covers t r (Broadcast.Grid.Index.form p q z w) ∧
+          Broadcast.Grid.Index.best t r ≤ Broadcast.Grid.Index.H p q z w
+Broadcast.Grid.Index.SmallWinners.actual_size :
+  Broadcast.Grid.Index.SmallWinners.actual.Finite ∧ Broadcast.Grid.Index.SmallWinners.actual.ncard = 97
+Broadcast.Grid.Index.mem_beyondFirst {t r : ℕ} :
+  (t, r) ∈ Broadcast.Grid.Index.beyondFirst ↔
+    3 ≤ r ∧
+      r ≤ t ∧
+        t ≤ 63 ∧
+          ∃ d b,
+            0 < d ∧ Broadcast.Grid.Covers t r (Broadcast.Grid.cyclic d b {0}) ∧ Broadcast.Grid.Index.S₁ t r < 2 * ↑d
+Broadcast.Grid.Index.sixty_nine : Broadcast.Grid.Index.beyondFirst.card = 69
+Broadcast.Grid.Index.exception_eight (t r : ℕ) :
+  Broadcast.Grid.Index.target t r ≠
+      max (Broadcast.Grid.Index.S₁ t r) (max (Broadcast.Grid.Index.S₂ t r) (Broadcast.Grid.Index.S₃ t r)) ↔
+    t = 8 ∧ r = 8
+Broadcast.Grid.optimal_limit {t r : ℕ} {T : Set Broadcast.Grid.Pt} (hc : Broadcast.Grid.Covers t r T)
+  (he : Broadcast.Grid.density T = Broadcast.Grid.delta t r) :
+  Filter.Tendsto (Broadcast.Grid.ratio T) Filter.atTop (nhds (Broadcast.Grid.delta t r))
+Broadcast.Plane.optimal_limit {t r : ℝ} {T : Set Broadcast.Plane.Pt} (ht : 0 ≤ t) (hl : Broadcast.Plane.Local T)
+  (hc : Broadcast.Plane.Covers t r T) (he : Broadcast.Plane.density T = Broadcast.Plane.delta t r) :
+  Filter.Tendsto (fun n => ENNReal.ofReal (Broadcast.Plane.ratio T n)) Filter.atTop (nhds (Broadcast.Plane.delta t r))
+Broadcast.Grid.pairs_read {h g : ℤ → Bool} {a b : ℤ → ℤ} (he : Broadcast.Grid.pairs h a = Broadcast.Grid.pairs g b) :
+  h = g ∧ ∀ (i : ℤ), a i % 3 = b i % 3
+Broadcast.Grid.chain_read : Function.Injective Broadcast.Grid.chain
+Broadcast.Grid.free_sequences :
+  Function.Injective Broadcast.Grid.chain ∧
+    ∃ f,
+      Function.Injective f ∧
+        ∀ (h : ℤ → Bool),
+          (∃ a, Broadcast.Grid.Phases h a ∧ a 0 = 0 ∧ f h = Broadcast.Grid.pairs h a) ∧
+            Broadcast.Grid.Covers 3 4 (f h) ∧
+              Filter.Tendsto (Broadcast.Grid.ratio (f h)) Filter.atTop (nhds (2 / 9)) ∧
+                (Broadcast.Grid.DoublyPeriodic (f h) ↔ Broadcast.Grid.Recurs h) ∧
+                  Broadcast.Grid.Covers 4 4 (Broadcast.Grid.chain h) ∧
+                    Filter.Tendsto (Broadcast.Grid.ratio (Broadcast.Grid.chain h)) Filter.atTop (nhds (1 / 10)) ∧
+                      (Broadcast.Grid.DoublyPeriodic (Broadcast.Grid.chain h) ↔ Broadcast.Grid.Recurs h)
+def Broadcast.Grid.Inverse.counted : ℕ → ℤ → ℕ → Broadcast.Grid.Inverse.State × ℕ :=
+fun d e x => Nat.brecOn x (Broadcast.Grid.Inverse.counted._f d e)
+def Broadcast.Grid.Inverse.phaseVisits : ℕ → List ℕ → ℕ :=
+fun d trace => (List.flatMap (fun x => List.range d) trace).length
+Broadcast.Threshold.traced_bound (f : ℕ → Bool) (b : ℕ) :
+  (Broadcast.Threshold.traced f b).1 = Broadcast.Threshold.minimize f b ∧
+    (Broadcast.Threshold.traced f b).2.length ≤ 2 * Nat.clog 2 b + 2
+Broadcast.Grid.Inverse.counted_eq (d : ℕ) (e : ℤ) (t : ℕ) :
+  (Broadcast.Grid.Inverse.counted d e t).1 = Broadcast.Grid.Inverse.run d e t
+Broadcast.Grid.Inverse.inverse_cost {d : ℕ} (hd : 0 < d) (e : ℤ) (r : ℕ) :
+  have q := Broadcast.Grid.Inverse.searchTrace d e r;
+  IsLeast {t | Broadcast.Grid.Covers t r (Broadcast.Grid.cyclic d e {0})} q.1 ∧
+    Broadcast.Grid.Inverse.records (Broadcast.Grid.Inverse.blocks d e) = 2 * d ^ 2 ∧
+      (Broadcast.Grid.Inverse.counted d e (2 * d - 1)).2 + 16 * d = 14 * d ^ 2 + 6 ∧
+        Broadcast.Grid.Inverse.phaseVisits d q.2 ≤ d * (2 * Nat.clog 2 (r + d) + 2)
+Broadcast.Grid.Index.probe_regression :
+  Broadcast.Grid.Index.H 5 5 3 7 = 50 ∧
+    Broadcast.Grid.Index.best 6 5 = 52 ∧
+      Broadcast.Grid.twist (3, -3) = (0, 6) ∧
+        Broadcast.Text.total 6 (Broadcast.Grid.Index.form 5 5 3 7) (3, -3) = 4 ∧
+          ¬Broadcast.Grid.Covers 6 5 (Broadcast.Grid.Index.form 5 5 3 7)
+structure Broadcast.Grid.Hermite.Code : Type
+number of parameters: 0
+fields:
+  Broadcast.Grid.Hermite.Code.a : ℤ
+  Broadcast.Grid.Hermite.Code.b : ℤ
+  Broadcast.Grid.Hermite.Code.g : ℤ
+constructor:
+  Broadcast.Grid.Hermite.Code.mk (a b g : ℤ) : Broadcast.Grid.Hermite.Code
+def Broadcast.Grid.Hermite.Good : Broadcast.Grid.Hermite.Code → Prop :=
+fun h => 0 < h.a ∧ 0 < h.g ∧ 0 ≤ h.b ∧ h.b < h.a
+def Broadcast.Grid.Hermite.basis : Broadcast.Grid.Hermite.Code → Set Broadcast.Grid.Pt :=
+fun h => Broadcast.Grid.coset 0 (h.a, 0) (h.b, h.g)
+def Broadcast.Grid.Hermite.encode : Broadcast.Grid.Pt → Broadcast.Grid.Pt → Broadcast.Grid.Hermite.Code :=
+fun u v =>
+  have g := ↑(u.2.gcd v.2);
+  have a := |u.1 * (v.2 / g) - v.1 * (u.2 / g)|;
+  have b := u.1 * u.2.gcdA v.2 + v.1 * u.2.gcdB v.2;
+  { a := a, b := b % a, g := g }
+def Broadcast.Grid.Hermite.rep : Broadcast.Grid.Hermite.Code → Broadcast.Grid.Pt → Broadcast.Grid.Pt :=
+fun h x => ((x.1 - h.b * (x.2 / h.g)) % h.a, x.2 % h.g)
+def Broadcast.Grid.Hermite.cell : Broadcast.Grid.Hermite.Code → Finset (ℤ × ℤ) :=
+fun h => Finset.Ico 0 h.a ×ˢ Finset.Ico 0 h.g
+def Broadcast.Grid.Hermite.deposit : Broadcast.Grid.Hermite.Code → ℕ → Broadcast.Grid.Pt → Broadcast.Grid.Pt → ℕ :=
+fun h t p q => if Broadcast.Grid.Hermite.rep h q = p then Broadcast.Grid.power t 0 q else 0
+def Broadcast.Grid.Hermite.allowed : Bool → Set Broadcast.Grid.Pt → Prop :=
+fun s T => Broadcast.Grid.Single T ∧ (s = true → Broadcast.Grid.Standard T)
+def Broadcast.Grid.Hermite.winners : Bool → ℕ → ℕ → Finset Broadcast.Grid.Hermite.Code :=
+fun s t r =>
+  have a := Broadcast.Grid.Hermite.pool s t r;
+  {h ∈ a | ∀ k ∈ a, Broadcast.Grid.Hermite.index k ≤ Broadcast.Grid.Hermite.index h}
+Broadcast.Grid.Hermite.encode_spec {u v : Broadcast.Grid.Pt} (hd : Broadcast.Grid.det u v ≠ 0) :
+  Broadcast.Grid.Hermite.Good (Broadcast.Grid.Hermite.encode u v) ∧
+    Broadcast.Grid.coset 0 u v = Broadcast.Grid.Hermite.basis (Broadcast.Grid.Hermite.encode u v) ∧
+      (Broadcast.Grid.Hermite.encode u v).a * (Broadcast.Grid.Hermite.encode u v).g = |Broadcast.Grid.det u v|
+Broadcast.Grid.Hermite.canonical {u v : Broadcast.Grid.Pt} (hd : Broadcast.Grid.det u v ≠ 0) :
+  ∃! h, Broadcast.Grid.Hermite.Good h ∧ Broadcast.Grid.coset 0 u v = Broadcast.Grid.Hermite.basis h
+Broadcast.Grid.Hermite.standard {h : Broadcast.Grid.Hermite.Code} (hh : Broadcast.Grid.Hermite.Good h) :
+  Broadcast.Grid.Standard (Broadcast.Grid.Hermite.basis h) ↔ h.g = 1
+Broadcast.Grid.Hermite.representative {h : Broadcast.Grid.Hermite.Code} (hh : Broadcast.Grid.Hermite.Good h)
+  (p : Broadcast.Grid.Pt) : ∃! q, q ∈ Broadcast.Grid.Hermite.cell h ∧ p + -q ∈ Broadcast.Grid.Hermite.basis h
+Broadcast.Grid.Hermite.cell_size {h : Broadcast.Grid.Hermite.Code} (hh : Broadcast.Grid.Hermite.Good h) :
+  ↑(Broadcast.Grid.Hermite.cell h).card = h.a * h.g
+Broadcast.Grid.Hermite.sum_offsets {h : Broadcast.Grid.Hermite.Code} {t : ℕ} (hh : Broadcast.Grid.Hermite.Good h)
+  (p : Broadcast.Grid.Pt) :
+  Broadcast.Grid.rawSignal t (Broadcast.Grid.Hermite.basis h) p =
+    ∑ q ∈ Broadcast.Grid.diamond 0 t, Broadcast.Grid.Hermite.deposit h t (Broadcast.Grid.Hermite.rep h p) q
+Broadcast.Grid.Hermite.test_generators {u v : Broadcast.Grid.Pt} (hd : Broadcast.Grid.det u v ≠ 0) (t r : ℕ) :
+  Broadcast.Grid.Hermite.check (Broadcast.Grid.Hermite.encode u v) t r = true ↔
+    Broadcast.Grid.Covers t r (Broadcast.Grid.coset 0 u v)
+Broadcast.Grid.Hermite.collisions :
+  Broadcast.Grid.Hermite.amount { a := 1, b := 0, g := 1 } 2 (0, 0) = 6 ∧
+    Broadcast.Grid.Hermite.check { a := 1, b := 0, g := 1 } 2 6 = true ∧
+      Broadcast.Grid.Hermite.check { a := 1, b := 0, g := 1 } 2 7 = false ∧
+        Broadcast.Grid.Hermite.check (Broadcast.Grid.Hermite.encode (5, 0) (2, -5)) 6 5 = false
+Broadcast.Grid.Hermite.row_zero {h : Broadcast.Grid.Hermite.Code} (hh : Broadcast.Grid.Hermite.Good h) :
+  IsLeast {d | ∃ p ∈ Broadcast.Grid.Hermite.basis h, p.2 = 0 ∧ p ≠ 0 ∧ d = ↑(Broadcast.Grid.dist p 0)} h.a
+Broadcast.Grid.Hermite.row_bound {h : Broadcast.Grid.Hermite.Code} {j : ℤ} (hh : Broadcast.Grid.Hermite.Good h)
+  (hj : 0 < j) :
+  IsLeast {d | ∃ p ∈ Broadcast.Grid.Hermite.basis h, p.2 = j * h.g ∧ d = ↑(Broadcast.Grid.dist p 0)}
+    (Broadcast.Grid.Hermite.row h j)
+Broadcast.Grid.Hermite.spacing {h : Broadcast.Grid.Hermite.Code} (hh : Broadcast.Grid.Hermite.Good h) (d : ℤ) :
+  (∀ p ∈ Broadcast.Grid.Hermite.basis h, p ≠ 0 → d ≤ ↑(Broadcast.Grid.dist p 0)) ↔
+    d ≤ h.a ∧ ∀ (j : ℤ), 0 < j → j * h.g < h.a → d ≤ Broadcast.Grid.Hermite.row h j
+Broadcast.Grid.Hermite.cap {h : Broadcast.Grid.Hermite.Code} {t r : ℕ} (hh : Broadcast.Grid.Hermite.Good h) (hr : 0 < r)
+  (ht : r ≤ t) (hc : Broadcast.Grid.Covers t r (Broadcast.Grid.Hermite.basis h)) :
+  Broadcast.Grid.Hermite.index h ≤ ↑(Broadcast.Grid.mass t r / r)
+Broadcast.Grid.Hermite.catalogue_iff {h : Broadcast.Grid.Hermite.Code} {t r : ℕ} (hr : 0 < r) (ht : r ≤ t) :
+  h ∈ Broadcast.Grid.Hermite.catalogue t r ↔
+    Broadcast.Grid.Hermite.Good h ∧ Broadcast.Grid.Covers t r (Broadcast.Grid.Hermite.basis h)
+Broadcast.Grid.Hermite.one_entry {t r : ℕ} {u v : Broadcast.Grid.Pt} (hr : 0 < r) (ht : r ≤ t)
+  (hd : Broadcast.Grid.det u v ≠ 0) (hc : Broadcast.Grid.Covers t r (Broadcast.Grid.coset 0 u v)) :
+  ∃! h, h ∈ Broadcast.Grid.Hermite.catalogue t r ∧ Broadcast.Grid.coset 0 u v = Broadcast.Grid.Hermite.basis h
+Broadcast.Grid.Hermite.winning {t r : ℕ} {h : Broadcast.Grid.Hermite.Code} {s : Bool} (hr : 0 < r) (ht : r ≤ t) :
+  h ∈ Broadcast.Grid.Hermite.winners s t r ↔
+    Broadcast.Grid.Hermite.Good h ∧
+      Broadcast.Grid.Hermite.allowed s (Broadcast.Grid.Hermite.basis h) ∧
+        Broadcast.Grid.Covers t r (Broadcast.Grid.Hermite.basis h) ∧
+          ∀ (T : Set Broadcast.Grid.Pt),
+            Broadcast.Grid.Hermite.allowed s T →
+              Broadcast.Grid.Covers t r T →
+                Broadcast.Grid.density (Broadcast.Grid.Hermite.basis h) ≤ Broadcast.Grid.density T
+Broadcast.Grid.Hermite.confirm :
+  Broadcast.Grid.deltaLat 3 3 = 1 / 5 ∧
+    Broadcast.Grid.deltaStandard 3 3 = 1 / 5 ∧
+      Broadcast.Grid.deltaLat 4 4 = 1 / 10 ∧ Broadcast.Grid.deltaStandard 4 4 = 1 / 10
+Broadcast.Grid.Hermite.exampleEight : Broadcast.Grid.deltaLat 8 8 = 1 / 40 ∧ Broadcast.Grid.deltaStandard 8 8 = 1 / 39
+Broadcast.Grid.Hermite.exampleNine : Broadcast.Grid.deltaLat 9 9 = 1 / 49 ∧ Broadcast.Grid.deltaStandard 9 9 = 1 / 49
+Broadcast.Grid.Hermite.band_nodup (n : ℕ) : (Broadcast.Grid.Hermite.band n).Nodup
+Broadcast.Grid.Hermite.distinct (a b : ℤ) (t r : ℕ) : (Broadcast.Grid.Hermite.screened a b t r).Nodup
+Broadcast.Grid.Hermite.lengths :
+  (Broadcast.Grid.Hermite.screened 40 39 8 8).length = 222 ∧
+    Broadcast.Grid.Hermite.badEight.length = 222 ∧
+      (Broadcast.Grid.Hermite.screened 49 49 9 9).length = 437 ∧
+        Broadcast.Grid.Hermite.badNine.length = 437 ∧
+          Broadcast.Grid.Hermite.atThree.card = 4 ∧
+            Broadcast.Grid.Hermite.slopesFour.card = 4 ∧
+              (insert { a := 5, b := 2, g := 2 }
+                    (insert { a := 5, b := 3, g := 2 } Broadcast.Grid.Hermite.slopesFour)).card =
+                6

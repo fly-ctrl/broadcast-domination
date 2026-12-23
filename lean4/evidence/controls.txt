@@ -1,0 +1,24 @@
+Proof of two negative controls
+'Control.transfer' depends on axioms: [propext]
+'Control.duplicate' depends on axioms: [propext]
+
+Rejection of the transferred position in the unmodified witness proposition
+Tactic `decide` proved that the proposition
+  towers.length = 53 ∧ towers.Nodup ∧ ∀ (x y : Fin 16), 3 ≤ received 3 towers (x, y)
+is false
+
+Rejection of altered copies of diagnostic text only
+REFUSED missing dependencies of Board.square_minimum: ['SquareBlock049']
+REFUSED missing dependencies of Grid.exact33: ['Stamp33']
+REFUSED missing dependencies of Grid.exact34: ['Stamp34']
+REFUSED missing dependencies of Grid.exact43: ['Batch43_09']
+REFUSED missing dependencies of Grid.exact44: ['Batch44_01']
+REFUSED missing dependencies of Board.lower_C: ['Depth00']
+REFUSED Broadcast.Grid.Hermite.confirm reference test used a formula under test
+REFUSED Broadcast.Grid.Hermite.exampleEight reference test used a formula under test
+REFUSED Broadcast.Grid.Hermite.exampleNine reference test used a formula under test
+REFUSED unexpected axiom for Broadcast.Paper.A
+REFUSED unexpected axiom for Broadcast.Paper.B
+REFUSED unexpected axiom for Broadcast.Paper.C
+REFUSED unexpected axiom for Broadcast.Paper.I
+ALL NEGATIVE LOG CONTROLS OK

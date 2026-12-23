@@ -1,0 +1,90 @@
+{
+  "after": {
+    "dependency_object_count": 9802,
+    "dependency_object_manifest_sha256": "93ce14e1b2f0786ed0d89e6debdc6ec5a2ddf2589f4ef1903d69022704c42abc",
+    "distribution_archive_sha256": "88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d",
+    "distribution_members_manifest_sha256": "4c1fe052f126f5c3120387c9524f053f009b7d1de72835af0d2543d75a176f92",
+    "driver_sha256": "9864393f8c43b72320ef7c86702d363f16a1ab0daf483c0d8fc6e10f00cde120",
+    "lake": "Lake version 5.0.0-src+819816b (Lean version 4.33.1)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "matched_distribution_members": 9953,
+    "new_targets": 78,
+    "old_verified": 473,
+    "origin_entries": 582,
+    "origin_zip_sha256": "d2bb51c09bb7637123abf1cc97ced044ad28cb3e096c6299dbbf3b708baa1fb0",
+    "pins": {
+      "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f",
+      "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+      "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+      "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+      "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+      "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+      "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957"
+    },
+    "prior_modules_csv_sha256": "6f35118d50513f8996105274c2a9e01ced0f637afa03f558acf28af061bdef54",
+    "project_inputs_sha256": "a7fa14443449cfca8c18cd6a713ed2c5dacf9e626607d584083a7ba7230e3244",
+    "project_sources_and_oleans": 551,
+    "runtime": {
+      "bin/lake": "58261a1a2fa1a362376c71e02ca854a093e71cc5e6ea64b287a931cb2565273d",
+      "bin/lean": "1b370cfcbf44e80d1b004ab1b1ab9a4c73951f9f7c242140bcff9bc577576554",
+      "bin/leanchecker": "9b9a22ecb11e8e5962ddfa09ed547851e599495e7eeb5eba2ee82ccf5ec930a1",
+      "lib/lean/Lean/Replay.olean": "329d8ce5d0873fa3119880ae8e5d51bd7c3286c34840c074c5eee4cd7fa3d0d1",
+      "lib/lean/LeanChecker.olean": "1b15202c66b93a00f0b1c48fbb84e5cf2b52126c5f51bcbe15ffb9f43868b7f6"
+    },
+    "same_project_inputs": 562
+  },
+  "before": {
+    "dependency_object_count": 9802,
+    "dependency_object_manifest_sha256": "93ce14e1b2f0786ed0d89e6debdc6ec5a2ddf2589f4ef1903d69022704c42abc",
+    "distribution_archive_sha256": "88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d",
+    "distribution_members_manifest_sha256": "4c1fe052f126f5c3120387c9524f053f009b7d1de72835af0d2543d75a176f92",
+    "driver_sha256": "9864393f8c43b72320ef7c86702d363f16a1ab0daf483c0d8fc6e10f00cde120",
+    "lake": "Lake version 5.0.0-src+819816b (Lean version 4.33.1)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "matched_distribution_members": 9953,
+    "new_targets": 78,
+    "old_verified": 473,
+    "origin_entries": 582,
+    "origin_zip_sha256": "d2bb51c09bb7637123abf1cc97ced044ad28cb3e096c6299dbbf3b708baa1fb0",
+    "pins": {
+      "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f",
+      "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+      "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+      "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+      "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+      "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+      "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957"
+    },
+    "prior_modules_csv_sha256": "6f35118d50513f8996105274c2a9e01ced0f637afa03f558acf28af061bdef54",
+    "project_inputs_sha256": "a7fa14443449cfca8c18cd6a713ed2c5dacf9e626607d584083a7ba7230e3244",
+    "project_sources_and_oleans": 551,
+    "runtime": {
+      "bin/lake": "58261a1a2fa1a362376c71e02ca854a093e71cc5e6ea64b287a931cb2565273d",
+      "bin/lean": "1b370cfcbf44e80d1b004ab1b1ab9a4c73951f9f7c242140bcff9bc577576554",
+      "bin/leanchecker": "9b9a22ecb11e8e5962ddfa09ed547851e599495e7eeb5eba2ee82ccf5ec930a1",
+      "lib/lean/Lean/Replay.olean": "329d8ce5d0873fa3119880ae8e5d51bd7c3286c34840c074c5eee4cd7fa3d0d1",
+      "lib/lean/LeanChecker.olean": "1b15202c66b93a00f0b1c48fbb84e5cf2b52126c5f51bcbe15ffb9f43868b7f6"
+    },
+    "same_project_inputs": 562
+  },
+  "original_evidence_sha256": {
+    "axioms.txt": "fa6d29371caf5c5996f2a6cf626bbf80f300d754991b4e92f219632f69088fd7",
+    "claims.csv": "e93066d6e6f3bfe33ed9ec4f320557ec84888e82fd501d57be1cfdfd5fde36f9",
+    "controls.txt": "b0c2c86295c0050cabfa1d5933c6492644b5e3565b888182bbba8ce2112ab24b",
+    "inventory.txt": "274e7ec0755e24a0c12d86442177e6b91f3e305964bf4acfd4b344a023c57d7a",
+    "jobs.csv": "6b0a34e9da05f716484230de243916f00789db059107427b640e4399de677815",
+    "modules.csv": "6f35118d50513f8996105274c2a9e01ced0f637afa03f558acf28af061bdef54",
+    "pins.json": "e53523471b0dd18af91ef5837e954342523ef31f933a3667855beecb1f50a9cb",
+    "quick.txt": "416a393249cb69cb76d0c1815c890d7d546b01cf6ae8423f4ec10ba39ffb591e",
+    "replay.txt": "869c349644b4cc123733add355adece35cabbe6ee2a8fbc3c84023b34e3d2ffa",
+    "statements.txt": "7d2a086f8ad29cd05c98382ff5cc2e44697f76ce7d48cc4e777b4968c2cc960d",
+    "verification.txt": "a741237e0bfb5452f846cd2b7e70587e2a694375ede67f59007e0049d18db132",
+    "warnings.txt": "ade460ba0e804206a426afe8a09c51ec3971276526940edb528275389635f3df"
+  },
+  "preserved_original_log_files": 478,
+  "profile_sha256": "44521d7c32f79dafda1271f5eb33c66a9affc51a696f2a2da76c89fc1bea1aa7"
+}

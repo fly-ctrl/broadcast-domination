@@ -1,0 +1,665 @@
+MODULE Broadcast.Square constants=14 theoremEntries=6
+MODULE Broadcast.Base constants=0 theoremEntries=0
+MODULE Broadcast.Grid constants=53 theoremEntries=43
+MODULE Broadcast.Mass constants=38 theoremEntries=34
+MODULE Broadcast.Cyclic constants=16 theoremEntries=12
+MODULE Broadcast.Examples constants=26 theoremEntries=24
+MODULE Broadcast.Short constants=9 theoremEntries=8
+MODULE Broadcast.Area constants=13 theoremEntries=9
+MODULE Broadcast.Lattice constants=38 theoremEntries=29
+MODULE Broadcast.Plane constants=19 theoremEntries=13
+MODULE Broadcast.Rotated constants=28 theoremEntries=24
+MODULE Broadcast.Gap constants=24 theoremEntries=17
+MODULE Broadcast.Tiling constants=12 theoremEntries=11
+MODULE Broadcast.PlaneLimit constants=9 theoremEntries=8
+MODULE Broadcast.GridGap constants=37 theoremEntries=36
+MODULE Broadcast.Comparison constants=23 theoremEntries=21
+PARTIAL Broadcast.Branches Broadcast.Branch.Tree.valid._unsafe_rec
+PARTIAL Broadcast.Branches Broadcast.Branch.possible._unsafe_rec
+PARTIAL Broadcast.Branches Broadcast.Branch.State.bound._unsafe_rec
+PARTIAL Broadcast.Branches Broadcast.Branch.Tree.eval._unsafe_rec
+PARTIAL Broadcast.Branches Broadcast.Branch.required._unsafe_rec
+PARTIAL Broadcast.Branches Broadcast.Branch.path._unsafe_rec
+PARTIAL Broadcast.Branches Broadcast.Branch.State.verify._unsafe_rec
+PARTIAL Broadcast.Branches Broadcast.Branch.State.impossible._unsafe_rec
+MODULE Broadcast.Branches constants=249 theoremEntries=92
+PARTIAL Broadcast.Receiver Broadcast.Branch.mask._unsafe_rec
+PARTIAL Broadcast.Receiver Broadcast.Branch.interval._unsafe_rec
+MODULE Broadcast.Receiver constants=54 theoremEntries=33
+MODULE Broadcast.Period constants=28 theoremEntries=24
+MODULE Broadcast.Payments constants=56 theoremEntries=35
+PARTIAL Broadcast.Bridge Broadcast.Branch.aligned._unsafe_rec
+MODULE Broadcast.Bridge constants=43 theoremEntries=27
+MODULE Broadcast.Dual constants=15 theoremEntries=15
+MODULE Broadcast.D33 constants=4696 theoremEntries=0
+MODULE Broadcast.Pay33 constants=132 theoremEntries=132
+MODULE Broadcast.Align33 constants=8 theoremEntries=8
+PARTIAL Broadcast.Packed Broadcast.Packed.proper._unsafe_rec
+PARTIAL Broadcast.Packed Broadcast.Packed.word._unsafe_rec
+MODULE Broadcast.Packed constants=41 theoremEntries=27
+MODULE Broadcast.Fields constants=7 theoremEntries=0
+PARTIAL Broadcast.PriceData Broadcast.Packed.Scale.debit._unsafe_rec
+PARTIAL Broadcast.PriceData Broadcast.Packed.Dict.atKey._unsafe_rec
+MODULE Broadcast.PriceData constants=76 theoremEntries=11
+PARTIAL Broadcast.Stamped Broadcast.Branch.prefixMask._unsafe_rec
+PARTIAL Broadcast.Stamped Broadcast.Branch.walk._unsafe_rec
+PARTIAL Broadcast.Stamped Broadcast.Branch.trail._unsafe_rec
+MODULE Broadcast.Stamped constants=57 theoremEntries=33
+MODULE Broadcast.Keys33 constants=27 theoremEntries=0
+MODULE Broadcast.Stamp33 constants=1361 theoremEntries=1361
+MODULE Broadcast.Check33 constants=1 theoremEntries=1
+MODULE Broadcast.Exact33 constants=2 theoremEntries=2
+MODULE Broadcast.D34 constants=523 theoremEntries=0
+MODULE Broadcast.Pay34 constants=132 theoremEntries=132
+MODULE Broadcast.Align34 constants=20 theoremEntries=20
+MODULE Broadcast.Keys34 constants=17 theoremEntries=0
+MODULE Broadcast.Stamp34 constants=975 theoremEntries=975
+MODULE Broadcast.Check34 constants=1 theoremEntries=1
+MODULE Broadcast.Exact34 constants=2 theoremEntries=2
+MODULE Broadcast.Parity constants=65 theoremEntries=56
+MODULE Broadcast.Overlap constants=63 theoremEntries=38
+MODULE Broadcast.Separation constants=40 theoremEntries=37
+MODULE Broadcast.Strip constants=44 theoremEntries=38
+MODULE Broadcast.SideCosts constants=38 theoremEntries=34
+MODULE Broadcast.Irregular constants=9 theoremEntries=7
+MODULE Broadcast.Ray constants=33 theoremEntries=26
+MODULE Broadcast.Witnesses constants=25 theoremEntries=24
+MODULE Broadcast.Frame constants=62 theoremEntries=36
+MODULE Broadcast.Widths constants=44 theoremEntries=40
+MODULE Broadcast.Corners constants=15 theoremEntries=15
+MODULE Broadcast.Seams constants=28 theoremEntries=25
+MODULE Broadcast.Matched constants=50 theoremEntries=48
+MODULE Broadcast.Rooms constants=33 theoremEntries=32
+MODULE Broadcast.Groups constants=9 theoremEntries=8
+MODULE Broadcast.Window constants=12 theoremEntries=11
+MODULE Broadcast.LongGrid constants=32 theoremEntries=30
+MODULE Broadcast.Pixel constants=7 theoremEntries=5
+MODULE Broadcast.Sampling constants=5 theoremEntries=5
+MODULE Broadcast.LongPlane constants=11 theoremEntries=11
+MODULE Broadcast.Credit constants=92 theoremEntries=69
+MODULE Broadcast.Income constants=31 theoremEntries=31
+MODULE Broadcast.Compass constants=60 theoremEntries=52
+MODULE Broadcast.Paths constants=34 theoremEntries=24
+MODULE Broadcast.Near constants=80 theoremEntries=75
+MODULE Broadcast.Axes constants=47 theoremEntries=42
+MODULE Broadcast.Major constants=51 theoremEntries=51
+MODULE Broadcast.Quiet constants=25 theoremEntries=23
+MODULE Broadcast.Extend constants=27 theoremEntries=26
+MODULE Broadcast.Rich constants=55 theoremEntries=52
+MODULE Broadcast.Breaks constants=34 theoremEntries=31
+MODULE Broadcast.Requests constants=22 theoremEntries=21
+MODULE Broadcast.Packing constants=87 theoremEntries=79
+MODULE Broadcast.Transport constants=13 theoremEntries=12
+MODULE Broadcast.Accounts constants=31 theoremEntries=29
+MODULE Broadcast.Excess constants=8 theoremEntries=6
+MODULE Broadcast.LongSmall constants=20 theoremEntries=18
+MODULE Broadcast.Convolution constants=31 theoremEntries=26
+PARTIAL Broadcast.LowMasks Broadcast.Packed.Scale.walk._unsafe_rec
+MODULE Broadcast.LowMasks constants=25 theoremEntries=17
+MODULE Broadcast.Four3 constants=27 theoremEntries=0
+MODULE Broadcast.Four4 constants=27 theoremEntries=0
+MODULE Broadcast.Review4 constants=235 theoremEntries=235
+PARTIAL Broadcast.Masked Broadcast.Packed.trim._unsafe_rec
+PARTIAL Broadcast.Masked Broadcast.Packed.cash._unsafe_rec
+PARTIAL Broadcast.Masked Broadcast.Packed.maxCost._unsafe_rec
+PARTIAL Broadcast.Masked Broadcast.Packed.forced._unsafe_rec
+MODULE Broadcast.Masked constants=83 theoremEntries=32
+MODULE Broadcast.Mono4 constants=26 theoremEntries=25
+MODULE Broadcast.Balance4 constants=30 theoremEntries=25
+MODULE Broadcast.Motions constants=27 theoremEntries=3
+PARTIAL Broadcast.Rank Broadcast.Packed.penalty._unsafe_rec
+PARTIAL Broadcast.Rank Broadcast.Packed.loses._unsafe_rec
+MODULE Broadcast.Rank constants=33 theoremEntries=18
+PARTIAL Broadcast.Cubes Broadcast.Packed.Scale.income._unsafe_rec
+MODULE Broadcast.Cubes constants=53 theoremEntries=24
+PARTIAL Broadcast.Relabel Broadcast.Packed.move._unsafe_rec
+MODULE Broadcast.Relabel constants=31 theoremEntries=19
+PARTIAL Broadcast.Gates Broadcast.Packed.weave._unsafe_rec
+PARTIAL Broadcast.Gates Broadcast.Packed.interleave._unsafe_rec
+MODULE Broadcast.Gates constants=57 theoremEntries=34
+MODULE Broadcast.Address constants=81 theoremEntries=75
+MODULE Broadcast.Transfer4 constants=19 theoremEntries=15
+PARTIAL Broadcast.Exchange Broadcast.Packed.Dict.check._unsafe_rec
+MODULE Broadcast.Exchange constants=38 theoremEntries=25
+MODULE Broadcast.Orbit constants=37 theoremEntries=22
+MODULE Broadcast.Settle4 constants=14 theoremEntries=12
+MODULE Broadcast.PairData constants=12 theoremEntries=12
+MODULE Broadcast.Links43 constants=30 theoremEntries=0
+MODULE Broadcast.GateData43 constants=8 theoremEntries=8
+MODULE Broadcast.Links44 constants=11 theoremEntries=0
+MODULE Broadcast.GateData44 constants=8 theoremEntries=8
+PARTIAL Broadcast.ReadTree Broadcast.Packed.Problem.check._unsafe_rec
+MODULE Broadcast.ReadTree constants=14 theoremEntries=8
+MODULE Broadcast.Target43 constants=67 theoremEntries=0
+MODULE Broadcast.Batch43_00 constants=90 theoremEntries=90
+MODULE Broadcast.Batch43_01 constants=72 theoremEntries=72
+MODULE Broadcast.Batch43_02 constants=116 theoremEntries=116
+MODULE Broadcast.Batch43_03 constants=88 theoremEntries=88
+MODULE Broadcast.Batch43_04 constants=76 theoremEntries=76
+MODULE Broadcast.Batch43_05 constants=72 theoremEntries=72
+MODULE Broadcast.Batch43_06 constants=76 theoremEntries=76
+MODULE Broadcast.Batch43_07 constants=80 theoremEntries=80
+MODULE Broadcast.Batch43_08 constants=98 theoremEntries=98
+MODULE Broadcast.Batch43_09 constants=88 theoremEntries=88
+MODULE Broadcast.Batch43_10 constants=92 theoremEntries=92
+MODULE Broadcast.Batch43_11 constants=90 theoremEntries=90
+MODULE Broadcast.Batch43_12 constants=98 theoremEntries=98
+MODULE Broadcast.Batch43_13 constants=112 theoremEntries=112
+MODULE Broadcast.Batch43_14 constants=144 theoremEntries=144
+MODULE Broadcast.Batch43_15 constants=234 theoremEntries=234
+MODULE Broadcast.Canonical43 constants=82 theoremEntries=82
+MODULE Broadcast.Target44 constants=6 theoremEntries=0
+MODULE Broadcast.Batch44_00 constants=104 theoremEntries=104
+MODULE Broadcast.Batch44_01 constants=134 theoremEntries=134
+MODULE Broadcast.Batch44_02 constants=204 theoremEntries=204
+MODULE Broadcast.Canonical44 constants=24 theoremEntries=24
+MODULE Broadcast.Sites4 constants=4 theoremEntries=4
+MODULE Broadcast.Exact4 constants=17 theoremEntries=17
+MODULE Broadcast.Pristine constants=53 theoremEntries=53
+MODULE Broadcast.Quadrant constants=44 theoremEntries=44
+MODULE Broadcast.Rotation constants=42 theoremEntries=37
+MODULE Broadcast.Periods constants=21 theoremEntries=17
+MODULE Broadcast.GridLattice constants=28 theoremEntries=25
+MODULE Broadcast.Models constants=24 theoremEntries=22
+MODULE Broadcast.ClassLong constants=9 theoremEntries=9
+MODULE Broadcast.CrossRule constants=34 theoremEntries=24
+MODULE Broadcast.Stripes constants=36 theoremEntries=33
+MODULE Broadcast.Diagonal constants=53 theoremEntries=51
+MODULE Broadcast.ClassTwo constants=26 theoremEntries=26
+MODULE Broadcast.Dilate constants=20 theoremEntries=11
+MODULE Broadcast.Peel constants=31 theoremEntries=26
+MODULE Broadcast.Slices constants=27 theoremEntries=23
+MODULE Broadcast.Extreme constants=32 theoremEntries=30
+MODULE Broadcast.Slab constants=16 theoremEntries=15
+MODULE Broadcast.FirstPeriod constants=32 theoremEntries=29
+MODULE Broadcast.Torus constants=36 theoremEntries=28
+MODULE Broadcast.Spectral constants=19 theoremEntries=13
+MODULE Broadcast.Lines constants=18 theoremEntries=14
+MODULE Broadcast.Wave constants=36 theoremEntries=30
+MODULE Broadcast.Probe constants=21 theoremEntries=18
+MODULE Broadcast.Moments constants=15 theoremEntries=14
+MODULE Broadcast.Conjugates constants=3 theoremEntries=3
+MODULE Broadcast.Nonzero constants=8 theoremEntries=8
+MODULE Broadcast.Unbalanced constants=6 theoremEntries=6
+MODULE Broadcast.PowerMap constants=14 theoremEntries=12
+MODULE Broadcast.Sine constants=12 theoremEntries=10
+MODULE Broadcast.Angles constants=37 theoremEntries=34
+MODULE Broadcast.Peak constants=32 theoremEntries=30
+MODULE Broadcast.Orders constants=26 theoremEntries=26
+MODULE Broadcast.Distinct constants=37 theoremEntries=37
+MODULE Broadcast.ExactD constants=16 theoremEntries=13
+MODULE Broadcast.Claims constants=5 theoremEntries=4
+MODULE Broadcast.SliceVolume constants=22 theoremEntries=17
+MODULE Broadcast.LevelArea constants=14 theoremEntries=10
+MODULE Broadcast.Inscribed constants=8 theoremEntries=6
+MODULE Broadcast.Unfold constants=14 theoremEntries=13
+MODULE Broadcast.Covolume constants=3 theoremEntries=3
+MODULE Broadcast.Symmetry constants=46 theoremEntries=25
+MODULE Broadcast.Primitive constants=12 theoremEntries=11
+MODULE Broadcast.Reduction constants=24 theoremEntries=16
+MODULE Broadcast.Tests constants=49 theoremEntries=32
+MODULE Broadcast.Exclude constants=5 theoremEntries=5
+MODULE Broadcast.ShortSpan constants=8 theoremEntries=8
+MODULE Broadcast.Vertical constants=6 theoremEntries=6
+MODULE Broadcast.Halfway constants=4 theoremEntries=4
+MODULE Broadcast.Extra constants=10 theoremEntries=9
+MODULE Broadcast.Center constants=9 theoremEntries=9
+MODULE Broadcast.Rigid constants=17 theoremEntries=14
+MODULE Broadcast.Linear constants=110 theoremEntries=41
+PARTIAL Broadcast.DualCone Broadcast.Linear.takeOne._unsafe_rec
+PARTIAL Broadcast.DualCone Broadcast.Linear.mix._unsafe_rec
+PARTIAL Broadcast.DualCone Broadcast.Linear.check._unsafe_rec
+MODULE Broadcast.DualCone constants=83 theoremEntries=38
+MODULE Broadcast.Patches constants=67 theoremEntries=20
+MODULE Broadcast.Alternate constants=19 theoremEntries=18
+MODULE Broadcast.Charts constants=4 theoremEntries=0
+MODULE Broadcast.CertG constants=3 theoremEntries=2
+MODULE Broadcast.CertI constants=3 theoremEntries=2
+MODULE Broadcast.CertH00 constants=3 theoremEntries=2
+MODULE Broadcast.CertH01 constants=3 theoremEntries=2
+MODULE Broadcast.CertH10 constants=3 theoremEntries=2
+MODULE Broadcast.CertH11 constants=3 theoremEntries=2
+MODULE Broadcast.CertF constants=3 theoremEntries=2
+MODULE Broadcast.Realize constants=8 theoremEntries=8
+MODULE Broadcast.Boxes constants=10 theoremEntries=10
+MODULE Broadcast.Switch constants=15 theoremEntries=13
+MODULE Broadcast.Translate constants=22 theoremEntries=21
+MODULE Broadcast.Single constants=14 theoremEntries=10
+MODULE Broadcast.ExactE constants=8 theoremEntries=7
+MODULE Broadcast.Pair constants=25 theoremEntries=18
+MODULE Broadcast.Presentation constants=40 theoremEntries=27
+MODULE Broadcast.FamilyF constants=34 theoremEntries=24
+MODULE Broadcast.GridPair constants=16 theoremEntries=11
+MODULE Broadcast.DiagonalPair constants=41 theoremEntries=32
+MODULE Broadcast.ExactF constants=27 theoremEntries=25
+MODULE Broadcast.FamilyH constants=21 theoremEntries=17
+MODULE Broadcast.Indices constants=68 theoremEntries=47
+MODULE Broadcast.Double constants=33 theoremEntries=30
+MODULE Broadcast.Residues constants=32 theoremEntries=30
+MODULE Broadcast.Coordinates constants=53 theoremEntries=36
+MODULE Broadcast.Normalize constants=21 theoremEntries=19
+MODULE Broadcast.Probes constants=42 theoremEntries=26
+MODULE Broadcast.Rectangle constants=14 theoremEntries=11
+MODULE Broadcast.Nine constants=40 theoremEntries=40
+MODULE Broadcast.BranchG constants=41 theoremEntries=31
+MODULE Broadcast.AttainG constants=12 theoremEntries=12
+MODULE Broadcast.Bill constants=18 theoremEntries=15
+MODULE Broadcast.Lens constants=51 theoremEntries=46
+MODULE Broadcast.PairBound constants=16 theoremEntries=13
+MODULE Broadcast.DemandTwo constants=31 theoremEntries=31
+MODULE Broadcast.Tails constants=20 theoremEntries=17
+MODULE Broadcast.CompassG constants=35 theoremEntries=34
+MODULE Broadcast.CornerG constants=41 theoremEntries=41
+MODULE Broadcast.RayG constants=50 theoremEntries=43
+MODULE Broadcast.RayArea constants=15 theoremEntries=15
+MODULE Broadcast.Projections constants=30 theoremEntries=29
+PARTIAL Broadcast.Middle Broadcast.Grid.Index.total._unsafe_rec
+MODULE Broadcast.Middle constants=35 theoremEntries=26
+MODULE Broadcast.FirstOpt constants=29 theoremEntries=25
+MODULE Broadcast.SecondOpt constants=53 theoremEntries=45
+MODULE Broadcast.CloseG constants=17 theoremEntries=16
+MODULE Broadcast.Inverse constants=22 theoremEntries=16
+MODULE Broadcast.Sieve constants=21 theoremEntries=15
+MODULE Broadcast.Rolled constants=16 theoremEntries=16
+MODULE Broadcast.Winners constants=18 theoremEntries=17
+MODULE Broadcast.GridOrbit constants=10 theoremEntries=7
+MODULE Broadcast.Sweep constants=17 theoremEntries=17
+MODULE Broadcast.ExactG constants=8 theoremEntries=7
+MODULE Broadcast.ExactH constants=13 theoremEntries=12
+MODULE Broadcast.Standard constants=14 theoremEntries=12
+MODULE Broadcast.Orient constants=9 theoremEntries=7
+PARTIAL Broadcast.Rounding Broadcast.Grid.Index.pick._unsafe_rec
+MODULE Broadcast.Rounding constants=23 theoremEntries=15
+MODULE Broadcast.Scores constants=43 theoremEntries=31
+MODULE Broadcast.SmallI constants=13 theoremEntries=4
+MODULE Broadcast.TallI constants=11 theoremEntries=11
+MODULE Broadcast.DivisorCount constants=20 theoremEntries=17
+MODULE Broadcast.Exclusion constants=19 theoremEntries=14
+PARTIAL Broadcast.OddPrimes Broadcast.Grid.Index.Avoid.floorProduct._unsafe_rec
+PARTIAL Broadcast.OddPrimes Broadcast.Grid.Index.Avoid.worst._unsafe_rec
+MODULE Broadcast.OddPrimes constants=39 theoremEntries=26
+MODULE Broadcast.CoprimeGap constants=20 theoremEntries=19
+MODULE Broadcast.TinyLoss constants=20 theoremEntries=16
+MODULE Broadcast.Debt constants=25 theoremEntries=25
+MODULE Broadcast.FirstI constants=35 theoremEntries=35
+MODULE Broadcast.LowerI constants=11 theoremEntries=11
+MODULE Broadcast.SecondI constants=12 theoremEntries=12
+MODULE Broadcast.ThirdI constants=16 theoremEntries=15
+MODULE Broadcast.ExactI constants=5 theoremEntries=5
+MODULE Broadcast.Survive constants=27 theoremEntries=25
+MODULE Broadcast.ResiduesI constants=12 theoremEntries=11
+MODULE Broadcast.Lead constants=21 theoremEntries=21
+MODULE Broadcast.ClassesI constants=20 theoremEntries=19
+MODULE Broadcast.Slack constants=15 theoremEntries=8
+MODULE Broadcast.CornerSteps constants=44 theoremEntries=41
+MODULE Broadcast.CornerNet constants=32 theoremEntries=18
+MODULE Broadcast.NetRigidity constants=7 theoremEntries=7
+MODULE Broadcast.PositiveCopies constants=3 theoremEntries=3
+MODULE Broadcast.ExactWindow constants=30 theoremEntries=23
+MODULE Broadcast.GridEdges constants=44 theoremEntries=37
+MODULE Broadcast.GridClassA constants=17 theoremEntries=15
+MODULE Broadcast.PlaneCopies constants=32 theoremEntries=18
+MODULE Broadcast.MeshSlack constants=23 theoremEntries=16
+MODULE Broadcast.PlaneSpacing constants=10 theoremEntries=9
+MODULE Broadcast.NearWidths constants=23 theoremEntries=17
+MODULE Broadcast.MeshSteps constants=8 theoremEntries=7
+MODULE Broadcast.PlaneClassA constants=8 theoremEntries=7
+MODULE Broadcast.Margin constants=8 theoremEntries=8
+MODULE Broadcast.Discharge constants=31 theoremEntries=14
+PARTIAL Broadcast.Snap Broadcast.Packed.Dict.every._unsafe_rec
+MODULE Broadcast.Snap constants=43 theoremEntries=31
+MODULE Broadcast.Adjacent constants=53 theoremEntries=18
+PARTIAL Broadcast.Bonds Broadcast.Packed.mismatch._unsafe_rec
+MODULE Broadcast.Bonds constants=70 theoremEntries=27
+MODULE Broadcast.LocalWalk constants=22 theoremEntries=20
+MODULE Broadcast.Filters constants=25 theoremEntries=7
+MODULE Broadcast.Stencil constants=29 theoremEntries=22
+MODULE Broadcast.TightLoad constants=9 theoremEntries=6
+MODULE Broadcast.Forbidden constants=37 theoremEntries=29
+MODULE Broadcast.Culling constants=11 theoremEntries=6
+PARTIAL Broadcast.DirectCull Broadcast.Packed.alignedCull._unsafe_rec
+MODULE Broadcast.DirectCull constants=17 theoremEntries=10
+MODULE Broadcast.Cull43 constants=20 theoremEntries=9
+MODULE Broadcast.Prune43 constants=8 theoremEntries=2
+MODULE Broadcast.Bonds43 constants=11 theoremEntries=4
+MODULE Broadcast.Cull44 constants=18 theoremEntries=9
+MODULE Broadcast.Prune44 constants=21 theoremEntries=2
+MODULE Broadcast.Bonds44 constants=19 theoremEntries=4
+MODULE Broadcast.ShortTight constants=8 theoremEntries=4
+MODULE Broadcast.Move constants=31 theoremEntries=31
+PARTIAL Broadcast.WalkTable Broadcast.Packed.checkHops._unsafe_rec
+MODULE Broadcast.WalkTable constants=23 theoremEntries=14
+MODULE Broadcast.Determined constants=22 theoremEntries=14
+MODULE Broadcast.Templates constants=30 theoremEntries=12
+MODULE Broadcast.Prototype constants=41 theoremEntries=35
+MODULE Broadcast.Walk43 constants=4 theoremEntries=3
+MODULE Broadcast.Gallery43 constants=9 theoremEntries=7
+MODULE Broadcast.Walk44 constants=4 theoremEntries=3
+MODULE Broadcast.Gallery44 constants=7 theoremEntries=5
+MODULE Broadcast.Prune34 constants=76 theoremEntries=70
+MODULE Broadcast.Bonds34 constants=32 theoremEntries=6
+MODULE Broadcast.Walk34 constants=4 theoremEntries=3
+MODULE Broadcast.Gallery34 constants=7 theoremEntries=5
+MODULE Broadcast.TightThree constants=7 theoremEntries=5
+MODULE Broadcast.Fixed constants=5 theoremEntries=4
+MODULE Broadcast.Centers constants=15 theoremEntries=14
+MODULE Broadcast.Prune33 constants=81 theoremEntries=72
+MODULE Broadcast.Bonds33 constants=42 theoremEntries=10
+MODULE Broadcast.Walk33 constants=4 theoremEntries=3
+MODULE Broadcast.Gallery33 constants=9 theoremEntries=7
+MODULE Broadcast.Stability constants=10 theoremEntries=10
+MODULE Broadcast.Relations constants=12 theoremEntries=8
+MODULE Broadcast.Crossing constants=16 theoremEntries=13
+MODULE Broadcast.Directions constants=23 theoremEntries=16
+MODULE Broadcast.LayerSteps constants=23 theoremEntries=14
+MODULE Broadcast.ChainRules constants=13 theoremEntries=12
+MODULE Broadcast.Families constants=12 theoremEntries=7
+MODULE Broadcast.AxialRules constants=18 theoremEntries=16
+MODULE Broadcast.Alternating constants=22 theoremEntries=14
+MODULE Broadcast.PairForm constants=7 theoremEntries=7
+MODULE Broadcast.FreeCover constants=35 theoremEntries=33
+MODULE Broadcast.LevelCount constants=10 theoremEntries=9
+MODULE Broadcast.FreeDensity constants=42 theoremEntries=42
+MODULE Broadcast.PhaseShift constants=18 theoremEntries=15
+MODULE Broadcast.Transverse constants=25 theoremEntries=25
+MODULE Broadcast.FreeClass constants=11 theoremEntries=11
+MODULE Broadcast.ExactB constants=7 theoremEntries=5
+MODULE Broadcast.FiniteGrid constants=32 theoremEntries=28
+MODULE Broadcast.CornerData constants=6 theoremEntries=0
+MODULE Broadcast.Rim constants=37 theoremEntries=28
+MODULE Broadcast.RimSize constants=4 theoremEntries=0
+MODULE Broadcast.PriceRim constants=24 theoremEntries=24
+MODULE Broadcast.RimTest constants=3 theoremEntries=0
+MODULE Broadcast.Truncate constants=25 theoremEntries=24
+MODULE Broadcast.RimProof constants=9 theoremEntries=9
+MODULE Broadcast.RimCover constants=19 theoremEntries=17
+MODULE Broadcast.Insertion constants=47 theoremEntries=45
+MODULE Broadcast.Growth constants=20 theoremEntries=20
+MODULE Broadcast.RectUpper constants=16 theoremEntries=16
+MODULE Broadcast.Rates constants=1960 theoremEntries=3
+PARTIAL Broadcast.EdgeState Broadcast.Board.EdgeCost.trimTree._unsafe_rec
+PARTIAL Broadcast.EdgeState Broadcast.Board.EdgeCost.verify._unsafe_rec
+MODULE Broadcast.EdgeState constants=40 theoremEntries=7
+MODULE Broadcast.Trim constants=22 theoremEntries=20
+MODULE Broadcast.Levels constants=26 theoremEntries=16
+PARTIAL Broadcast.Reindex Broadcast.Board.EdgeCost.matchesTree._unsafe_rec
+PARTIAL Broadcast.Reindex Broadcast.Board.EdgeCost.fixed._unsafe_rec
+MODULE Broadcast.Reindex constants=53 theoremEntries=36
+MODULE Broadcast.TwistFees constants=98 theoremEntries=97
+MODULE Broadcast.Admissible constants=21 theoremEntries=21
+MODULE Broadcast.EdgeFrame constants=61 theoremEntries=35
+PARTIAL Broadcast.Twin Broadcast.Board.EdgeCost.mark._unsafe_rec
+PARTIAL Broadcast.Twin Broadcast.Board.EdgeCost.paired._unsafe_rec
+MODULE Broadcast.Twin constants=50 theoremEntries=30
+MODULE Broadcast.TwinData constants=25 theoremEntries=25
+MODULE Broadcast.BalanceData constants=24 theoremEntries=22
+MODULE Broadcast.EdgeNet constants=20 theoremEntries=15
+MODULE Broadcast.CapFrame constants=37 theoremEntries=36
+MODULE Broadcast.DeepFrame constants=13 theoremEntries=13
+MODULE Broadcast.EdgeShift constants=25 theoremEntries=22
+MODULE Broadcast.EdgeFlows constants=17 theoremEntries=16
+MODULE Broadcast.EdgeCount constants=26 theoremEntries=24
+MODULE Broadcast.Depth00 constants=2 theoremEntries=2
+PARTIAL Broadcast.EdgePath Broadcast.Board.EdgeCost.descend._unsafe_rec
+MODULE Broadcast.EdgePath constants=18 theoremEntries=10
+MODULE Broadcast.Depth10 constants=3 theoremEntries=3
+MODULE Broadcast.Depth20 constants=11 theoremEntries=11
+MODULE Broadcast.Depth30 constants=27 theoremEntries=27
+MODULE Broadcast.Depth40 constants=35 theoremEntries=35
+MODULE Broadcast.Depth11 constants=3 theoremEntries=3
+MODULE Broadcast.Depth21 constants=11 theoremEntries=11
+MODULE Broadcast.Depth31 constants=31 theoremEntries=31
+MODULE Broadcast.Depth41 constants=39 theoremEntries=39
+MODULE Broadcast.Depth22 constants=31 theoremEntries=31
+MODULE Broadcast.Depth32 constants=79 theoremEntries=79
+MODULE Broadcast.Depth42 constants=133 theoremEntries=133
+MODULE Broadcast.Depth33 constants=258 theoremEntries=258
+MODULE Broadcast.Depth43 constants=379 theoremEntries=379
+MODULE Broadcast.RectLower constants=11 theoremEntries=11
+MODULE Broadcast.GridReduction constants=21 theoremEntries=18
+MODULE Broadcast.Receipts constants=24 theoremEntries=22
+MODULE Broadcast.StripDifference constants=53 theoremEntries=43
+MODULE Broadcast.BoxDifference constants=36 theoremEntries=34
+PARTIAL Broadcast.Threshold Broadcast.Threshold.doubleTo._unsafe_rec
+PARTIAL Broadcast.Threshold Broadcast.Threshold.binary._unsafe_rec
+MODULE Broadcast.Threshold constants=29 theoremEntries=22
+MODULE Broadcast.ZeroExcess constants=10 theoremEntries=8
+MODULE Broadcast.StripCount constants=21 theoremEntries=19
+MODULE Broadcast.RawArithmetic constants=26 theoremEntries=26
+MODULE Broadcast.Restore constants=17 theoremEntries=14
+MODULE Broadcast.InverseStrength constants=32 theoremEntries=24
+MODULE Broadcast.PhaseSignal constants=41 theoremEntries=34
+MODULE Broadcast.ShellTable constants=30 theoremEntries=27
+PARTIAL Broadcast.Rows Broadcast.Grid.Inverse.run._unsafe_rec
+MODULE Broadcast.Rows constants=59 theoremEntries=21
+MODULE Broadcast.PeriodicAlgorithm constants=10 theoremEntries=8
+MODULE Broadcast.FixedPattern constants=16 theoremEntries=16
+MODULE Broadcast.DemandOne constants=18 theoremEntries=16
+MODULE Broadcast.RawCriterion constants=6 theoremEntries=6
+MODULE Broadcast.Lossless constants=32 theoremEntries=25
+MODULE Broadcast.ShellPair constants=19 theoremEntries=19
+MODULE Broadcast.StrictCap constants=22 theoremEntries=22
+MODULE Broadcast.Comparisons constants=19 theoremEntries=19
+MODULE Broadcast.CellsLimit constants=15 theoremEntries=13
+MODULE Broadcast.PeriodicLimit constants=6 theoremEntries=6
+MODULE Broadcast.PlaneReduction constants=24 theoremEntries=20
+MODULE Broadcast.Ambient constants=7 theoremEntries=5
+MODULE Broadcast.Scaling constants=12 theoremEntries=11
+MODULE Broadcast.Signals constants=11 theoremEntries=11
+MODULE Broadcast.RealBounds constants=7 theoremEntries=7
+MODULE Broadcast.StandardLong constants=35 theoremEntries=34
+MODULE Broadcast.StandardSmall constants=17 theoremEntries=17
+MODULE Broadcast.Slope constants=17 theoremEntries=12
+MODULE Broadcast.SlopeExamples constants=4 theoremEntries=4
+MODULE Broadcast.Partition constants=17 theoremEntries=16
+MODULE Broadcast.PeriodBoard constants=26 theoremEntries=21
+MODULE Broadcast.Perimeter constants=46 theoremEntries=42
+MODULE Broadcast.SplitClasses constants=24 theoremEntries=23
+MODULE Broadcast.ScoreLimits constants=17 theoremEntries=17
+MODULE Broadcast.Leading constants=16 theoremEntries=16
+MODULE Broadcast.Lane constants=33 theoremEntries=32
+PARTIAL Broadcast.PortCore Broadcast.Quarter.screen._unsafe_rec
+PARTIAL Broadcast.PortCore Broadcast.Quarter.Scale.bounded._unsafe_rec
+PARTIAL Broadcast.PortCore Broadcast.Quarter.Scale.top._unsafe_rec
+PARTIAL Broadcast.PortCore Broadcast.Quarter.Scale.sorted._unsafe_rec
+PARTIAL Broadcast.PortCore Broadcast.Quarter.Scale.read._unsafe_rec
+MODULE Broadcast.PortCore constants=73 theoremEntries=10
+MODULE Broadcast.PortData constants=93 theoremEntries=0
+PARTIAL Broadcast.QuarterCalc Broadcast.Quarter.offered._unsafe_rec
+PARTIAL Broadcast.QuarterCalc Broadcast.Quarter.subcases._unsafe_rec
+PARTIAL Broadcast.QuarterCalc Broadcast.Quarter.bySize._unsafe_rec
+PARTIAL Broadcast.QuarterCalc Broadcast.Quarter.dfs._unsafe_rec
+MODULE Broadcast.QuarterCalc constants=69 theoremEntries=0
+MODULE Broadcast.LaneSet constants=22 theoremEntries=20
+MODULE Broadcast.QuarterField constants=60 theoremEntries=56
+MODULE Broadcast.CornerConv constants=41 theoremEntries=37
+MODULE Broadcast.Deficits constants=34 theoremEntries=28
+MODULE Broadcast.Useful constants=36 theoremEntries=34
+MODULE Broadcast.Expense constants=21 theoremEntries=19
+MODULE Broadcast.PortLaw constants=47 theoremEntries=44
+MODULE Broadcast.Live constants=29 theoremEntries=17
+MODULE Broadcast.Pick constants=13 theoremEntries=13
+MODULE Broadcast.Required constants=22 theoremEntries=20
+PARTIAL Broadcast.QuarterPath Broadcast.Quarter.trail._unsafe_rec
+MODULE Broadcast.QuarterPath constants=64 theoremEntries=32
+PARTIAL Broadcast.QuarterRefine Broadcast.Quarter.dfsAt._unsafe_rec
+PARTIAL Broadcast.QuarterRefine Broadcast.Quarter.byCount._unsafe_rec
+MODULE Broadcast.QuarterRefine constants=91 theoremEntries=42
+MODULE Broadcast.Offers constants=26 theoremEntries=24
+MODULE Broadcast.Settlement constants=5 theoremEntries=5
+MODULE Broadcast.SecondRows constants=31 theoremEntries=29
+MODULE Broadcast.QuarterSound constants=8 theoremEntries=8
+MODULE Broadcast.QuarterBoard constants=61 theoremEntries=49
+MODULE Broadcast.QuarterCost constants=26 theoremEntries=23
+MODULE Broadcast.QuarterJoin constants=15 theoremEntries=12
+MODULE Broadcast.SquareBlock000 constants=74 theoremEntries=74
+MODULE Broadcast.SquareBlock001 constants=784 theoremEntries=784
+MODULE Broadcast.SquareBlock002 constants=942 theoremEntries=942
+MODULE Broadcast.SquareBlock003 constants=928 theoremEntries=928
+MODULE Broadcast.SquareBlock004 constants=984 theoremEntries=984
+MODULE Broadcast.SquareBlock005 constants=878 theoremEntries=878
+MODULE Broadcast.SquareBlock006 constants=980 theoremEntries=980
+MODULE Broadcast.SquareBlock007 constants=1054 theoremEntries=1054
+MODULE Broadcast.SquareBlock008 constants=1012 theoremEntries=1012
+MODULE Broadcast.SquareBlock009 constants=1146 theoremEntries=1146
+MODULE Broadcast.SquareBlock010 constants=1094 theoremEntries=1094
+MODULE Broadcast.SquareBlock011 constants=1522 theoremEntries=1522
+MODULE Broadcast.SquareBlock012 constants=910 theoremEntries=910
+MODULE Broadcast.SquareBlock013 constants=914 theoremEntries=914
+MODULE Broadcast.SquareBlock014 constants=1056 theoremEntries=1056
+MODULE Broadcast.SquareBlock015 constants=960 theoremEntries=960
+MODULE Broadcast.SquareBlock016 constants=916 theoremEntries=916
+MODULE Broadcast.SquareBlock017 constants=1258 theoremEntries=1258
+MODULE Broadcast.SquareBlock018 constants=1236 theoremEntries=1236
+MODULE Broadcast.SquareBlock019 constants=1344 theoremEntries=1344
+MODULE Broadcast.SquareBlock020 constants=1170 theoremEntries=1170
+MODULE Broadcast.SquareBlock021 constants=1058 theoremEntries=1058
+MODULE Broadcast.SquareBlock022 constants=944 theoremEntries=944
+MODULE Broadcast.SquareBlock023 constants=1092 theoremEntries=1092
+MODULE Broadcast.SquareBlock024 constants=978 theoremEntries=978
+MODULE Broadcast.SquareBlock025 constants=1000 theoremEntries=1000
+MODULE Broadcast.SquareBlock026 constants=900 theoremEntries=900
+MODULE Broadcast.SquareBlock027 constants=954 theoremEntries=954
+MODULE Broadcast.SquareBlock028 constants=832 theoremEntries=832
+MODULE Broadcast.SquareBlock029 constants=850 theoremEntries=850
+MODULE Broadcast.SquareBlock030 constants=1150 theoremEntries=1150
+MODULE Broadcast.SquareBlock031 constants=922 theoremEntries=922
+MODULE Broadcast.SquareBlock032 constants=1044 theoremEntries=1044
+MODULE Broadcast.SquareBlock033 constants=1168 theoremEntries=1168
+MODULE Broadcast.SquareBlock034 constants=854 theoremEntries=854
+MODULE Broadcast.SquareBlock035 constants=1060 theoremEntries=1060
+MODULE Broadcast.SquareBlock036 constants=1076 theoremEntries=1076
+MODULE Broadcast.SquareBlock037 constants=1090 theoremEntries=1090
+MODULE Broadcast.SquareBlock038 constants=992 theoremEntries=992
+MODULE Broadcast.SquareBlock039 constants=1188 theoremEntries=1188
+MODULE Broadcast.SquareBlock040 constants=996 theoremEntries=996
+MODULE Broadcast.SquareBlock041 constants=1360 theoremEntries=1360
+MODULE Broadcast.SquareBlock042 constants=1088 theoremEntries=1088
+MODULE Broadcast.SquareBlock043 constants=1356 theoremEntries=1356
+MODULE Broadcast.SquareBlock044 constants=1234 theoremEntries=1234
+MODULE Broadcast.SquareBlock045 constants=1268 theoremEntries=1268
+MODULE Broadcast.SquareBlock046 constants=1170 theoremEntries=1170
+MODULE Broadcast.SquareBlock047 constants=1136 theoremEntries=1136
+MODULE Broadcast.SquareBlock048 constants=1022 theoremEntries=1022
+MODULE Broadcast.SquareBlock049 constants=1040 theoremEntries=1040
+MODULE Broadcast.SquareBlock050 constants=1132 theoremEntries=1132
+MODULE Broadcast.SquareBlock051 constants=1102 theoremEntries=1102
+MODULE Broadcast.SquareBlock052 constants=1120 theoremEntries=1120
+MODULE Broadcast.SquareBlock053 constants=1146 theoremEntries=1146
+MODULE Broadcast.SquareBlock054 constants=1104 theoremEntries=1104
+MODULE Broadcast.SquareBlock055 constants=1088 theoremEntries=1088
+MODULE Broadcast.SquareBlock056 constants=1264 theoremEntries=1264
+MODULE Broadcast.SquareBlock057 constants=1050 theoremEntries=1050
+MODULE Broadcast.SquareBlock058 constants=1286 theoremEntries=1286
+MODULE Broadcast.SquareBlock059 constants=1422 theoremEntries=1422
+MODULE Broadcast.SquareBlock060 constants=1074 theoremEntries=1074
+MODULE Broadcast.SquareBlock061 constants=1106 theoremEntries=1106
+MODULE Broadcast.SquareBlock062 constants=1210 theoremEntries=1210
+MODULE Broadcast.SquareBlock063 constants=1056 theoremEntries=1056
+MODULE Broadcast.SquareBlock064 constants=1202 theoremEntries=1202
+MODULE Broadcast.SquareBlock065 constants=1312 theoremEntries=1312
+MODULE Broadcast.SquareBlock066 constants=1256 theoremEntries=1256
+MODULE Broadcast.SquareBlock067 constants=1186 theoremEntries=1186
+MODULE Broadcast.SquareBlock068 constants=1320 theoremEntries=1320
+MODULE Broadcast.SquareBlock069 constants=1114 theoremEntries=1114
+MODULE Broadcast.SquareBlock070 constants=1096 theoremEntries=1096
+MODULE Broadcast.SquareBlock071 constants=968 theoremEntries=968
+MODULE Broadcast.SquareBlock072 constants=1150 theoremEntries=1150
+MODULE Broadcast.SquareBlock073 constants=1288 theoremEntries=1288
+MODULE Broadcast.SquareBlock074 constants=1236 theoremEntries=1236
+MODULE Broadcast.SquareBlock075 constants=1034 theoremEntries=1034
+MODULE Broadcast.SquareBlock076 constants=1012 theoremEntries=1012
+MODULE Broadcast.SquareBlock077 constants=1174 theoremEntries=1174
+MODULE Broadcast.SquareBlock078 constants=926 theoremEntries=926
+MODULE Broadcast.SquareBlock079 constants=492 theoremEntries=492
+MODULE Broadcast.QuarterChecked constants=3300 theoremEntries=3300
+MODULE Broadcast.ExactC constants=2 theoremEntries=2
+MODULE Broadcast.Count33 constants=42 theoremEntries=30
+MODULE Broadcast.Results constants=11 theoremEntries=10
+MODULE Broadcast.ResultC constants=1 theoremEntries=1
+MODULE Broadcast.QuarterRegression constants=2 theoremEntries=2
+MODULE Broadcast.Original constants=27 theoremEntries=2
+MODULE Broadcast.OriginalModels constants=30 theoremEntries=30
+MODULE Broadcast.TorusLines constants=42 theoremEntries=33
+MODULE Broadcast.OriginalValues constants=22 theoremEntries=21
+MODULE Broadcast.OriginalLattices constants=29 theoremEntries=23
+MODULE Broadcast.OriginalStandard constants=29 theoremEntries=27
+MODULE Broadcast.OriginalComparisons constants=12 theoremEntries=12
+MODULE Broadcast.OriginalC constants=1 theoremEntries=1
+MODULE Broadcast.SmallSignals constants=24 theoremEntries=23
+MODULE Broadcast.RawTwo constants=12 theoremEntries=12
+MODULE Broadcast.LineCounts constants=18 theoremEntries=16
+MODULE Broadcast.FiniteLines constants=9 theoremEntries=8
+MODULE Broadcast.OneMore constants=8 theoremEntries=8
+MODULE Broadcast.ListedCount constants=34 theoremEntries=25
+MODULE Broadcast.SmallCensus constants=13 theoremEntries=10
+MODULE Broadcast.SmallComparison constants=17 theoremEntries=13
+MODULE Broadcast.StandardCensus constants=14 theoremEntries=13
+PARTIAL Broadcast.SearchTrace Broadcast.Threshold.bisect._unsafe_rec
+PARTIAL Broadcast.SearchTrace Broadcast.Threshold.expand._unsafe_rec
+MODULE Broadcast.SearchTrace constants=27 theoremEntries=19
+PARTIAL Broadcast.InverseCost Broadcast.Grid.Inverse.counted._unsafe_rec
+MODULE Broadcast.InverseCost constants=34 theoremEntries=24
+MODULE Broadcast.ReadBits constants=7 theoremEntries=7
+MODULE Broadcast.ProbeRegression constants=8 theoremEntries=8
+MODULE Broadcast.Hermite constants=46 theoremEntries=25
+MODULE Broadcast.HermiteQuotient constants=16 theoremEntries=13
+PARTIAL Broadcast.HermiteTest Broadcast.Grid.Hermite.offsets._unsafe_rec
+MODULE Broadcast.HermiteTest constants=35 theoremEntries=27
+MODULE Broadcast.HermiteSpacing constants=13 theoremEntries=11
+MODULE Broadcast.HermiteRange constants=24 theoremEntries=20
+MODULE Broadcast.HermiteOpt constants=12 theoremEntries=7
+MODULE Broadcast.HermiteCases constants=6 theoremEntries=4
+MODULE Broadcast.HermiteValues constants=5 theoremEntries=5
+MODULE Broadcast.HermiteBand constants=5 theoremEntries=4
+PARTIAL Broadcast.HermiteFailures Broadcast.Grid.Hermite.cross._unsafe_rec
+MODULE Broadcast.HermiteFailures constants=26 theoremEntries=16
+MODULE Broadcast.HermiteEight constants=6 theoremEntries=5
+MODULE Broadcast.HermiteNine constants=5 theoremEntries=4
+MODULE Broadcast.HermiteSize constants=10 theoremEntries=9
+MODULE Broadcast constants=0 theoremEntries=0
+TABLES 551 entries=113491 theorems=103446 privateTheorems=90266 partial=69 unsafe=0
+DEPENDENCIES 170787 raw=[Quot.sound, Classical.choice, propext] cached=[Quot.sound, Classical.choice, propext]
+INVENTORY OK
+USES Broadcast.Paper.A Broadcast.Area Broadcast.BranchG Broadcast.CompassG Broadcast.Coordinates Broadcast.CornerNet Broadcast.CornerSteps Broadcast.Corners Broadcast.ExactWindow Broadcast.FirstOpt Broadcast.Frame Broadcast.Gap Broadcast.Grid Broadcast.GridClassA Broadcast.GridEdges Broadcast.GridGap Broadcast.GridLattice Broadcast.GridOrbit Broadcast.GridPair Broadcast.Groups Broadcast.Indices Broadcast.Irregular Broadcast.Lattice Broadcast.LongGrid Broadcast.LongPlane Broadcast.Matched Broadcast.MeshSlack Broadcast.MeshSteps Broadcast.Models Broadcast.NearWidths Broadcast.NetRigidity Broadcast.Normalize Broadcast.Overlap Broadcast.Parity Broadcast.Period Broadcast.Periods Broadcast.Pixel Broadcast.Plane Broadcast.PlaneClassA Broadcast.PlaneCopies Broadcast.PlaneSpacing Broadcast.PositiveCopies Broadcast.Primitive Broadcast.Ray Broadcast.Reduction Broadcast.Results Broadcast.Rigid Broadcast.Rooms Broadcast.Rotated Broadcast.Sampling Broadcast.Seams Broadcast.Separation Broadcast.ShortTight Broadcast.SideCosts Broadcast.Single Broadcast.Slack Broadcast.Strip Broadcast.Switch Broadcast.Symmetry Broadcast.Tests Broadcast.Tiling Broadcast.Translate Broadcast.Widths Broadcast.Window Broadcast.Witnesses
+USES Broadcast.Paper.B Broadcast.Accounts Broadcast.Address Broadcast.Adjacent Broadcast.Align33 Broadcast.Align34 Broadcast.Alternating Broadcast.Area Broadcast.Axes Broadcast.AxialRules Broadcast.Balance4 Broadcast.Batch43_00 Broadcast.Batch43_01 Broadcast.Batch43_02 Broadcast.Batch43_03 Broadcast.Batch43_04 Broadcast.Batch43_05 Broadcast.Batch43_06 Broadcast.Batch43_07 Broadcast.Batch43_08 Broadcast.Batch43_09 Broadcast.Batch43_10 Broadcast.Batch43_11 Broadcast.Batch43_12 Broadcast.Batch43_13 Broadcast.Batch43_14 Broadcast.Batch43_15 Broadcast.Batch44_00 Broadcast.Batch44_01 Broadcast.Batch44_02 Broadcast.Bonds Broadcast.Bonds33 Broadcast.Bonds34 Broadcast.Bonds43 Broadcast.Bonds44 Broadcast.Branches Broadcast.Breaks Broadcast.Bridge Broadcast.Canonical43 Broadcast.Canonical44 Broadcast.Centers Broadcast.ChainRules Broadcast.Check33 Broadcast.Check34 Broadcast.ClassLong Broadcast.ClassTwo Broadcast.Compass Broadcast.Convolution Broadcast.Credit Broadcast.CrossRule Broadcast.Crossing Broadcast.Cubes Broadcast.Cull43 Broadcast.Cull44 Broadcast.Culling Broadcast.Cyclic Broadcast.D33 Broadcast.D34 Broadcast.Determined Broadcast.Diagonal Broadcast.DirectCull Broadcast.Directions Broadcast.Discharge Broadcast.Dual Broadcast.Exact33 Broadcast.Exact34 Broadcast.Exact4 Broadcast.ExactB Broadcast.Examples Broadcast.Excess Broadcast.Exchange Broadcast.Extend Broadcast.Families Broadcast.Fields Broadcast.Filters Broadcast.Fixed Broadcast.Forbidden Broadcast.Four3 Broadcast.Four4 Broadcast.FreeClass Broadcast.FreeCover Broadcast.FreeDensity Broadcast.Gallery33 Broadcast.Gallery34 Broadcast.Gallery43 Broadcast.Gallery44 Broadcast.Gap Broadcast.GateData43 Broadcast.GateData44 Broadcast.Gates Broadcast.Grid Broadcast.GridGap Broadcast.GridLattice Broadcast.GridOrbit Broadcast.Income Broadcast.Keys33 Broadcast.Keys34 Broadcast.Lattice Broadcast.LayerSteps Broadcast.LevelCount Broadcast.Links43 Broadcast.Links44 Broadcast.LocalWalk Broadcast.LongSmall Broadcast.LowMasks Broadcast.Major Broadcast.Margin Broadcast.Masked Broadcast.Mass Broadcast.Models Broadcast.Mono4 Broadcast.Motions Broadcast.Move Broadcast.Near Broadcast.Normalize Broadcast.Orbit Broadcast.Packed Broadcast.Packing Broadcast.PairData Broadcast.PairForm Broadcast.Paths Broadcast.Pay33 Broadcast.Pay34 Broadcast.Payments Broadcast.Period Broadcast.Periods Broadcast.PhaseShift Broadcast.Plane Broadcast.PriceData Broadcast.Pristine Broadcast.Prototype Broadcast.Prune33 Broadcast.Prune34 Broadcast.Prune43 Broadcast.Prune44 Broadcast.Quadrant Broadcast.Quiet Broadcast.Rank Broadcast.ReadTree Broadcast.Receiver Broadcast.Relabel Broadcast.Relations Broadcast.Requests Broadcast.Results Broadcast.Review4 Broadcast.Rich Broadcast.Rotated Broadcast.Rotation Broadcast.Settle4 Broadcast.Short Broadcast.ShortTight Broadcast.Sites4 Broadcast.Snap Broadcast.Stability Broadcast.Stamp33 Broadcast.Stamp34 Broadcast.Stamped Broadcast.Stencil Broadcast.Stripes Broadcast.Symmetry Broadcast.Target43 Broadcast.Target44 Broadcast.Templates Broadcast.TightLoad Broadcast.TightThree Broadcast.Tiling Broadcast.Transfer4 Broadcast.Transport Broadcast.Transverse Broadcast.Walk33 Broadcast.Walk34 Broadcast.Walk43 Broadcast.Walk44 Broadcast.WalkTable
+USES Broadcast.Paper.C Broadcast.Admissible Broadcast.Align33 Broadcast.BalanceData Broadcast.Branches Broadcast.Bridge Broadcast.CapFrame Broadcast.Check33 Broadcast.CornerConv Broadcast.CornerData Broadcast.D33 Broadcast.DeepFrame Broadcast.Deficits Broadcast.Depth00 Broadcast.Depth10 Broadcast.Depth11 Broadcast.Depth20 Broadcast.Depth21 Broadcast.Depth22 Broadcast.Depth30 Broadcast.Depth31 Broadcast.Depth32 Broadcast.Depth33 Broadcast.Depth40 Broadcast.Depth41 Broadcast.Depth42 Broadcast.Depth43 Broadcast.Dual Broadcast.EdgeCount Broadcast.EdgeFlows Broadcast.EdgeFrame Broadcast.EdgeNet Broadcast.EdgePath Broadcast.EdgeShift Broadcast.EdgeState Broadcast.ExactC Broadcast.Examples Broadcast.Expense Broadcast.FiniteGrid Broadcast.Grid Broadcast.Growth Broadcast.Insertion Broadcast.Keys33 Broadcast.Lane Broadcast.LaneSet Broadcast.Levels Broadcast.Live Broadcast.Offers Broadcast.Packed Broadcast.Pay33 Broadcast.Payments Broadcast.Pick Broadcast.PortCore Broadcast.PortData Broadcast.PortLaw Broadcast.PriceData Broadcast.PriceRim Broadcast.QuarterBoard Broadcast.QuarterCalc Broadcast.QuarterChecked Broadcast.QuarterCost Broadcast.QuarterField Broadcast.QuarterJoin Broadcast.QuarterPath Broadcast.QuarterRefine Broadcast.QuarterSound Broadcast.Rates Broadcast.RealBounds Broadcast.Receiver Broadcast.RectLower Broadcast.RectUpper Broadcast.Reindex Broadcast.Required Broadcast.ResultC Broadcast.Rim Broadcast.RimCover Broadcast.RimProof Broadcast.RimSize Broadcast.RimTest Broadcast.SecondRows Broadcast.Settlement Broadcast.Short Broadcast.Square Broadcast.SquareBlock000 Broadcast.SquareBlock001 Broadcast.SquareBlock002 Broadcast.SquareBlock003 Broadcast.SquareBlock004 Broadcast.SquareBlock005 Broadcast.SquareBlock006 Broadcast.SquareBlock007 Broadcast.SquareBlock008 Broadcast.SquareBlock009 Broadcast.SquareBlock010 Broadcast.SquareBlock011 Broadcast.SquareBlock012 Broadcast.SquareBlock013 Broadcast.SquareBlock014 Broadcast.SquareBlock015 Broadcast.SquareBlock016 Broadcast.SquareBlock017 Broadcast.SquareBlock018 Broadcast.SquareBlock019 Broadcast.SquareBlock020 Broadcast.SquareBlock021 Broadcast.SquareBlock022 Broadcast.SquareBlock023 Broadcast.SquareBlock024 Broadcast.SquareBlock025 Broadcast.SquareBlock026 Broadcast.SquareBlock027 Broadcast.SquareBlock028 Broadcast.SquareBlock029 Broadcast.SquareBlock030 Broadcast.SquareBlock031 Broadcast.SquareBlock032 Broadcast.SquareBlock033 Broadcast.SquareBlock034 Broadcast.SquareBlock035 Broadcast.SquareBlock036 Broadcast.SquareBlock037 Broadcast.SquareBlock038 Broadcast.SquareBlock039 Broadcast.SquareBlock040 Broadcast.SquareBlock041 Broadcast.SquareBlock042 Broadcast.SquareBlock043 Broadcast.SquareBlock044 Broadcast.SquareBlock045 Broadcast.SquareBlock046 Broadcast.SquareBlock047 Broadcast.SquareBlock048 Broadcast.SquareBlock049 Broadcast.SquareBlock050 Broadcast.SquareBlock051 Broadcast.SquareBlock052 Broadcast.SquareBlock053 Broadcast.SquareBlock054 Broadcast.SquareBlock055 Broadcast.SquareBlock056 Broadcast.SquareBlock057 Broadcast.SquareBlock058 Broadcast.SquareBlock059 Broadcast.SquareBlock060 Broadcast.SquareBlock061 Broadcast.SquareBlock062 Broadcast.SquareBlock063 Broadcast.SquareBlock064 Broadcast.SquareBlock065 Broadcast.SquareBlock066 Broadcast.SquareBlock067 Broadcast.SquareBlock068 Broadcast.SquareBlock069 Broadcast.SquareBlock070 Broadcast.SquareBlock071 Broadcast.SquareBlock072 Broadcast.SquareBlock073 Broadcast.SquareBlock074 Broadcast.SquareBlock075 Broadcast.SquareBlock076 Broadcast.SquareBlock077 Broadcast.SquareBlock078 Broadcast.SquareBlock079 Broadcast.Stamp33 Broadcast.Stamped Broadcast.Trim Broadcast.Truncate Broadcast.Twin Broadcast.TwinData Broadcast.TwistFees Broadcast.Useful
+USES Broadcast.Paper.D Broadcast.Angles Broadcast.Compass Broadcast.Conjugates Broadcast.Dilate Broadcast.Distinct Broadcast.ExactD Broadcast.Extreme Broadcast.FirstPeriod Broadcast.Grid Broadcast.Income Broadcast.Lines Broadcast.Mass Broadcast.Moments Broadcast.Nonzero Broadcast.Orders Broadcast.Peak Broadcast.Peel Broadcast.Periods Broadcast.PowerMap Broadcast.Probe Broadcast.Receipts Broadcast.Results Broadcast.Signals Broadcast.Sine Broadcast.Slab Broadcast.Slices Broadcast.Spectral Broadcast.Torus Broadcast.Transport Broadcast.Unbalanced Broadcast.Wave
+USES Broadcast.Paper.E Broadcast.Alternate Broadcast.Area Broadcast.Boxes Broadcast.Center Broadcast.CertG Broadcast.Charts Broadcast.Claims Broadcast.Covolume Broadcast.DualCone Broadcast.ExactE Broadcast.Exclude Broadcast.Extra Broadcast.Gap Broadcast.Grid Broadcast.Halfway Broadcast.Inscribed Broadcast.Lattice Broadcast.LevelArea Broadcast.Linear Broadcast.Patches Broadcast.Plane Broadcast.Primitive Broadcast.Realize Broadcast.Reduction Broadcast.Results Broadcast.Rigid Broadcast.Rotated Broadcast.ShortSpan Broadcast.Single Broadcast.SliceVolume Broadcast.Switch Broadcast.Symmetry Broadcast.Tests Broadcast.Tiling Broadcast.Translate Broadcast.Unfold Broadcast.Vertical
+USES Broadcast.Paper.F Broadcast.Alternate Broadcast.Area Broadcast.Boxes Broadcast.Center Broadcast.CertF Broadcast.CertG Broadcast.Charts Broadcast.Claims Broadcast.Covolume Broadcast.DiagonalPair Broadcast.DualCone Broadcast.ExactE Broadcast.ExactF Broadcast.Exclude Broadcast.Extra Broadcast.FamilyF Broadcast.Gap Broadcast.Grid Broadcast.GridGap Broadcast.GridLattice Broadcast.GridPair Broadcast.Halfway Broadcast.Inscribed Broadcast.Lattice Broadcast.LevelArea Broadcast.Linear Broadcast.Pair Broadcast.Patches Broadcast.Periods Broadcast.Plane Broadcast.Presentation Broadcast.Primitive Broadcast.Realize Broadcast.Reduction Broadcast.Results Broadcast.Rigid Broadcast.Rotated Broadcast.ShortSpan Broadcast.Single Broadcast.SliceVolume Broadcast.Switch Broadcast.Symmetry Broadcast.Tests Broadcast.Tiling Broadcast.Translate Broadcast.Unfold Broadcast.Vertical
+USES Broadcast.Paper.G Broadcast.Alternate Broadcast.Area Broadcast.AttainG Broadcast.Bill Broadcast.Boxes Broadcast.BranchG Broadcast.CertG Broadcast.Charts Broadcast.Claims Broadcast.CloseG Broadcast.CompassG Broadcast.Coordinates Broadcast.CornerG Broadcast.DemandTwo Broadcast.DualCone Broadcast.ExactG Broadcast.FirstOpt Broadcast.Gap Broadcast.Grid Broadcast.GridGap Broadcast.GridLattice Broadcast.GridOrbit Broadcast.GridPair Broadcast.Indices Broadcast.Inverse Broadcast.Lattice Broadcast.Lens Broadcast.Linear Broadcast.LongGrid Broadcast.Mass Broadcast.Middle Broadcast.Nine Broadcast.Normalize Broadcast.PairBound Broadcast.Parity Broadcast.Patches Broadcast.Period Broadcast.Periods Broadcast.Plane Broadcast.Primitive Broadcast.Probes Broadcast.Projections Broadcast.RayArea Broadcast.RayG Broadcast.Realize Broadcast.Rectangle Broadcast.Reduction Broadcast.Results Broadcast.Rolled Broadcast.Rotated Broadcast.SecondOpt Broadcast.Sieve Broadcast.Sweep Broadcast.Symmetry Broadcast.Tails Broadcast.Tiling Broadcast.Translate Broadcast.Winners
+USES Broadcast.Paper.H Broadcast.Alternate Broadcast.Area Broadcast.AttainG Broadcast.Bill Broadcast.Boxes Broadcast.BranchG Broadcast.CertF Broadcast.CertG Broadcast.CertH00 Broadcast.CertH01 Broadcast.CertH10 Broadcast.CertH11 Broadcast.Charts Broadcast.Claims Broadcast.CloseG Broadcast.CompassG Broadcast.Coordinates Broadcast.CornerG Broadcast.DemandTwo Broadcast.DiagonalPair Broadcast.Double Broadcast.DualCone Broadcast.ExactF Broadcast.ExactG Broadcast.ExactH Broadcast.FamilyF Broadcast.FamilyH Broadcast.FirstOpt Broadcast.Gap Broadcast.Grid Broadcast.GridGap Broadcast.GridLattice Broadcast.GridOrbit Broadcast.GridPair Broadcast.Indices Broadcast.Inverse Broadcast.Lattice Broadcast.Lens Broadcast.Linear Broadcast.LongGrid Broadcast.Mass Broadcast.Middle Broadcast.Nine Broadcast.Normalize Broadcast.Pair Broadcast.PairBound Broadcast.Parity Broadcast.Patches Broadcast.Period Broadcast.Periods Broadcast.Plane Broadcast.Presentation Broadcast.Primitive Broadcast.Probes Broadcast.Projections Broadcast.RayArea Broadcast.RayG Broadcast.Realize Broadcast.Rectangle Broadcast.Reduction Broadcast.Residues Broadcast.Results Broadcast.Rolled Broadcast.Rotated Broadcast.SecondOpt Broadcast.Sieve Broadcast.Sweep Broadcast.Symmetry Broadcast.Tails Broadcast.Tiling Broadcast.Translate Broadcast.Winners
+USES Broadcast.Paper.I Broadcast.Alternate Broadcast.Area Broadcast.AttainG Broadcast.Bill Broadcast.Boxes Broadcast.BranchG Broadcast.CertG Broadcast.CertI Broadcast.Charts Broadcast.Claims Broadcast.CloseG Broadcast.CompassG Broadcast.Coordinates Broadcast.CoprimeGap Broadcast.CornerG Broadcast.Cyclic Broadcast.Debt Broadcast.DemandTwo Broadcast.Dilate Broadcast.DivisorCount Broadcast.DualCone Broadcast.ExactG Broadcast.ExactI Broadcast.Exclusion Broadcast.FirstI Broadcast.FirstOpt Broadcast.FirstPeriod Broadcast.Gap Broadcast.Grid Broadcast.GridGap Broadcast.GridLattice Broadcast.GridOrbit Broadcast.GridPair Broadcast.Income Broadcast.Indices Broadcast.Inverse Broadcast.Lattice Broadcast.Lens Broadcast.Linear Broadcast.LongGrid Broadcast.LowerI Broadcast.Mass Broadcast.Middle Broadcast.Nine Broadcast.Normalize Broadcast.OddPrimes Broadcast.Orient Broadcast.PairBound Broadcast.Parity Broadcast.Patches Broadcast.Peel Broadcast.Period Broadcast.Periods Broadcast.PhaseSignal Broadcast.Plane Broadcast.Primitive Broadcast.Probes Broadcast.Projections Broadcast.RayArea Broadcast.RayG Broadcast.Realize Broadcast.Receipts Broadcast.Rectangle Broadcast.Reduction Broadcast.Results Broadcast.Rolled Broadcast.Rotated Broadcast.Rounding Broadcast.Rows Broadcast.Scores Broadcast.SecondI Broadcast.SecondOpt Broadcast.ShellTable Broadcast.Sieve Broadcast.Slope Broadcast.SmallI Broadcast.Standard Broadcast.StripDifference Broadcast.Sweep Broadcast.Symmetry Broadcast.Tails Broadcast.TallI Broadcast.ThirdI Broadcast.Tiling Broadcast.TinyLoss Broadcast.Translate Broadcast.Transport Broadcast.Winners
+USES Broadcast.Text.A_grid Broadcast.Area Broadcast.Corners Broadcast.Dilate Broadcast.FirstPeriod Broadcast.Frame Broadcast.Gap Broadcast.Grid Broadcast.GridGap Broadcast.Groups Broadcast.Irregular Broadcast.Lattice Broadcast.LongGrid Broadcast.Mass Broadcast.Matched Broadcast.Original Broadcast.OriginalModels Broadcast.OriginalValues Broadcast.Overlap Broadcast.Parity Broadcast.Plane Broadcast.Ray Broadcast.Receipts Broadcast.Rooms Broadcast.Rotated Broadcast.Seams Broadcast.Separation Broadcast.SideCosts Broadcast.Strip Broadcast.Tiling Broadcast.Transport Broadcast.Widths Broadcast.Window Broadcast.Witnesses
+USES Broadcast.Text.A_plane Broadcast.Area Broadcast.Corners Broadcast.Frame Broadcast.Gap Broadcast.Grid Broadcast.GridGap Broadcast.Groups Broadcast.Irregular Broadcast.Lattice Broadcast.LongGrid Broadcast.LongPlane Broadcast.Matched Broadcast.Original Broadcast.OriginalModels Broadcast.OriginalValues Broadcast.Overlap Broadcast.Parity Broadcast.Pixel Broadcast.Plane Broadcast.Ray Broadcast.Rooms Broadcast.Rotated Broadcast.Sampling Broadcast.Seams Broadcast.Separation Broadcast.SideCosts Broadcast.Signals Broadcast.Strip Broadcast.Tiling Broadcast.Widths Broadcast.Window Broadcast.Witnesses
+USES Broadcast.Text.B Broadcast.Accounts Broadcast.Address Broadcast.Align33 Broadcast.Align34 Broadcast.Area Broadcast.Axes Broadcast.Balance4 Broadcast.Batch43_00 Broadcast.Batch43_01 Broadcast.Batch43_02 Broadcast.Batch43_03 Broadcast.Batch43_04 Broadcast.Batch43_05 Broadcast.Batch43_06 Broadcast.Batch43_07 Broadcast.Batch43_08 Broadcast.Batch43_09 Broadcast.Batch43_10 Broadcast.Batch43_11 Broadcast.Batch43_12 Broadcast.Batch43_13 Broadcast.Batch43_14 Broadcast.Batch43_15 Broadcast.Batch44_00 Broadcast.Batch44_01 Broadcast.Batch44_02 Broadcast.Branches Broadcast.Breaks Broadcast.Bridge Broadcast.Canonical43 Broadcast.Canonical44 Broadcast.Check33 Broadcast.Check34 Broadcast.Compass Broadcast.Convolution Broadcast.Credit Broadcast.Cubes Broadcast.Cyclic Broadcast.D33 Broadcast.D34 Broadcast.Dilate Broadcast.Dual Broadcast.Exact33 Broadcast.Exact34 Broadcast.Exact4 Broadcast.Examples Broadcast.Excess Broadcast.Exchange Broadcast.Extend Broadcast.Fields Broadcast.FirstPeriod Broadcast.Four3 Broadcast.Four4 Broadcast.Gap Broadcast.GateData43 Broadcast.GateData44 Broadcast.Gates Broadcast.Grid Broadcast.GridGap Broadcast.Income Broadcast.Keys33 Broadcast.Keys34 Broadcast.Lattice Broadcast.Links43 Broadcast.Links44 Broadcast.LongSmall Broadcast.LowMasks Broadcast.Major Broadcast.Masked Broadcast.Mass Broadcast.Mono4 Broadcast.Motions Broadcast.Near Broadcast.Orbit Broadcast.Original Broadcast.OriginalModels Broadcast.OriginalValues Broadcast.Packed Broadcast.Packing Broadcast.PairData Broadcast.Paths Broadcast.Pay33 Broadcast.Pay34 Broadcast.Payments Broadcast.Period Broadcast.Plane Broadcast.PriceData Broadcast.Quiet Broadcast.Rank Broadcast.ReadTree Broadcast.Receipts Broadcast.Receiver Broadcast.Relabel Broadcast.Requests Broadcast.Review4 Broadcast.Rich Broadcast.Rotated Broadcast.Settle4 Broadcast.Short Broadcast.Sites4 Broadcast.Snap Broadcast.Stamp33 Broadcast.Stamp34 Broadcast.Stamped Broadcast.Target43 Broadcast.Target44 Broadcast.Tiling Broadcast.Transfer4 Broadcast.Transport
+USES Broadcast.Text.C Broadcast.Admissible Broadcast.Align33 Broadcast.Area Broadcast.BalanceData Broadcast.Branches Broadcast.Bridge Broadcast.CapFrame Broadcast.Check33 Broadcast.CornerConv Broadcast.CornerData Broadcast.D33 Broadcast.DeepFrame Broadcast.Deficits Broadcast.Depth00 Broadcast.Depth10 Broadcast.Depth11 Broadcast.Depth20 Broadcast.Depth21 Broadcast.Depth22 Broadcast.Depth30 Broadcast.Depth31 Broadcast.Depth32 Broadcast.Depth33 Broadcast.Depth40 Broadcast.Depth41 Broadcast.Depth42 Broadcast.Depth43 Broadcast.Dilate Broadcast.Dual Broadcast.EdgeCount Broadcast.EdgeFlows Broadcast.EdgeFrame Broadcast.EdgeNet Broadcast.EdgePath Broadcast.EdgeShift Broadcast.EdgeState Broadcast.ExactC Broadcast.Examples Broadcast.Expense Broadcast.FiniteGrid Broadcast.FirstPeriod Broadcast.Grid Broadcast.Growth Broadcast.Insertion Broadcast.Keys33 Broadcast.Lane Broadcast.LaneSet Broadcast.Lattice Broadcast.Levels Broadcast.Live Broadcast.Mass Broadcast.Offers Broadcast.Original Broadcast.OriginalC Broadcast.OriginalComparisons Broadcast.OriginalModels Broadcast.Packed Broadcast.Pay33 Broadcast.Payments Broadcast.Pick Broadcast.Plane Broadcast.PortCore Broadcast.PortData Broadcast.PortLaw Broadcast.PriceData Broadcast.PriceRim Broadcast.QuarterBoard Broadcast.QuarterCalc Broadcast.QuarterChecked Broadcast.QuarterCost Broadcast.QuarterField Broadcast.QuarterJoin Broadcast.QuarterPath Broadcast.QuarterRefine Broadcast.QuarterSound Broadcast.Rates Broadcast.RealBounds Broadcast.Receipts Broadcast.Receiver Broadcast.RectLower Broadcast.RectUpper Broadcast.Reindex Broadcast.Required Broadcast.ResultC Broadcast.Rim Broadcast.RimCover Broadcast.RimProof Broadcast.RimSize Broadcast.RimTest Broadcast.SecondRows Broadcast.Settlement Broadcast.Short Broadcast.Signals Broadcast.Square Broadcast.SquareBlock000 Broadcast.SquareBlock001 Broadcast.SquareBlock002 Broadcast.SquareBlock003 Broadcast.SquareBlock004 Broadcast.SquareBlock005 Broadcast.SquareBlock006 Broadcast.SquareBlock007 Broadcast.SquareBlock008 Broadcast.SquareBlock009 Broadcast.SquareBlock010 Broadcast.SquareBlock011 Broadcast.SquareBlock012 Broadcast.SquareBlock013 Broadcast.SquareBlock014 Broadcast.SquareBlock015 Broadcast.SquareBlock016 Broadcast.SquareBlock017 Broadcast.SquareBlock018 Broadcast.SquareBlock019 Broadcast.SquareBlock020 Broadcast.SquareBlock021 Broadcast.SquareBlock022 Broadcast.SquareBlock023 Broadcast.SquareBlock024 Broadcast.SquareBlock025 Broadcast.SquareBlock026 Broadcast.SquareBlock027 Broadcast.SquareBlock028 Broadcast.SquareBlock029 Broadcast.SquareBlock030 Broadcast.SquareBlock031 Broadcast.SquareBlock032 Broadcast.SquareBlock033 Broadcast.SquareBlock034 Broadcast.SquareBlock035 Broadcast.SquareBlock036 Broadcast.SquareBlock037 Broadcast.SquareBlock038 Broadcast.SquareBlock039 Broadcast.SquareBlock040 Broadcast.SquareBlock041 Broadcast.SquareBlock042 Broadcast.SquareBlock043 Broadcast.SquareBlock044 Broadcast.SquareBlock045 Broadcast.SquareBlock046 Broadcast.SquareBlock047 Broadcast.SquareBlock048 Broadcast.SquareBlock049 Broadcast.SquareBlock050 Broadcast.SquareBlock051 Broadcast.SquareBlock052 Broadcast.SquareBlock053 Broadcast.SquareBlock054 Broadcast.SquareBlock055 Broadcast.SquareBlock056 Broadcast.SquareBlock057 Broadcast.SquareBlock058 Broadcast.SquareBlock059 Broadcast.SquareBlock060 Broadcast.SquareBlock061 Broadcast.SquareBlock062 Broadcast.SquareBlock063 Broadcast.SquareBlock064 Broadcast.SquareBlock065 Broadcast.SquareBlock066 Broadcast.SquareBlock067 Broadcast.SquareBlock068 Broadcast.SquareBlock069 Broadcast.SquareBlock070 Broadcast.SquareBlock071 Broadcast.SquareBlock072 Broadcast.SquareBlock073 Broadcast.SquareBlock074 Broadcast.SquareBlock075 Broadcast.SquareBlock076 Broadcast.SquareBlock077 Broadcast.SquareBlock078 Broadcast.SquareBlock079 Broadcast.Stamp33 Broadcast.Stamped Broadcast.Transport Broadcast.Trim Broadcast.Truncate Broadcast.Twin Broadcast.TwinData Broadcast.TwistFees Broadcast.Useful
+USES Broadcast.Text.D Broadcast.Angles Broadcast.Area Broadcast.Compass Broadcast.Conjugates Broadcast.Dilate Broadcast.Distinct Broadcast.ExactD Broadcast.Extreme Broadcast.FiniteGrid Broadcast.FirstPeriod Broadcast.Grid Broadcast.Income Broadcast.Lattice Broadcast.Lines Broadcast.Mass Broadcast.Moments Broadcast.Nonzero Broadcast.Orders Broadcast.Original Broadcast.OriginalModels Broadcast.Peak Broadcast.Peel Broadcast.Periods Broadcast.Plane Broadcast.PowerMap Broadcast.Probe Broadcast.Receipts Broadcast.Sine Broadcast.Slab Broadcast.Slices Broadcast.Spectral Broadcast.Torus Broadcast.TorusLines Broadcast.Transport Broadcast.Unbalanced Broadcast.Wave
+USES Broadcast.Text.E Broadcast.Alternate Broadcast.Area Broadcast.Boxes Broadcast.Center Broadcast.CertG Broadcast.Charts Broadcast.Claims Broadcast.Covolume Broadcast.DualCone Broadcast.ExactE Broadcast.Exclude Broadcast.Extra Broadcast.Gap Broadcast.Grid Broadcast.Halfway Broadcast.Inscribed Broadcast.Lattice Broadcast.LevelArea Broadcast.Linear Broadcast.Original Broadcast.OriginalLattices Broadcast.OriginalModels Broadcast.Patches Broadcast.Plane Broadcast.Primitive Broadcast.Realize Broadcast.Reduction Broadcast.Rigid Broadcast.Rotated Broadcast.ShortSpan Broadcast.Signals Broadcast.Single Broadcast.SliceVolume Broadcast.Switch Broadcast.Symmetry Broadcast.Tests Broadcast.Tiling Broadcast.Translate Broadcast.Unfold Broadcast.Vertical
+USES Broadcast.Text.F Broadcast.Alternate Broadcast.Area Broadcast.Boxes Broadcast.Center Broadcast.CertF Broadcast.CertG Broadcast.Charts Broadcast.Claims Broadcast.Covolume Broadcast.DiagonalPair Broadcast.Dilate Broadcast.DualCone Broadcast.ExactE Broadcast.ExactF Broadcast.Exclude Broadcast.Extra Broadcast.FamilyF Broadcast.FirstPeriod Broadcast.Gap Broadcast.Grid Broadcast.GridGap Broadcast.GridLattice Broadcast.GridPair Broadcast.Halfway Broadcast.Inscribed Broadcast.Lattice Broadcast.LevelArea Broadcast.Linear Broadcast.Mass Broadcast.Original Broadcast.OriginalLattices Broadcast.OriginalModels Broadcast.OriginalStandard Broadcast.OriginalValues Broadcast.Pair Broadcast.Patches Broadcast.Periods Broadcast.Plane Broadcast.Presentation Broadcast.Primitive Broadcast.Realize Broadcast.Receipts Broadcast.Reduction Broadcast.Results Broadcast.Rigid Broadcast.Rotated Broadcast.ShortSpan Broadcast.Signals Broadcast.Single Broadcast.SliceVolume Broadcast.Switch Broadcast.Symmetry Broadcast.Tests Broadcast.Tiling Broadcast.Translate Broadcast.Transport Broadcast.Unfold Broadcast.Vertical
+USES Broadcast.Text.G Broadcast.Alternate Broadcast.Area Broadcast.AttainG Broadcast.Bill Broadcast.Boxes Broadcast.BranchG Broadcast.CertG Broadcast.Charts Broadcast.Claims Broadcast.CloseG Broadcast.CompassG Broadcast.Coordinates Broadcast.CornerG Broadcast.DemandTwo Broadcast.Dilate Broadcast.DualCone Broadcast.ExactG Broadcast.FirstOpt Broadcast.FirstPeriod Broadcast.Gap Broadcast.Grid Broadcast.GridGap Broadcast.GridLattice Broadcast.GridOrbit Broadcast.GridPair Broadcast.Indices Broadcast.Inverse Broadcast.Lattice Broadcast.Lens Broadcast.Linear Broadcast.LongGrid Broadcast.Mass Broadcast.Middle Broadcast.Nine Broadcast.Normalize Broadcast.Original Broadcast.OriginalLattices Broadcast.OriginalModels Broadcast.OriginalValues Broadcast.PairBound Broadcast.Parity Broadcast.Patches Broadcast.Period Broadcast.Periods Broadcast.Plane Broadcast.Primitive Broadcast.Probes Broadcast.Projections Broadcast.RayArea Broadcast.RayG Broadcast.Realize Broadcast.Receipts Broadcast.Rectangle Broadcast.Reduction Broadcast.Rolled Broadcast.Rotated Broadcast.SecondOpt Broadcast.Sieve Broadcast.Sweep Broadcast.Symmetry Broadcast.Tails Broadcast.Tiling Broadcast.Translate Broadcast.Transport Broadcast.Winners
+USES Broadcast.Text.H Broadcast.Alternate Broadcast.Area Broadcast.AttainG Broadcast.Bill Broadcast.Boxes Broadcast.BranchG Broadcast.CertF Broadcast.CertG Broadcast.CertH00 Broadcast.CertH01 Broadcast.CertH10 Broadcast.CertH11 Broadcast.Charts Broadcast.Claims Broadcast.CloseG Broadcast.CompassG Broadcast.Coordinates Broadcast.CornerG Broadcast.DemandTwo Broadcast.DiagonalPair Broadcast.Dilate Broadcast.Double Broadcast.DualCone Broadcast.ExactG Broadcast.ExactH Broadcast.FamilyF Broadcast.FamilyH Broadcast.FirstOpt Broadcast.FirstPeriod Broadcast.Gap Broadcast.Grid Broadcast.GridGap Broadcast.GridLattice Broadcast.GridOrbit Broadcast.GridPair Broadcast.Indices Broadcast.Inverse Broadcast.Lattice Broadcast.Lens Broadcast.Linear Broadcast.LongGrid Broadcast.Mass Broadcast.Middle Broadcast.Nine Broadcast.Normalize Broadcast.Original Broadcast.OriginalLattices Broadcast.OriginalModels Broadcast.OriginalValues Broadcast.Pair Broadcast.PairBound Broadcast.Parity Broadcast.Patches Broadcast.Period Broadcast.Periods Broadcast.Plane Broadcast.Presentation Broadcast.Primitive Broadcast.Probes Broadcast.Projections Broadcast.RayArea Broadcast.RayG Broadcast.Realize Broadcast.Receipts Broadcast.Rectangle Broadcast.Reduction Broadcast.Rolled Broadcast.Rotated Broadcast.SecondOpt Broadcast.Sieve Broadcast.Sweep Broadcast.Symmetry Broadcast.Tails Broadcast.Tiling Broadcast.Translate Broadcast.Transport Broadcast.Winners
+USES Broadcast.Text.I Broadcast.Alternate Broadcast.Area Broadcast.AttainG Broadcast.Bill Broadcast.Boxes Broadcast.BranchG Broadcast.CertG Broadcast.CertI Broadcast.Charts Broadcast.Claims Broadcast.CloseG Broadcast.CompassG Broadcast.Coordinates Broadcast.CoprimeGap Broadcast.CornerG Broadcast.Cyclic Broadcast.Debt Broadcast.DemandTwo Broadcast.Dilate Broadcast.DivisorCount Broadcast.DualCone Broadcast.ExactG Broadcast.ExactI Broadcast.Exclusion Broadcast.FirstI Broadcast.FirstOpt Broadcast.FirstPeriod Broadcast.Gap Broadcast.Grid Broadcast.GridGap Broadcast.GridLattice Broadcast.GridOrbit Broadcast.GridPair Broadcast.Income Broadcast.Indices Broadcast.Inverse Broadcast.Lattice Broadcast.Lens Broadcast.Linear Broadcast.LongGrid Broadcast.LowerI Broadcast.Mass Broadcast.Middle Broadcast.Nine Broadcast.Normalize Broadcast.OddPrimes Broadcast.Orient Broadcast.Original Broadcast.OriginalLattices Broadcast.OriginalModels Broadcast.OriginalStandard Broadcast.PairBound Broadcast.Parity Broadcast.Patches Broadcast.Peel Broadcast.Period Broadcast.Periods Broadcast.PhaseSignal Broadcast.Plane Broadcast.Primitive Broadcast.Probes Broadcast.Projections Broadcast.RayArea Broadcast.RayG Broadcast.Realize Broadcast.Receipts Broadcast.Rectangle Broadcast.Reduction Broadcast.Results Broadcast.Rolled Broadcast.Rotated Broadcast.Rounding Broadcast.Rows Broadcast.Scores Broadcast.SecondI Broadcast.SecondOpt Broadcast.ShellTable Broadcast.Sieve Broadcast.Slope Broadcast.SmallI Broadcast.Standard Broadcast.StripDifference Broadcast.Sweep Broadcast.Symmetry Broadcast.Tails Broadcast.TallI Broadcast.ThirdI Broadcast.Tiling Broadcast.TinyLoss Broadcast.Translate Broadcast.Transport Broadcast.Winners
+USES Broadcast.Grid.exact_A Broadcast.Area Broadcast.Corners Broadcast.Frame Broadcast.Gap Broadcast.Grid Broadcast.GridGap Broadcast.Groups Broadcast.Irregular Broadcast.Lattice Broadcast.LongGrid Broadcast.Matched Broadcast.Overlap Broadcast.Parity Broadcast.Plane Broadcast.Ray Broadcast.Rooms Broadcast.Rotated Broadcast.Seams Broadcast.Separation Broadcast.SideCosts Broadcast.Strip Broadcast.Tiling Broadcast.Widths Broadcast.Window Broadcast.Witnesses
+USES Broadcast.Plane.exact_A Broadcast.Area Broadcast.Corners Broadcast.Frame Broadcast.Gap Broadcast.Grid Broadcast.GridGap Broadcast.Groups Broadcast.Irregular Broadcast.Lattice Broadcast.LongGrid Broadcast.LongPlane Broadcast.Matched Broadcast.Overlap Broadcast.Parity Broadcast.Pixel Broadcast.Plane Broadcast.Ray Broadcast.Rooms Broadcast.Rotated Broadcast.Sampling Broadcast.Seams Broadcast.Separation Broadcast.SideCosts Broadcast.Strip Broadcast.Tiling Broadcast.Widths Broadcast.Window Broadcast.Witnesses
+USES Broadcast.Grid.exact33 Broadcast.Align33 Broadcast.Branches Broadcast.Bridge Broadcast.Check33 Broadcast.Cyclic Broadcast.D33 Broadcast.Dual Broadcast.Exact33 Broadcast.Examples Broadcast.Grid Broadcast.Keys33 Broadcast.Pay33 Broadcast.Payments Broadcast.Period Broadcast.PriceData Broadcast.Receiver Broadcast.Stamp33 Broadcast.Stamped
+USES Broadcast.Grid.exact34 Broadcast.Align34 Broadcast.Branches Broadcast.Bridge Broadcast.Check34 Broadcast.Cyclic Broadcast.D34 Broadcast.Dual Broadcast.Exact34 Broadcast.Examples Broadcast.Grid Broadcast.Keys34 Broadcast.Pay34 Broadcast.Payments Broadcast.Period Broadcast.PriceData Broadcast.Receiver Broadcast.Stamp34 Broadcast.Stamped
+USES Broadcast.Grid.exact43 Broadcast.Address Broadcast.Area Broadcast.Balance4 Broadcast.Batch43_00 Broadcast.Batch43_01 Broadcast.Batch43_02 Broadcast.Batch43_03 Broadcast.Batch43_04 Broadcast.Batch43_05 Broadcast.Batch43_06 Broadcast.Batch43_07 Broadcast.Batch43_08 Broadcast.Batch43_09 Broadcast.Batch43_10 Broadcast.Batch43_11 Broadcast.Batch43_12 Broadcast.Batch43_13 Broadcast.Batch43_14 Broadcast.Batch43_15 Broadcast.Branches Broadcast.Canonical43 Broadcast.Convolution Broadcast.Cubes Broadcast.Exact4 Broadcast.Exchange Broadcast.Fields Broadcast.Four3 Broadcast.Gap Broadcast.GateData43 Broadcast.Gates Broadcast.Grid Broadcast.GridGap Broadcast.Lattice Broadcast.Links43 Broadcast.LowMasks Broadcast.Masked Broadcast.Mono4 Broadcast.Motions Broadcast.Orbit Broadcast.Packed Broadcast.PairData Broadcast.Payments Broadcast.Period Broadcast.Plane Broadcast.PriceData Broadcast.Rank Broadcast.ReadTree Broadcast.Receiver Broadcast.Relabel Broadcast.Review4 Broadcast.Rotated Broadcast.Settle4 Broadcast.Sites4 Broadcast.Snap Broadcast.Target43 Broadcast.Tiling Broadcast.Transfer4
+USES Broadcast.Grid.exact44 Broadcast.Address Broadcast.Area Broadcast.Balance4 Broadcast.Batch44_00 Broadcast.Batch44_01 Broadcast.Batch44_02 Broadcast.Branches Broadcast.Canonical44 Broadcast.Convolution Broadcast.Cubes Broadcast.Exact4 Broadcast.Exchange Broadcast.Fields Broadcast.Four4 Broadcast.Gap Broadcast.GateData44 Broadcast.Gates Broadcast.Grid Broadcast.GridGap Broadcast.Lattice Broadcast.Links44 Broadcast.LowMasks Broadcast.Masked Broadcast.Mono4 Broadcast.Motions Broadcast.Orbit Broadcast.Packed Broadcast.PairData Broadcast.Payments Broadcast.Period Broadcast.Plane Broadcast.PriceData Broadcast.Rank Broadcast.ReadTree Broadcast.Receiver Broadcast.Relabel Broadcast.Review4 Broadcast.Rotated Broadcast.Settle4 Broadcast.Sites4 Broadcast.Snap Broadcast.Target44 Broadcast.Tiling Broadcast.Transfer4
+USES Broadcast.Grid.stability33 Broadcast.Address Broadcast.Adjacent Broadcast.Align33 Broadcast.Area Broadcast.Bonds Broadcast.Bonds33 Broadcast.Branches Broadcast.Bridge Broadcast.Centers Broadcast.Check33 Broadcast.Convolution Broadcast.Cyclic Broadcast.D33 Broadcast.Determined Broadcast.Discharge Broadcast.Dual Broadcast.Exact33 Broadcast.Examples Broadcast.Fields Broadcast.Filters Broadcast.Fixed Broadcast.Gallery33 Broadcast.Grid Broadcast.GridLattice Broadcast.GridOrbit Broadcast.Income Broadcast.Keys33 Broadcast.Lattice Broadcast.LocalWalk Broadcast.Margin Broadcast.Mass Broadcast.Move Broadcast.Normalize Broadcast.Packed Broadcast.Pay33 Broadcast.Payments Broadcast.Period Broadcast.Periods Broadcast.PriceData Broadcast.Prototype Broadcast.Prune33 Broadcast.Receiver Broadcast.ShortTight Broadcast.Snap Broadcast.Stability Broadcast.Stamp33 Broadcast.Stamped Broadcast.Stencil Broadcast.Symmetry Broadcast.Templates Broadcast.TightLoad Broadcast.TightThree Broadcast.Transfer4 Broadcast.Walk33 Broadcast.WalkTable
+USES Broadcast.Board.square_minimum Broadcast.Branches Broadcast.CornerConv Broadcast.Deficits Broadcast.ExactC Broadcast.Expense Broadcast.FiniteGrid Broadcast.Grid Broadcast.Lane Broadcast.LaneSet Broadcast.Live Broadcast.Offers Broadcast.Packed Broadcast.Pick Broadcast.PortCore Broadcast.PortData Broadcast.PortLaw Broadcast.QuarterBoard Broadcast.QuarterCalc Broadcast.QuarterChecked Broadcast.QuarterCost Broadcast.QuarterField Broadcast.QuarterJoin Broadcast.QuarterPath Broadcast.QuarterRefine Broadcast.QuarterSound Broadcast.Receiver Broadcast.Required Broadcast.SecondRows Broadcast.Settlement Broadcast.Short Broadcast.Square Broadcast.SquareBlock000 Broadcast.SquareBlock001 Broadcast.SquareBlock002 Broadcast.SquareBlock003 Broadcast.SquareBlock004 Broadcast.SquareBlock005 Broadcast.SquareBlock006 Broadcast.SquareBlock007 Broadcast.SquareBlock008 Broadcast.SquareBlock009 Broadcast.SquareBlock010 Broadcast.SquareBlock011 Broadcast.SquareBlock012 Broadcast.SquareBlock013 Broadcast.SquareBlock014 Broadcast.SquareBlock015 Broadcast.SquareBlock016 Broadcast.SquareBlock017 Broadcast.SquareBlock018 Broadcast.SquareBlock019 Broadcast.SquareBlock020 Broadcast.SquareBlock021 Broadcast.SquareBlock022 Broadcast.SquareBlock023 Broadcast.SquareBlock024 Broadcast.SquareBlock025 Broadcast.SquareBlock026 Broadcast.SquareBlock027 Broadcast.SquareBlock028 Broadcast.SquareBlock029 Broadcast.SquareBlock030 Broadcast.SquareBlock031 Broadcast.SquareBlock032 Broadcast.SquareBlock033 Broadcast.SquareBlock034 Broadcast.SquareBlock035 Broadcast.SquareBlock036 Broadcast.SquareBlock037 Broadcast.SquareBlock038 Broadcast.SquareBlock039 Broadcast.SquareBlock040 Broadcast.SquareBlock041 Broadcast.SquareBlock042 Broadcast.SquareBlock043 Broadcast.SquareBlock044 Broadcast.SquareBlock045 Broadcast.SquareBlock046 Broadcast.SquareBlock047 Broadcast.SquareBlock048 Broadcast.SquareBlock049 Broadcast.SquareBlock050 Broadcast.SquareBlock051 Broadcast.SquareBlock052 Broadcast.SquareBlock053 Broadcast.SquareBlock054 Broadcast.SquareBlock055 Broadcast.SquareBlock056 Broadcast.SquareBlock057 Broadcast.SquareBlock058 Broadcast.SquareBlock059 Broadcast.SquareBlock060 Broadcast.SquareBlock061 Broadcast.SquareBlock062 Broadcast.SquareBlock063 Broadcast.SquareBlock064 Broadcast.SquareBlock065 Broadcast.SquareBlock066 Broadcast.SquareBlock067 Broadcast.SquareBlock068 Broadcast.SquareBlock069 Broadcast.SquareBlock070 Broadcast.SquareBlock071 Broadcast.SquareBlock072 Broadcast.SquareBlock073 Broadcast.SquareBlock074 Broadcast.SquareBlock075 Broadcast.SquareBlock076 Broadcast.SquareBlock077 Broadcast.SquareBlock078 Broadcast.SquareBlock079 Broadcast.Useful
+USES Broadcast.Board.lower_C Broadcast.Admissible Broadcast.Align33 Broadcast.BalanceData Broadcast.Branches Broadcast.Bridge Broadcast.CapFrame Broadcast.Check33 Broadcast.D33 Broadcast.DeepFrame Broadcast.Depth00 Broadcast.Depth10 Broadcast.Depth11 Broadcast.Depth20 Broadcast.Depth21 Broadcast.Depth22 Broadcast.Depth30 Broadcast.Depth31 Broadcast.Depth32 Broadcast.Depth33 Broadcast.Depth40 Broadcast.Depth41 Broadcast.Depth42 Broadcast.Depth43 Broadcast.Dual Broadcast.EdgeCount Broadcast.EdgeFlows Broadcast.EdgeFrame Broadcast.EdgeNet Broadcast.EdgePath Broadcast.EdgeShift Broadcast.EdgeState Broadcast.Examples Broadcast.FiniteGrid Broadcast.Grid Broadcast.Keys33 Broadcast.Levels Broadcast.Pay33 Broadcast.Payments Broadcast.PriceData Broadcast.Rates Broadcast.Receiver Broadcast.RectLower Broadcast.Reindex Broadcast.Short Broadcast.Square Broadcast.Stamp33 Broadcast.Stamped Broadcast.Trim Broadcast.Twin Broadcast.TwinData Broadcast.TwistFees
+USES Broadcast.Board.upper_C Broadcast.CornerData Broadcast.Examples Broadcast.FiniteGrid Broadcast.Grid Broadcast.Growth Broadcast.Insertion Broadcast.PriceRim Broadcast.RectUpper Broadcast.Rim Broadcast.RimCover Broadcast.RimProof Broadcast.RimSize Broadcast.RimTest Broadcast.Short Broadcast.Square Broadcast.Truncate
+USES Broadcast.Grid.exact_D Broadcast.Angles Broadcast.Compass Broadcast.Conjugates Broadcast.Dilate Broadcast.Distinct Broadcast.ExactD Broadcast.Extreme Broadcast.FirstPeriod Broadcast.Grid Broadcast.Income Broadcast.Lines Broadcast.Mass Broadcast.Moments Broadcast.Nonzero Broadcast.Orders Broadcast.Peak Broadcast.Peel Broadcast.Periods Broadcast.PowerMap Broadcast.Probe Broadcast.Sine Broadcast.Slab Broadcast.Slices Broadcast.Spectral Broadcast.Torus Broadcast.Unbalanced Broadcast.Wave
+USES Broadcast.Grid.raw_criterion Broadcast.Angles Broadcast.Compass Broadcast.Conjugates Broadcast.Cyclic Broadcast.Dilate Broadcast.Distinct Broadcast.ExactD Broadcast.Extreme Broadcast.FirstPeriod Broadcast.Grid Broadcast.Income Broadcast.Lines Broadcast.Mass Broadcast.Moments Broadcast.Nonzero Broadcast.Orders Broadcast.Peak Broadcast.Peel Broadcast.Period Broadcast.Periods Broadcast.PowerMap Broadcast.Probe Broadcast.RawArithmetic Broadcast.RawCriterion Broadcast.Receipts Broadcast.Short Broadcast.Sine Broadcast.Slab Broadcast.Slices Broadcast.Spectral Broadcast.StripCount Broadcast.Torus Broadcast.Transport Broadcast.Unbalanced Broadcast.Wave Broadcast.ZeroExcess
+USES Broadcast.Grid.strict_capped Broadcast.Angles Broadcast.Compass Broadcast.Conjugates Broadcast.Cyclic Broadcast.Dilate Broadcast.Distinct Broadcast.ExactD Broadcast.Extreme Broadcast.FirstPeriod Broadcast.Grid Broadcast.Income Broadcast.Lines Broadcast.Lossless Broadcast.Mass Broadcast.Moments Broadcast.Nonzero Broadcast.Orders Broadcast.Peak Broadcast.Peel Broadcast.Period Broadcast.Periods Broadcast.PowerMap Broadcast.Probe Broadcast.RawArithmetic Broadcast.RawCriterion Broadcast.Receipts Broadcast.ShellPair Broadcast.Short Broadcast.Sine Broadcast.Slab Broadcast.Slices Broadcast.Spectral Broadcast.StrictCap Broadcast.StripCount Broadcast.Torus Broadcast.Transport Broadcast.Unbalanced Broadcast.Wave Broadcast.ZeroExcess
+USES Broadcast.Grid.two_blocks Broadcast.BoxDifference Broadcast.Dilate Broadcast.FirstPeriod Broadcast.Grid Broadcast.Income Broadcast.Lines Broadcast.Mass Broadcast.Peel Broadcast.Period Broadcast.Periods Broadcast.Short Broadcast.StripDifference Broadcast.Transport
+USES Broadcast.Grid.Inverse.inverse_strength Broadcast.BoxDifference Broadcast.Cyclic Broadcast.Dilate Broadcast.FirstPeriod Broadcast.Grid Broadcast.Income Broadcast.Lines Broadcast.Mass Broadcast.Peel Broadcast.Period Broadcast.PeriodicAlgorithm Broadcast.Periods Broadcast.PhaseSignal Broadcast.RawArithmetic Broadcast.Receipts Broadcast.Restore Broadcast.Rows Broadcast.ShellTable Broadcast.Short Broadcast.StripDifference Broadcast.Threshold Broadcast.Transport
+USES Broadcast.Grid.classes_I Broadcast.Alternate Broadcast.Area Broadcast.AttainG Broadcast.Bill Broadcast.Boxes Broadcast.BranchG Broadcast.CertF Broadcast.CertG Broadcast.CertH00 Broadcast.CertH01 Broadcast.CertH10 Broadcast.CertH11 Broadcast.Charts Broadcast.Claims Broadcast.ClassesI Broadcast.CloseG Broadcast.CompassG Broadcast.Coordinates Broadcast.CoprimeGap Broadcast.CornerG Broadcast.Cyclic Broadcast.Debt Broadcast.DemandTwo Broadcast.DiagonalPair Broadcast.DivisorCount Broadcast.Double Broadcast.DualCone Broadcast.ExactG Broadcast.ExactH Broadcast.ExactI Broadcast.Exclusion Broadcast.FamilyF Broadcast.FamilyH Broadcast.FirstI Broadcast.FirstOpt Broadcast.Gap Broadcast.Grid Broadcast.GridGap Broadcast.GridLattice Broadcast.GridOrbit Broadcast.GridPair Broadcast.Indices Broadcast.Inverse Broadcast.Lattice Broadcast.Lead Broadcast.Lens Broadcast.Linear Broadcast.LongGrid Broadcast.LowerI Broadcast.Mass Broadcast.Middle Broadcast.Nine Broadcast.Normalize Broadcast.OddPrimes Broadcast.Orient Broadcast.Pair Broadcast.PairBound Broadcast.Parity Broadcast.Patches Broadcast.Period Broadcast.Periods Broadcast.Plane Broadcast.Presentation Broadcast.Primitive Broadcast.Probes Broadcast.Projections Broadcast.RayArea Broadcast.RayG Broadcast.Realize Broadcast.Rectangle Broadcast.Reduction Broadcast.Residues Broadcast.ResiduesI Broadcast.Rolled Broadcast.Rotated Broadcast.Rounding Broadcast.Scores Broadcast.SecondI Broadcast.SecondOpt Broadcast.Sieve Broadcast.SmallI Broadcast.Standard Broadcast.Survive Broadcast.Sweep Broadcast.Symmetry Broadcast.Tails Broadcast.TallI Broadcast.Tiling Broadcast.TinyLoss Broadcast.Translate Broadcast.Winners
+USES Broadcast.Grid.separation_G Broadcast.Area Broadcast.Bill Broadcast.BranchG Broadcast.Claims Broadcast.CloseG Broadcast.CompassG Broadcast.Coordinates Broadcast.CornerG Broadcast.ExactG Broadcast.FirstOpt Broadcast.Grid Broadcast.GridGap Broadcast.GridLattice Broadcast.GridOrbit Broadcast.GridPair Broadcast.Indices Broadcast.Lattice Broadcast.Lens Broadcast.LongGrid Broadcast.Mass Broadcast.Normalize Broadcast.PairBound Broadcast.Parity Broadcast.Period Broadcast.Periods Broadcast.Plane Broadcast.Primitive Broadcast.Probes Broadcast.Projections Broadcast.RayArea Broadcast.RayG Broadcast.Realize Broadcast.Reduction Broadcast.Rotated Broadcast.SecondOpt Broadcast.Symmetry Broadcast.Tails Broadcast.Translate
+USES Broadcast.Text.grid_strict Broadcast.Area Broadcast.Comparison Broadcast.Comparisons Broadcast.Corners Broadcast.Dilate Broadcast.FirstPeriod Broadcast.Frame Broadcast.Gap Broadcast.Grid Broadcast.GridGap Broadcast.Groups Broadcast.Irregular Broadcast.Lattice Broadcast.LongGrid Broadcast.Mass Broadcast.Matched Broadcast.Original Broadcast.OriginalComparisons Broadcast.OriginalModels Broadcast.OriginalValues Broadcast.Overlap Broadcast.Parity Broadcast.Plane Broadcast.Ray Broadcast.Receipts Broadcast.Rooms Broadcast.Rotated Broadcast.Seams Broadcast.Separation Broadcast.SideCosts Broadcast.Strip Broadcast.Tiling Broadcast.Transport Broadcast.Widths Broadcast.Window Broadcast.Witnesses
+USES Broadcast.Text.plane_strict Broadcast.Area Broadcast.Gap Broadcast.Grid Broadcast.Lattice Broadcast.Original Broadcast.OriginalComparisons Broadcast.OriginalModels Broadcast.OriginalValues Broadcast.Plane Broadcast.PlaneLimit Broadcast.Rotated Broadcast.Signals Broadcast.Tiling
+USES Broadcast.Grid.Hermite.confirm Broadcast.Area Broadcast.Cyclic Broadcast.Dilate Broadcast.FirstPeriod Broadcast.Grid Broadcast.GridGap Broadcast.GridLattice Broadcast.GridPair Broadcast.Hermite Broadcast.HermiteCases Broadcast.HermiteOpt Broadcast.HermiteQuotient Broadcast.HermiteRange Broadcast.HermiteTest Broadcast.HermiteValues Broadcast.Income Broadcast.Lattice Broadcast.Mass Broadcast.Normalize Broadcast.Peel Broadcast.Period Broadcast.Periods Broadcast.Plane Broadcast.Receipts Broadcast.ShellTable Broadcast.Standard Broadcast.StandardLong Broadcast.StripDifference Broadcast.Transport
+USES Broadcast.Grid.Hermite.exampleEight Broadcast.Area Broadcast.Cyclic Broadcast.Dilate Broadcast.FirstPeriod Broadcast.Grid Broadcast.GridGap Broadcast.GridLattice Broadcast.GridPair Broadcast.Hermite Broadcast.HermiteBand Broadcast.HermiteEight Broadcast.HermiteFailures Broadcast.HermiteOpt Broadcast.HermiteQuotient Broadcast.HermiteRange Broadcast.HermiteTest Broadcast.HermiteValues Broadcast.Income Broadcast.Lattice Broadcast.Mass Broadcast.Normalize Broadcast.Peel Broadcast.Period Broadcast.Periods Broadcast.Plane Broadcast.Receipts Broadcast.ShellTable Broadcast.Standard Broadcast.StandardLong Broadcast.StripDifference Broadcast.Transport
+USES Broadcast.Grid.Hermite.exampleNine Broadcast.Area Broadcast.Cyclic Broadcast.Dilate Broadcast.FirstPeriod Broadcast.Grid Broadcast.GridGap Broadcast.GridLattice Broadcast.GridPair Broadcast.Hermite Broadcast.HermiteBand Broadcast.HermiteFailures Broadcast.HermiteNine Broadcast.HermiteOpt Broadcast.HermiteQuotient Broadcast.HermiteRange Broadcast.HermiteTest Broadcast.HermiteValues Broadcast.Income Broadcast.Lattice Broadcast.Mass Broadcast.Normalize Broadcast.Peel Broadcast.Period Broadcast.Periods Broadcast.Plane Broadcast.Receipts Broadcast.ShellTable Broadcast.Standard Broadcast.StandardLong Broadcast.StripDifference Broadcast.Transport
+PROVENANCE OK

@@ -1,0 +1,45 @@
+Broadcast domination on the square grid and in the plane | Lean 4 supplement
+Candidate tag lean-v1.0.0
+Original paper v2.0.0 at a280e2711d772384579a3c5173f4306f740f7dcb
+Initial local evidence ZIP SHA256 d2bb51c09bb7637123abf1cc97ced044ad28cb3e096c6299dbbf3b708baa1fb0
+
+PRIOR ACCEPTANCE | preserved results, no repeated builds or shared-dependency replay
+checked 5392 public declarations. Union: Classical.choice, Quot.sound, propext
+PROVENANCE 41 claims, all expected certificate blocks found
+TABLES 551 entries=113491 theorems=103446 privateTheorems=90266 partial=69 unsafe=0
+DEPENDENCIES 170787 raw=[Quot.sound, Classical.choice, propext] cached=[Quot.sound, Classical.choice, propext]
+AUDIT OK
+Build completed successfully (3784 jobs).
+SAME SOURCES 551
+SAME AUDIT OUTPUTS 3
+BUILT FROM SOURCE 551
+BYTE MATCH SHA256 axioms.txt fa6d29371caf5c5996f2a6cf626bbf80f300d754991b4e92f219632f69088fd7
+BYTE MATCH SHA256 inventory.txt 274e7ec0755e24a0c12d86442177e6b91f3e305964bf4acfd4b344a023c57d7a
+BYTE MATCH SHA256 statements.txt 7d2a086f8ad29cd05c98382ff5cc2e44697f76ce7d48cc4e777b4968c2cc960d
+BASELINE REPLAY 473
+
+ADDITIONAL ACCEPTANCE | identical project sources and local compiled modules
+PROFILE BEFORE AND AFTER 44521d7c32f79dafda1271f5eb33c66a9affc51a696f2a2da76c89fc1bea1aa7
+PROJECT SOURCE HASH MATCHES 551/551
+PROJECT OLEAN HASH MATCHES 551/551
+PROJECT INPUT MATCHES 562/562
+PINNED REVISIONS 9/9
+NEW ONLY SquareBlock001 through SquareBlock048 and SquareBlock050 through SquareBlock079
+ADDITIONAL REPLAY 78/78
+ADDITIONAL EXIT ZERO WITH EXACT MARKER 78/78
+ADDITIONAL FAILURES 0
+OVERLAP 0
+DISTINCT PROJECT MODULES REPLAYED 551/551
+MISSING 0
+ENDPOINTS FULL PROJECT-DEPENDENCY COVERAGE 41/41
+DISTINCT PROJECT MODULES REACHED BY AT LEAST ONE OF THE 41 ENDPOINTS 515
+REPLAYED MODULES WITH NO NEW DECLARATIONS IN PROJECT INVENTORY 2 (Broadcast and Broadcast.Base)
+SUPPLEMENTAL MODULE TABLE ENTRIES 84796 (all theorem entries, including generated names)
+PAPER C 170/170
+TEXT C 183/183
+BOARD SQUARE MINIMUM 112/112
+REPLAY CPU SECONDS (SUPPLEMENT) 8777.019459
+OPERATION LeanChecker module / replayFromImports / one Lean process per target
+SCOPE same Lean kernel and pinned imports, no fresh replay of upstream packages
+Logical declarations only. Generated partial execution helpers are excluded by Lean replay.
+The checks above are local observations. Run verify.py to check the mathematics.

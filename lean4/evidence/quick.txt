@@ -1,0 +1,16 @@
+def Broadcast.Board.one : {m n : Nat} → Nat → Broadcast.Board.Site m n → Broadcast.Board.Site m n → Nat :=
+fun {m n} t p q => t - (Broadcast.Board.gap ↑p.fst ↑q.fst + Broadcast.Board.gap ↑p.snd ↑q.snd)
+def Broadcast.Board.received : {m n : Nat} → Nat → List (Broadcast.Board.Site m n) → Broadcast.Board.Site m n → Nat :=
+fun {m n} t s p => (List.map (Broadcast.Board.one t p) s).sum
+def Broadcast.Board.Valid : {m n : Nat} → Nat → Nat → List (Broadcast.Board.Site m n) → Prop :=
+fun {m n} t r s => s.Nodup ∧ ∀ (x : Fin m) (y : Fin n), r ≤ Broadcast.Board.received t s (x, y)
+def Broadcast.Board.old : Nat → Nat → Nat :=
+fun m n => (m + 2) * (n + 2) / 5 - 4
+Broadcast.Board.witness : Broadcast.Board.towers.length = 53 ∧ Broadcast.Board.Valid 3 3 Broadcast.Board.towers
+Broadcast.Board.histogram :
+  List.map (fun i => List.count i Broadcast.Board.readings) [3, 4, 5, 6] = [141, 95, 16, 4] ∧
+    Broadcast.Board.readings.sum = 907
+Broadcast.Board.violates : ∃ s, Broadcast.Board.Valid 3 3 s ∧ s.length < Broadcast.Board.old 16 16
+'Broadcast.Board.witness' depends on axioms: [propext]
+'Broadcast.Board.histogram' depends on axioms: [propext]
+'Broadcast.Board.violates' depends on axioms: [propext]
